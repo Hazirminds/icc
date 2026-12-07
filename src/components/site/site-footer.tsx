@@ -5,6 +5,7 @@ import Link from "next/link"
 import { MapPin, Phone } from "lucide-react"
 
 import { site } from "@/lib/site-data"
+import { NewsletterSignup } from "@/components/contact/newsletter-signup"
 
 const COLUMNS = [
   {
@@ -13,7 +14,7 @@ const COLUMNS = [
       { label: "Prayer times", href: "/#prayer-times" },
       { label: "Jumuʼah", href: "/#prayer-times" },
       { label: "Directions", href: site.mapHref },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact us", href: "/contact" },
     ],
   },
   {
@@ -38,8 +39,8 @@ const COLUMNS = [
     title: "Get involved",
     links: [
       { label: "Donate", href: "/#donate" },
-      { label: "Volunteer", href: "#volunteer" },
-      { label: "Mailing list", href: "#mailing-list" },
+      { label: "Volunteer", href: "/volunteer" },
+      { label: "Newsletter", href: "#newsletter" },
       { label: "Accessibility", href: "#accessibility" },
     ],
   },
@@ -85,7 +86,14 @@ export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
           ))}
         </div>
       </div>
-      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-12 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
+      <div id="newsletter" className="mx-auto mt-12 grid max-w-[1500px] scroll-mt-24 items-center gap-4 rounded-[24px] bg-sand p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:p-6">
+        <div>
+          <p className="text-[1.15rem] font-bold text-foreground">Get masjid news by email</p>
+          <p className="text-[0.9rem]">Important updates, straight to your inbox.</p>
+        </div>
+        <NewsletterSignup id="news-footer" />
+      </div>
+      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-8 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
         <p>&copy; {site.name}</p>
         <p>Design preview. Prayer times shown are sample data.</p>
       </div>

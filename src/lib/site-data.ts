@@ -100,7 +100,7 @@ export const wheelItems: WheelItem[] = [
     id: "contact",
     label: "Contact Us",
     description: "Address, phone, directions and the office",
-    href: "#contact",
+    href: "/contact",
     icon: "phone",
     color: "#B91C1C",
     photo: "/media/photo-m-contact.webp",
@@ -109,9 +109,9 @@ export const wheelItems: WheelItem[] = [
 ]
 
 export const footerLinks = [
-  { label: "Contact", href: "#contact" },
-  { label: "Volunteer", href: "#volunteer" },
-  { label: "Mailing list", href: "#mailing-list" },
+  { label: "Contact", href: "/contact" },
+  { label: "Volunteer", href: "/volunteer" },
+  { label: "Newsletter", href: "#newsletter" },
   { label: "Le Crystal Manor", href: "/lecrystalmanor" },
   { label: "Accessibility", href: "#accessibility" },
 ]

@@ -49,6 +49,24 @@ export function answer(q: string, now = new Date()): Reply {
   if (/talk|person|human|speak|someone|call|phone|connect/.test(s) && !/banquet|hall|manor/.test(s))
     return { text: "Of course. Who would you like to talk to? I'll connect you to the right person.", actions: [{ kind: "route" }] }
 
+  if (/volunteer|help out|serve the masjid|get involved/.test(s))
+    return {
+      text: "JazakAllah khair for offering! You can sign up for fundraising, Ramadan and Taraweeh, the youth committee, IT and audio/video, parking on big days, maintenance, Sunday school teaching, events or general help. It takes a minute.",
+      actions: [{ kind: "link", label: "Sign up to volunteer", href: "/volunteer" }],
+    }
+
+  if (/newsletter|mailing list|email list|subscribe|updates by email/.test(s))
+    return {
+      text: "You can join the masjid mailing list with just your email address. The signup is at the bottom of every page.",
+      actions: [{ kind: "link", label: "Join the mailing list", href: "#newsletter" }],
+    }
+
+  if (/imam|ameer|finance|receipt|contact|email|office/.test(s) && !/banquet|hall|manor/.test(s))
+    return {
+      text: "The Contact page lists the Ameer, the Imam, Finance and Operations with their phone numbers and emails, and has a form that sends your message to the right person.",
+      actions: [{ kind: "link", label: "Contact us", href: "/contact" }, { kind: "route" }],
+    }
+
   if (/revert|convert|new muslim|shahada|interfaith|tour|visit the masjid|not muslim|non-muslim|non muslim|neighbor/.test(s))
     return {
       text: /revert|convert|new muslim|shahada/.test(s)

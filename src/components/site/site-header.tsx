@@ -18,7 +18,7 @@ const NAV = [
   { name: "Prayer Times", link: "/#prayer-times" },
   { name: "Events", link: "/events" },
   { name: "Le Crystal Manor", link: "/lecrystalmanor" },
-  { name: "Contact", link: "/#contact" },
+  { name: "Contact", link: "/contact" },
 ]
 
 const pillShadow =
