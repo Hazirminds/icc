@@ -49,6 +49,16 @@ export function answer(q: string, now = new Date()): Reply {
   if (/talk|person|human|speak|someone|call|phone|connect/.test(s) && !/banquet|hall|manor/.test(s))
     return { text: "Of course. Who would you like to talk to? I'll connect you to the right person.", actions: [{ kind: "route" }] }
 
+  if (/revert|convert|new muslim|shahada|interfaith|tour|visit the masjid|not muslim|non-muslim|non muslim|neighbor/.test(s))
+    return {
+      text: /revert|convert|new muslim|shahada/.test(s)
+        ? "The Revert Program meets on the last Wednesday of each month at the masjid: a short lecture, a conversation and a meal together. Registration is encouraged but not required."
+        : "Everyone is welcome. Tours run on Saturdays between 2 and 4 pm (2 pm is best), take about 30 minutes and end with tea and coffee. Please bring an ID for security.",
+      actions: [
+        { kind: "link", label: /revert|convert|new muslim|shahada/.test(s) ? "Revert Program" : "Schedule a visit", href: /revert|convert|new muslim|shahada/.test(s) ? "/revert-and-interfaith" : "/revert-and-interfaith#visit" },
+      ],
+    }
+
   if (/banquet|hall|manor|wedding|walima|nikah|aqiqah|reserve|reservation|book|rent|venue/.test(s))
     return {
       text: `Le Crystal Manor is our banquet hall. It seats up to ${manor.capacity} guests and has a commercial kitchen. You can request a date in under a minute, or talk to a reservation coordinator now.`,

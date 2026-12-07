@@ -388,7 +388,7 @@ export const events: MasjidEvent[] = [
   },
   {
     "id": "6656",
-    "title": "Interfaith Evening of Remembrance &#038; Prayer",
+    "title": "Interfaith Evening of Remembrance & Prayer",
     "when": "July 17, 2025 @ 6:30 pm - 8:00 pm",
     "start": "2025-07-17",
     "end": null,
@@ -1986,7 +1986,7 @@ export const events: MasjidEvent[] = [
   },
   {
     "id": "4774",
-    "title": "Food Sale &#038; Fundraiser for Turkey &#038; Syria",
+    "title": "Food Sale & Fundraiser for Turkey & Syria",
     "when": "February 17, 2023 @ 6:00 pm - 8:00 pm",
     "start": "2023-02-17",
     "end": null,
@@ -2254,7 +2254,7 @@ export const events: MasjidEvent[] = [
     "start": "2022-09-11",
     "end": "2023-06-04",
     "time": "9:30 am – 10:00 pm",
-    "excerpt": "InshaAllah, SUNDAY SCHOOL 2022-23 STARTING from SEPTEMBER 11th, 2022 &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;– IQRA Academy On behalf of Cary Masjid, we welcome you to IQRA SUNDAY SCHOOL 2022-23 STARTING from Sep, 11th 2022 We appreciate your decision to join us in efforts to adorn the young generation with Islamic education. We pray that…",
+    "excerpt": "InshaAllah, SUNDAY SCHOOL 2022-23 STARTING from SEPTEMBER 11th, 2022 ————————————————————————————– IQRA Academy On behalf of Cary Masjid, we welcome you to IQRA SUNDAY SCHOOL 2022-23 STARTING from Sep, 11th 2022 We appreciate your decision to join us in efforts to adorn the young generation with Islamic education. We pray that…",
     "image": "/media/events/4314.webp",
     "url": "https://www.carymasjid.org/event/sunday-school-starting-september-11-2/",
     "categories": [
