@@ -8,7 +8,8 @@ import { PrayerTable } from "@/components/site/prayer-table"
 import { Section } from "@/components/site/section"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+import { SiteFooter } from "@/components/site/site-footer"
+import { Faqs } from "@/components/site/faqs"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { DotPattern } from "@/components/ui/dot-pattern"
 import { BorderBeam } from "@/components/ui/border-beam"
@@ -179,6 +180,18 @@ export default function Home() {
           </BlurFade>
         </Section>
 
+        {/* Questions (Aceternity Pro FAQ block, adapted) */}
+        <Section
+          id="questions"
+          eyebrow="Questions"
+          title="New to the masjid?"
+          intro="A few answers for first-time visitors and new families."
+        >
+          <div className="max-w-3xl">
+            <Faqs />
+          </div>
+        </Section>
+
         {/* Contact */}
         <Section id="contact" eyebrow="Contact Us" title="Visit the masjid" className="bg-muted/50">
           <div className="grid gap-5 md:grid-cols-3">
@@ -201,15 +214,7 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>
-            &copy; {site.name}. {site.address}
-          </p>
-          <Separator className="sm:hidden" />
-          <p>Design preview. {site.sampleDataNotice}</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   )
 }
