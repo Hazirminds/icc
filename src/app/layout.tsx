@@ -19,7 +19,7 @@ export const viewport: Viewport = {
   themeColor: "#f6f6f2",
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${amiri.variable} ${mono.variable} antialiased`}>
       <body className="min-h-screen overflow-x-hidden">

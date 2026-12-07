@@ -115,10 +115,15 @@ export function answer(q: string, now = new Date()): Reply {
       actions: [{ kind: "link", label: "Donate", href: "/#donate" }],
     }
 
-  if (/sunday|school|iqra|register|enrol|class/.test(s))
+  if (/sunday|school|iqra|register|enrol|class|tuition|hifz/.test(s))
     return {
-      text: "IQRA Sunday School meets every Sunday at 10:00 AM, from September 13, 2026 through June 6, 2027.",
-      actions: [{ kind: "link", label: "Sunday School details", href: events.find((e) => e.title === "Sunday School")?.url ?? "/events" }],
+      text: /full|k-8|k–8|weekday|hifz|khan/.test(s)
+        ? "Iqra Academy also runs a full-time K–8 Islamic school: core subjects, Islamic studies, Hifz and Arabic, with financial aid available."
+        : "Iqra Sunday School meets every Sunday from 10:00 am to 1:45 pm, September 13, 2026 to June 6, 2027, for children 5 and up. Tuition starts at $440 a year including books, and scholarships are available.",
+      actions: [
+        { kind: "link", label: "Sunday school", href: "/iqra-academy/sunday-school" },
+        { kind: "link", label: "Full-time school", href: "/iqra-academy/full-time-school" },
+      ],
     }
 
   if (/where|address|direction|park|location|get to|get there|map/.test(s))

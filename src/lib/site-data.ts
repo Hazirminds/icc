@@ -80,7 +80,7 @@ export const wheelItems: WheelItem[] = [
     id: "iqra-academy",
     label: "Iqra Academy",
     description: "Weekend Quran, Arabic and Islamic studies for children",
-    href: "#iqra-academy",
+    href: "/iqra-academy",
     icon: "book",
     color: "#6D28D9",
     photo: "/media/photo-m-iqra.webp",

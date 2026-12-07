@@ -1,0 +1,18 @@
+/* Iqra Academy uses its own brand, taken from its tree-and-book logo: forest green and old gold
+   on a paper-white page. Overrides the shared tokens so shadcn components follow. */
+.iqra {
+  --primary: #1f4d34;
+  --primary-foreground: #ffffff;
+  --ring: #1f4d34;
+  --accent: #e5eee4;
+  --accent-foreground: #1f4d34;
+  --mint: #e8f0e7;
+  --sand: #f4efe0;
+  --sand-line: #e6dcc0;
+  --i-gold: #b8963a;
+  --i-gold-soft: #efe4c2;
+  --i-paper: #fbfaf5;
+  --i-ink: #18241d;
+  background: var(--i-paper);
+  color: var(--i-ink);
+}
