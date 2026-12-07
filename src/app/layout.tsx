@@ -3,6 +3,7 @@ import { Amiri, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { ReceptionistProvider } from "@/components/site/receptionist"
 
 const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] })
 const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["400", "700"] })
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to the main menu
         </a>
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <ReceptionistProvider>{children}</ReceptionistProvider>
+        </TooltipProvider>
       </body>
     </html>
   )

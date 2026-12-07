@@ -18,12 +18,12 @@ export const CARD_DESIGNS = [
 type Design = { wheel: number; cards: number }
 type Ctx = Design & { set: (d: Partial<Design>) => void }
 
-const DesignCtx = createContext<Ctx>({ wheel: 1, cards: 1, set: () => {} })
+const DesignCtx = createContext<Ctx>({ wheel: 3, cards: 3, set: () => {} })
 
-const clamp = (n: number) => (n >= 1 && n <= 3 ? n : 1)
+const clamp = (n: number) => (n >= 1 && n <= 3 ? n : 3)
 
 export function DesignProvider({ children }: { children: React.ReactNode }) {
-  const [design, setDesign] = useState<Design>({ wheel: 1, cards: 1 })
+  const [design, setDesign] = useState<Design>({ wheel: 3, cards: 3 })
 
   // Read ?wheel=&cards= (shareable review links), else the last choice on this device.
   useEffect(() => {
@@ -33,8 +33,8 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
       saved = JSON.parse(localStorage.getItem("icc-design") ?? "{}")
     } catch {}
     const next = {
-      wheel: clamp(Number(q.get("wheel") ?? saved.wheel ?? 1)),
-      cards: clamp(Number(q.get("cards") ?? saved.cards ?? 1)),
+      wheel: clamp(Number(q.get("wheel") ?? saved.wheel ?? 3)),
+      cards: clamp(Number(q.get("cards") ?? saved.cards ?? 3)),
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sync from URL/storage once on mount
     setDesign(next)

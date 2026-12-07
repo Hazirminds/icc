@@ -17,11 +17,13 @@ export function AskInput({
   onSubmit,
   label,
   inputRef: externalRef,
+  inputId = "ask-input",
 }: {
   placeholders: string[]
   onSubmit: (value: string) => void
   label: string
   inputRef?: React.RefObject<HTMLInputElement | null>
+  inputId?: string
 }) {
   const reduce = useReducedMotion()
   const [current, setCurrent] = useState(0)
@@ -121,7 +123,7 @@ export function AskInput({
       className="relative flex h-[52px] w-full items-center overflow-hidden rounded-2xl border border-input bg-white pl-3 transition-shadow focus-within:border-primary focus-within:shadow-[0_0_0_4px_rgba(11,107,88,.14)]"
     >
       <Search aria-hidden className="size-5 shrink-0 text-soft" />
-      <label htmlFor="ask-input" className="sr-only">
+      <label htmlFor={inputId} className="sr-only">
         {label}
       </label>
       <canvas
@@ -133,7 +135,7 @@ export function AskInput({
         )}
       />
       <input
-        id="ask-input"
+        id={inputId}
         ref={inputRef}
         value={value}
         autoComplete="off"

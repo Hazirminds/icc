@@ -45,7 +45,7 @@ export function ReviewBar() {
   return (
     <aside
       aria-label="Design review"
-      className="fixed bottom-3.5 left-1/2 z-[70] w-max max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-2xl bg-[rgba(14,14,18,.92)] p-1.5 text-[13px] font-medium text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,.5)] backdrop-blur-xl"
+      className="fixed bottom-[88px] left-1/2 z-[70] sm:bottom-3.5 w-max max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-2xl bg-[rgba(14,14,18,.92)] p-1.5 text-[13px] font-medium text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,.5)] backdrop-blur-xl"
     >
       <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
         <span className="flex items-center gap-1.5 pr-1 pl-2 whitespace-nowrap text-white/70">
