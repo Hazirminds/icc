@@ -1,25 +1,16 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import {
-  IconArrowUpRight,
-  IconBrandFacebook,
-  IconBrandX,
-  IconBrandYoutube,
-  IconBuildingMosque,
-  IconMail,
-  IconMapPin,
-  IconPhone,
-  IconRoute,
-} from "@tabler/icons-react"
+import { IconArrowUpRight, IconChevronRight, IconHeadset, IconMail, IconMapPin, IconPhone, IconRoute } from "@tabler/icons-react"
 
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ConnectButton } from "@/components/site/connect-button"
+import { SocialLinks } from "@/components/site/social-links"
 import { ContactForm } from "@/components/contact/contact-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { Toaster } from "@/components/ui/sonner"
-import { office, people, social, sources } from "@/lib/contact-data"
+import { office, people, sources } from "@/lib/contact-data"
 
 export const metadata: Metadata = {
   title: "Contact us · Islamic Center of Cary",
@@ -28,7 +19,6 @@ export const metadata: Metadata = {
 
 const wrap = "mx-auto max-w-[1500px] px-[clamp(16px,3.2vw,56px)]"
 const H2 = "text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.05] font-extrabold tracking-[-0.03em]"
-const SOCIAL_ICONS = { facebook: IconBrandFacebook, youtube: IconBrandYoutube, x: IconBrandX }
 const ops = people.find((p) => p.id === "operations")!
 
 export default function ContactPage() {
@@ -55,46 +45,37 @@ export default function ContactPage() {
                 Call the office, reach the right person below or send us a message. Whatever you need, we will point you the right way.
               </p>
             </BlurFade>
-            <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
-              <a href={`tel:${ops.tel}`} className="group flex items-center gap-3.5 rounded-[20px] bg-primary p-4 text-white transition-transform hover:-translate-y-0.5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-white/15">
-                  <IconPhone aria-hidden className="size-6" stroke={1.6} />
-                </span>
-                <span>
-                  <span className="block text-[0.85rem] text-white/75">Call the office</span>
-                  <span className="text-[1.15rem] font-bold">{ops.phone}</span>
-                </span>
-              </a>
-              <a href={office.directions} target="_blank" rel="noreferrer" className="group flex items-center gap-3.5 rounded-[20px] border bg-white p-4 transition-transform hover:-translate-y-0.5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-mint text-primary">
-                  <IconRoute aria-hidden className="size-6" stroke={1.6} />
-                </span>
-                <span className="flex-1">
-                  <span className="block text-[0.85rem] text-muted-foreground">Get directions</span>
-                  <span className="text-[1.05rem] font-bold">{office.street}, Cary</span>
-                </span>
-                <IconArrowUpRight aria-hidden className="size-5 text-primary" />
-                <span className="sr-only"> (opens Google Maps in a new tab)</span>
-              </a>
-              <ConnectButton route="office" className="flex items-center gap-3.5 rounded-[20px] border bg-white p-4 text-left font-bold transition-transform hover:-translate-y-0.5 [&>svg]:hidden">
-                <span className="grid size-11 place-items-center rounded-2xl bg-mint text-primary">
-                  <IconBuildingMosque aria-hidden className="size-6" stroke={1.6} />
-                </span>
-                <span>
-                  <span className="block text-[0.85rem] font-normal text-muted-foreground">Prefer a call back?</span>
-                  <span className="text-[1.05rem]">Talk to a person</span>
-                </span>
-              </ConnectButton>
-              <Link href="/revert-and-interfaith#visit" className="flex items-center gap-3.5 rounded-[20px] border bg-white p-4 transition-transform hover:-translate-y-0.5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-mint text-primary">
-                  <IconMapPin aria-hidden className="size-6" stroke={1.6} />
-                </span>
-                <span>
-                  <span className="block text-[0.85rem] text-muted-foreground">New to the masjid?</span>
-                  <span className="text-[1.05rem] font-bold">Schedule a tour</span>
-                </span>
-              </Link>
-            </div>
+            <ul className="mt-8 max-w-[560px] divide-y overflow-hidden rounded-[22px] border bg-white">
+              <li>
+                <a href={`tel:${ops.tel}`} className="flex min-h-16 w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-muted/60">
+                  <IconPhone aria-hidden className="size-5 shrink-0 text-primary" stroke={1.8} />
+                  <span className="flex-1">Call the office</span>
+                  <b className="text-[1.05rem]">{ops.phone}</b>
+                </a>
+              </li>
+              <li>
+                <a href={office.directions} target="_blank" rel="noreferrer" className="flex min-h-16 w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-muted/60">
+                  <IconRoute aria-hidden className="size-5 shrink-0 text-primary" stroke={1.8} />
+                  <span className="flex-1">Directions to {office.street}</span>
+                  <IconArrowUpRight aria-hidden className="size-5 text-muted-foreground" />
+                  <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <ConnectButton route="office" className="flex min-h-16 w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-muted/60 [&>svg:first-child]:hidden">
+                  <IconHeadset aria-hidden className="size-5 shrink-0 text-primary" stroke={1.8} />
+                  <span className="flex-1">Talk to a person or ask for a call back</span>
+                  <IconChevronRight aria-hidden className="size-5 text-muted-foreground" />
+                </ConnectButton>
+              </li>
+              <li>
+                <Link href="/revert-and-interfaith#visit" className="flex min-h-16 w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-muted/60">
+                  <IconMapPin aria-hidden className="size-5 shrink-0 text-primary" stroke={1.8} />
+                  <span className="flex-1">New to the masjid? Schedule a tour</span>
+                  <IconChevronRight aria-hidden className="size-5 text-muted-foreground" />
+                </Link>
+              </li>
+            </ul>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-calm lg:aspect-[4/4.4]">
             <Image src={office.photo} alt={office.photoAlt} fill priority sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_60%]" />
@@ -152,19 +133,8 @@ export default function ContactPage() {
               </address>
             </div>
             <div className="rounded-[28px] border bg-white p-5">
-              <p className="font-bold">Follow the masjid</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {social.map((s) => {
-                  const Icon = SOCIAL_ICONS[s.id as keyof typeof SOCIAL_ICONS]
-                  return (
-                    <li key={s.id}>
-                      <a href={s.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 font-medium hover:border-primary hover:text-primary">
-                        <Icon aria-hidden className="size-5" stroke={1.6} /> {s.label}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
+              <p className="mb-3 font-bold">Follow the masjid</p>
+              <SocialLinks labels />
             </div>
           </div>
         </section>

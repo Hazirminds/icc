@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ICC "Calm" theme, matched to the chosen Calm homepage design:
-   warm off-white, ink navy text, masjid green accent, quiet sand for Jumuʼah. */
+   cool off-white, ink navy text, masjid green accent, quiet sand for Jumuʼah. */
 
 @theme inline {
   --color-background: var(--background);
@@ -102,7 +102,7 @@
 :root {
   color-scheme: light;
   --text-scale: 1;
-  --background: #f6f6f2;
+  --background: #f7f8f8;
   --foreground: #101828;
   --card: #ffffff;
   --card-foreground: #101828;
@@ -119,8 +119,8 @@
   --accent: #e3f1ec;
   --accent-foreground: #0b6b58;
   --mint: #e7f3ef;
-  --sand: #f2f0ea;
-  --sand-line: #e3dfd5;
+  --sand: #eef1f1;
+  --sand-line: #dde2e2;
   --night: #0c1a16;
   --destructive: #b42318;
   --border: #e4e7ec;

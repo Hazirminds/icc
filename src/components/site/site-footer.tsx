@@ -6,6 +6,7 @@ import { MapPin, Phone } from "lucide-react"
 
 import { site } from "@/lib/site-data"
 import { NewsletterSignup } from "@/components/contact/newsletter-signup"
+import { SocialLinks } from "@/components/site/social-links"
 
 const COLUMNS = [
   {
@@ -50,7 +51,23 @@ const link = "rounded-sm transition-colors hover:text-foreground"
 
 export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
   return (
-    <footer className="relative mt-8 w-full overflow-hidden border-t bg-white px-[clamp(16px,3.2vw,56px)] pt-16 text-[0.94rem] text-muted-foreground">
+    <>
+    <section id="newsletter" aria-labelledby="newsletter-title" className="mt-8 scroll-mt-24 border-t bg-white px-[clamp(16px,3.2vw,56px)] py-[clamp(40px,5vw,64px)]">
+      <div className="mx-auto grid max-w-[1500px] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] lg:gap-12">
+        <div>
+          <h2 id="newsletter-title" className="text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-extrabold tracking-[-0.03em]">
+            Get masjid news by email
+          </h2>
+          <p className="mt-1 text-muted-foreground">Important updates from the masjid, straight to your inbox.</p>
+        </div>
+        <NewsletterSignup id="news-footer" />
+        <div>
+          <p className="mb-2 text-[0.9rem] font-semibold">Follow us</p>
+          <SocialLinks />
+        </div>
+      </div>
+    </section>
+    <footer className="relative w-full overflow-hidden border-t bg-muted/50 px-[clamp(16px,3.2vw,56px)] pt-16 text-[0.94rem] text-muted-foreground">
       <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 lg:flex-row">
         <div className="max-w-xs">
           <Link href="/" className="inline-flex items-center gap-3">
@@ -86,17 +103,11 @@ export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
           ))}
         </div>
       </div>
-      <div id="newsletter" className="mx-auto mt-12 grid max-w-[1500px] scroll-mt-24 items-center gap-4 rounded-[24px] bg-sand p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:p-6">
-        <div>
-          <p className="text-[1.15rem] font-bold text-foreground">Get masjid news by email</p>
-          <p className="text-[0.9rem]">Important updates, straight to your inbox.</p>
-        </div>
-        <NewsletterSignup id="news-footer" />
-      </div>
-      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-8 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
+      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-12 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
         <p>&copy; {site.name}</p>
         <p>Design preview. Prayer times shown are sample data.</p>
       </div>
     </footer>
+    </>
   )
 }
