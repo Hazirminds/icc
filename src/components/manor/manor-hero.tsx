@@ -48,7 +48,7 @@ export function ManorHero() {
       </AnimatePresence>
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(246,241,235,.55),rgba(246,241,235,.92)_70%,var(--m-ivory))]" />
 
-      <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-[clamp(18px,4vw,64px)] pt-8 pb-16 lg:min-h-[min(80svh,720px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+      <div className="mx-auto grid max-w-[1760px] items-center gap-10 px-[clamp(18px,4vw,64px)] pt-8 pb-16 lg:min-h-[min(80svh,720px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-16">
         <div>
           <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-[var(--m-muted)]">
             <Link href="/" className="hover:text-[var(--m-ink)] hover:underline">

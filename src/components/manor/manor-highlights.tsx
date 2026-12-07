@@ -19,7 +19,7 @@ const FACTS = [
 
 export function ManorHighlights() {
   return (
-    <section aria-labelledby="hl-title" className="mx-auto max-w-[1400px] px-[clamp(18px,4vw,64px)] py-[clamp(64px,8vw,112px)]">
+    <section aria-labelledby="hl-title" className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)] py-[clamp(64px,8vw,112px)]">
       <BlurFade inView>
         <p className="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--m-rose)] uppercase">The hall</p>
         <h2 id="hl-title" className="font-display mt-2 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02] font-semibold">

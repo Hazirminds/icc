@@ -28,7 +28,7 @@ export default function ManorPage() {
         <ManorHighlights />
         <ManorGallery />
         <ManorReserve />
-        <p className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,64px)] pb-10 text-center text-[0.82rem] text-[var(--m-muted)]">
+        <p className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)] pb-10 text-center text-[0.82rem] text-[var(--m-muted)]">
           Design preview: requests are not sent yet. Hall details, photos and the video tour are from the masjid&rsquo;s current page.{" "}
           <a href={manor.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-semibold whitespace-nowrap text-[var(--m-rose-deep)] hover:underline">
             View source <IconArrowUpRight aria-hidden className="size-3.5" />
