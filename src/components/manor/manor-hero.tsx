@@ -107,7 +107,7 @@ export function ManorHero() {
                 <Image src={slide.src} alt={slide.alt} fill priority={i === 0} sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
               </motion.div>
             </AnimatePresence>
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/35 to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.28),transparent_30%,transparent_70%,rgba(0,0,0,.35))]" />
             <BorderBeam size={180} duration={9} colorFrom="#eadcc4" colorTo="#a47864" borderWidth={2} />
 
             {/* progress + pause */}
@@ -128,37 +128,35 @@ export function ManorHero() {
                 {playing ? <IconPlayerPauseFilled className="size-4" /> : <IconPlayerPlayFilled className="size-4" />}
               </button>
             </div>
+
+            {/* Key facts on the photo */}
+            <div className="absolute top-5 left-5 flex flex-col gap-2.5 sm:flex-row">
+              {[
+                { Icon: IconUsersGroup, big: <NumberTicker value={manor.capacity} className="text-white" />, small: "guests, seated" },
+                { Icon: IconToolsKitchen3, big: "Commercial", small: "kitchen on site" },
+              ].map(({ Icon, big, small }, k) => (
+                <motion.div
+                  key={small}
+                  initial={reduce ? false : { opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + k * 0.12 }}
+                  className="flex items-center gap-3 rounded-2xl border border-white/25 bg-black/35 py-2.5 pr-4 pl-2.5 text-white shadow-lg backdrop-blur-md"
+                >
+                  <span className="grid size-10 place-items-center rounded-xl bg-white/90 text-[var(--m-plum)]">
+                    <Icon aria-hidden className="size-6" stroke={1.6} />
+                  </span>
+                  <span>
+                    <b className="block text-[1.2rem] leading-none font-bold">{big}</b>
+                    <span className="text-[0.8rem] text-white/80">{small}</span>
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </div>
           <p className="sr-only" aria-live="polite">
             Photo {i + 1} of {SLIDES.length}: {slide.alt}
           </p>
 
-          {/* Floating facts */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/85 px-4 py-3 shadow-xl backdrop-blur-md sm:-left-6"
-          >
-            <span className="grid size-11 place-items-center rounded-xl bg-[var(--m-plum)] text-[var(--m-gold-soft)]">
-              <IconUsersGroup aria-hidden className="size-6" stroke={1.6} />
-            </span>
-            <span>
-              <b className="block text-[1.35rem] leading-none font-bold text-[var(--m-plum)]">
-                <NumberTicker value={manor.capacity} className="text-[var(--m-plum)]" />
-              </b>
-              <span className="text-[0.82rem] text-[var(--m-muted)]">guests, seated</span>
-            </span>
-          </motion.div>
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: -14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55 }}
-            className="absolute -top-5 right-4 hidden items-center gap-2.5 rounded-2xl border border-white/60 bg-white/85 px-4 py-2.5 shadow-xl backdrop-blur-md sm:flex"
-          >
-            <IconToolsKitchen3 aria-hidden className="size-6 text-[var(--m-rose)]" stroke={1.6} />
-            <span className="text-[0.9rem] font-semibold">Commercial kitchen</span>
-          </motion.div>
         </div>
       </div>
     </section>
