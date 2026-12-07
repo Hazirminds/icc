@@ -39,19 +39,20 @@ export function WordRotate({
     return () => clearInterval(interval)
   }, [words, duration])
 
+  // ICC: inline span (not an extra h1) so it can sit inside a sentence or heading
   return (
-    <div className="overflow-hidden py-2">
+    <span className="inline-grid overflow-hidden align-baseline">
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
-          <motion.h1
+          <motion.span
             key={words[index]}
-            className={cn(className)}
+            className={cn("inline-block", className)}
             {...motionProps}
           >
             {words[index]}
-          </motion.h1>
+          </motion.span>
         </AnimatePresence>
       </MotionConfig>
-    </div>
+    </span>
   )
 }
