@@ -1,11 +1,11 @@
-// Official brand marks from Simple Icons (current X, YouTube and Facebook logos), in brand colours.
+// Official brand marks from Simple Icons (Facebook, Instagram, YouTube and X), in brand colours.
 
-import { SiFacebook, SiX, SiYoutube } from "@icons-pack/react-simple-icons"
+import { SiFacebook, SiInstagram, SiX, SiYoutube } from "@icons-pack/react-simple-icons"
 
 import { social } from "@/lib/contact-data"
 import { cn } from "@/lib/utils"
 
-const ICONS = { facebook: SiFacebook, youtube: SiYoutube, x: SiX }
+const ICONS = { facebook: SiFacebook, instagram: SiInstagram, youtube: SiYoutube, x: SiX }
 
 export function SocialLinks({ className, labels = false }: { className?: string; labels?: boolean }) {
   return (

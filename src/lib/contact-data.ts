@@ -31,8 +31,9 @@ export const topics = [
 
 export const social = [
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/CaryMosque/" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/channel/UCQ8_QRy3O2FDPyh0pP6WrQg" },
-  { id: "x", label: "X (Twitter)", href: "https://twitter.com/CaryMasjid" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/islamiccenterofcary" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@IslamicCenterofCary" },
+  { id: "x", label: "X (Twitter)", href: "https://twitter.com/IslamicCenCary" },
 ]
 
 export type VolunteerArea = { id: string; label: string; text: string; icon: string }

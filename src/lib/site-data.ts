@@ -19,17 +19,44 @@ export type Prayer = {
   iqamah: string // "HH:MM" 24h
 }
 
+// From carymasjid.org on Monday, December 7, 2026. The live site will read the masjid's daily timetable.
+export const prayerDate = "Monday, December 7, 2026"
+export const sunrise = "07:11"
+
 export const prayers: Prayer[] = [
-  { key: "fajr", name: "Fajr", arabic: "الفجر", adhan: "05:51", iqamah: "06:15" },
-  { key: "dhuhr", name: "Dhuhr", arabic: "الظهر", adhan: "12:13", iqamah: "13:00" },
-  { key: "asr", name: "Asr", arabic: "العصر", adhan: "14:56", iqamah: "15:30" },
-  { key: "maghrib", name: "Maghrib", arabic: "المغرب", adhan: "17:05", iqamah: "17:10" },
-  { key: "isha", name: "Isha", arabic: "العشاء", adhan: "18:27", iqamah: "19:45" },
+  { key: "fajr", name: "Fajr", arabic: "الفجر", adhan: "05:40", iqamah: "06:15" },
+  { key: "dhuhr", name: "Dhuhr", arabic: "الظهر", adhan: "12:07", iqamah: "13:30" },
+  { key: "asr", name: "Asr", arabic: "العصر", adhan: "15:23", iqamah: "15:45" },
+  { key: "maghrib", name: "Maghrib", arabic: "المغرب", adhan: "17:05", iqamah: "17:05" },
+  { key: "isha", name: "Isha", arabic: "العشاء", adhan: "18:32", iqamah: "20:00" },
 ]
 
+/** Monthly prayer schedule (PDF) published by the masjid. */
+export const scheduleUrl = "https://www.carymasjid.org/wp-content/uploads/2026/12/Carysalat-2026-1.pdf"
+export const liveUrl = "https://tinyurl.com/icc1155live"
+
+export const jummahTopic = "Love of Rasulullah ﷺ and Following His Sunnah"
 export const jummah = [
-  { shift: "1st shift", prayer: "12:30", lecture: "12:00", speaker: "Sh Manzarul Islam" },
-  { shift: "2nd shift", prayer: "13:45", lecture: "13:15", speaker: "Sh Sami Kocak" },
-  { shift: "3rd shift", prayer: "14:50", lecture: "14:30", speaker: "Sh Sayed Anas Iqbal" },
+  { shift: "1st shift", lecture: "12:00", prayer: "12:30", speaker: "Sh Manzarul Islam" },
+  { shift: "2nd shift", lecture: "13:15", prayer: "13:45", speaker: "Br Shakil Ahmed" },
+  { shift: "3rd shift", lecture: "14:30", prayer: "14:50", speaker: "Sh Sami Kocak" },
 ]
+
+export const app = {
+  name: "Cary Masjid",
+  ios: "https://apps.apple.com/us/app/cary-masjid/id6727005067",
+  android: "https://play.google.com/store/apps/details?id=com.al3ata.carymasjid",
+}
+
+export const imam = {
+  name: "Imam Sami Kocak",
+  photo: "/media/imam.webp",
+  bio: [
+    "Imam Sami Kocak was born in Turkey in 1971. He attended Islamic middle and high school in Turkey to complete his Imam and Khateeb education while he was performing as an Imam and Khateeb in different masjids and organizations in Turkey.",
+    "He then went to Egypt to complete his undergraduate degree in Shariah and Islamic Law from Al-Azhar University in Cairo, where he also taught Arabic and other Islamic subjects to new students from different countries.",
+    "After Al-Azhar, he was invited to Bosnia and Herzegovina and Albania as an instructor of Islamic Studies, and worked there as an instructor and manager for twelve years.",
+    "After arriving in the US in 2009, he helped establish youth and cultural centers to build and preserve American Muslim identity among new generations in different states, and served as Imam and Khateeb in different masjids for five years.",
+    "He has one published book and several articles translated into different languages, and is doing his Master's in Islamic Chaplaincy at Hartford International University. Besides English, he speaks Turkish, Arabic, Albanian and Bosnian.",
+  ],
+}
 

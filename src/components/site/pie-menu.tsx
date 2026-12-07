@@ -18,8 +18,6 @@ import {
 } from "@tabler/icons-react"
 
 import { topics, type Topic } from "@/lib/topics"
-import { format12h, nextPrayer } from "@/lib/prayer-time"
-import { useNow } from "@/hooks/use-now"
 import { C, VB, dir, petalPath, pt } from "./wheel-geometry"
 
 const ICONS: Record<Topic["icon"], Icon> = {
@@ -42,8 +40,6 @@ const FONT = 33
 
 export function PieMenu() {
   const [active, setActive] = useState<Topic | null>(null)
-  const now = useNow(30_000)
-  const next = now ? nextPrayer(now) : null
   const n = topics.length
   const step = 360 / n
 
@@ -103,14 +99,11 @@ export function PieMenu() {
             <span className="text-[clamp(15px,3.2vw,22px)] leading-tight font-extrabold tracking-[-0.02em]">{active.label.replace("\n", " ")}</span>
             <span className="mt-1 text-[clamp(10px,1.9vw,13px)] leading-snug text-white/75">{active.description}</span>
           </>
-        ) : next ? (
-          <>
-            <span className="text-[clamp(10px,1.9vw,13px)] font-semibold text-[#9fe3cf]">Next prayer</span>
-            <span className="text-[clamp(18px,4.2vw,30px)] leading-tight font-extrabold tracking-[-0.02em]">{next.prayer.name}</span>
-            <span className="text-[clamp(11px,2.2vw,15px)] text-white/80">Adhan {format12h(next.prayer.adhan)}</span>
-          </>
         ) : (
-          <span className="text-[clamp(14px,3vw,20px)] font-bold">Explore</span>
+          <>
+            <span className="text-[clamp(16px,3.4vw,24px)] leading-tight font-extrabold tracking-[-0.02em]">Explore the masjid</span>
+            <span className="mt-1 text-[clamp(10px,1.9vw,13px)] text-white/70">Choose a topic</span>
+          </>
         )}
       </div>
     </nav>

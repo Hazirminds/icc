@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { about } from "@/lib/about-data"
+import { imam } from "@/lib/site-data"
 
 export const metadata: Metadata = {
   title: "About us",
@@ -21,6 +22,7 @@ const ext = { target: "_blank", rel: "noreferrer" } as const
 const SECTIONS = [
   { id: "story", label: "Our story" },
   { id: "mission", label: "Mission" },
+  { id: "imam", label: "Imam" },
   { id: "leadership", label: "Leadership" },
   { id: "programs", label: "Weekly programs" },
   { id: "building", label: "The building" },
@@ -116,6 +118,22 @@ export default function AboutPage() {
                 </ul>
               </li>
             </ol>
+          </div>
+        </section>
+
+        {/* Imam's corner */}
+        <section id="imam" aria-labelledby="imam-title" className={`${wrap} grid scroll-mt-36 gap-8 pt-[clamp(48px,6vw,96px)] md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-14`}>
+          <Image src={imam.photo} alt={imam.name} width={800} height={749} sizes="(max-width: 768px) 100vw, 30vw" className="w-full max-w-[420px] rounded-[28px] object-cover" />
+          <div>
+            <h2 id="imam-title" className={H2}>
+              Imam&rsquo;s corner
+            </h2>
+            <p className="mt-2 text-[1.1rem] font-semibold text-primary">{imam.name}</p>
+            <div className="mt-5 flex flex-col gap-4 text-[1.05rem] leading-relaxed">
+              {imam.bio.map((b) => (
+                <p key={b}>{b}</p>
+              ))}
+            </div>
           </div>
         </section>
 

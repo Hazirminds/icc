@@ -176,3 +176,19 @@ export function SiteHeader() {
     </div>
   )
 }
+
+/** The header's text-size control on its own, for pages without the header (the home page). */
+export function TextSizeButton({ className }: { className?: string }) {
+  const { scale, cycle } = useTextScale()
+  return (
+    <button
+      type="button"
+      onClick={cycle}
+      aria-label={`Text size: ${["normal", "large", "larger"][scale]}. Change text size`}
+      className={cn("inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border bg-white px-3 text-[0.9rem] font-semibold", className)}
+    >
+      <Type aria-hidden className="size-[18px]" />
+      <span aria-hidden className="text-xs text-soft">{["A", "A+", "A++"][scale]}</span>
+    </button>
+  )
+}
