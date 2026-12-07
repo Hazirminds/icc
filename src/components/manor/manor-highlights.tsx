@@ -19,15 +19,12 @@ const FACTS = [
 
 export function ManorHighlights() {
   return (
-    <section aria-labelledby="hl-title" className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)] py-[clamp(64px,8vw,112px)]">
-      <BlurFade inView>
-        <p className="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--m-rose)] uppercase">The hall</p>
-        <h2 id="hl-title" className="font-display mt-2 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02] font-semibold">
+    <section aria-labelledby="hl-title" className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)] py-[clamp(56px,7vw,96px)]">
+      <h2 id="hl-title" className="font-display text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.02] font-semibold">
           Everything your celebration needs
         </h2>
-      </BlurFade>
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="mt-8 grid gap-2.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <BlurFade inView delay={0.05}>
           <HeroVideoDialog
             animationStyle="from-center"
@@ -39,7 +36,7 @@ export function ManorHighlights() {
           <p className="mt-3 text-[0.9rem] text-[var(--m-muted)]">Watch the tour: the hall dressed for an event.</p>
         </BlurFade>
 
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-2.5">
           {FACTS.map(({ Icon, title, text }, i) => (
             <li key={i} className="flex-1">
               <BlurFade inView delay={0.1 + i * 0.06} className="h-full">

@@ -57,8 +57,7 @@ export function ManorReserve() {
       <div aria-hidden className="absolute -top-40 left-1/2 -z-10 size-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(239,226,216,.9),transparent_65%)]" />
       <div className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)]">
         <BlurFade inView className="text-center">
-          <p className="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--m-rose)] uppercase">Reservations</p>
-          <h2 id="reserve-title" className="font-display mx-auto mt-2 max-w-[20ch] text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[1.02] font-semibold">
+          <h2 id="reserve-title" className="font-display mx-auto max-w-[20ch] text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[1.02] font-semibold">
             Choose your date, or talk to us
           </h2>
           <p className="mx-auto mt-3 max-w-[54ch] text-[var(--m-muted)]">No payment and no commitment. A coordinator confirms availability with you personally.</p>

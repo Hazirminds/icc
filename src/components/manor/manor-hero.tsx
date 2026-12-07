@@ -57,15 +57,15 @@ export function ManorHero() {
             <span aria-hidden className="px-1.5">/</span>
             <span aria-current="page">Le Crystal Manor</span>
           </nav>
-          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--m-line)] bg-white/70 px-3.5 py-1.5 text-[0.8rem] font-semibold tracking-[0.12em] text-[var(--m-rose-deep)] uppercase backdrop-blur">
-            <IconRosette aria-hidden className="size-4" stroke={1.7} /> Banquet hall · Islamic Center of Cary
+          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--m-line)] bg-white/70 px-3.5 py-1.5 text-[0.9rem] font-medium text-[var(--m-rose-deep)] backdrop-blur">
+            <IconRosette aria-hidden className="size-4" stroke={1.7} /> The banquet hall at the Islamic Center of Cary
           </p>
           <BlurFade delay={0.1} duration={0.7}>
             <h1 id="manor-title" className="font-display mt-5 text-[clamp(3rem,6.2vw,5.6rem)] leading-[0.95] font-semibold text-balance text-[var(--m-plum)]">
               Le Crystal Manor
             </h1>
           </BlurFade>
-          <p className="mt-5 text-[clamp(1.25rem,2.2vw,1.85rem)] font-light text-[var(--m-ink)]">
+          <p className="mt-6 text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-light text-[var(--m-ink)]">
             A graceful hall for{" "}
             <WordRotate words={OCCASIONS} className="font-display min-w-[6ch] text-[1.15em] font-semibold whitespace-nowrap text-[var(--m-rose)] italic" />
           </p>
