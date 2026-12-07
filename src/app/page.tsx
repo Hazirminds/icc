@@ -7,6 +7,7 @@ import { PrayerColumn } from "@/components/site/prayer-column"
 import { AskFab } from "@/components/site/ask-fab"
 import { DesignProvider } from "@/components/site/design-context"
 import { ReviewBar } from "@/components/site/review-bar"
+import { EventsStrip } from "@/components/site/events-strip"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 export default function Home() {
@@ -63,6 +64,7 @@ export default function Home() {
             <PrayerColumn />
           </BlurFade>
         </section>
+        <EventsStrip />
       </main>
       <SiteFooter />
       <AskFab />

@@ -70,7 +70,7 @@ export const wheelItems: WheelItem[] = [
     id: "programs",
     label: "Programs",
     description: "Halaqahs, classes, the revert program and community events",
-    href: "#programs",
+    href: "/events",
     icon: "calendar",
     color: "#1D4ED8",
     photo: "/media/photo-m-programs.webp",

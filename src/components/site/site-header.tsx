@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { HandCoins, Type } from "lucide-react"
 
 import { site } from "@/lib/site-data"
@@ -32,7 +33,7 @@ export function SiteHeader() {
 
   return (
     <header className="mx-auto flex max-w-[1800px] items-center gap-3 px-[clamp(16px,3.2vw,56px)] py-3.5">
-      <a href="#top" className="flex min-w-0 items-center gap-3 rounded-xl no-underline">
+      <Link href="/" className="flex min-w-0 items-center gap-3 rounded-xl no-underline">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/icc-logo.webp" alt="" className="h-14 w-auto md:h-16" />
         <span className="hidden min-w-0 sm:block">
@@ -40,8 +41,14 @@ export function SiteHeader() {
           <small className="block text-[0.8rem] whitespace-nowrap text-muted-foreground">Cary, North Carolina</small>
         </span>
         <span className="sr-only sm:hidden">{site.name}</span>
-      </a>
+      </Link>
       <div className="ml-auto flex items-center gap-2">
+        <Link
+          href="/events"
+          className="inline-flex min-h-[46px] items-center justify-center rounded-xl px-3 text-[0.94rem] font-semibold transition-colors hover:bg-white sm:px-4"
+        >
+          Events
+        </Link>
         <button
           type="button"
           onClick={cycle}
