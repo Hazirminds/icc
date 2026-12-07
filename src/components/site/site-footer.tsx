@@ -20,7 +20,7 @@ const SOCIALS = [
   },
 ]
 
-export function SiteFooter() {
+export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
   return (
     <footer className="mt-2 bg-night text-[0.92rem] text-[#D0D5DD]">
       <div className="mx-auto flex max-w-[1800px] flex-wrap items-center gap-x-8 gap-y-3.5 px-[clamp(16px,3.2vw,56px)] py-[18px]">
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </span>
         </nav>
       </div>
-      <div className="mx-auto flex max-w-[1800px] flex-wrap justify-between gap-x-5 gap-y-1.5 border-t border-white/10 px-[clamp(16px,3.2vw,56px)] pt-2.5 pb-[120px] text-[0.82rem] text-[#98A2B3]">
+      <div className={`mx-auto flex max-w-[1800px] flex-wrap justify-between gap-x-5 gap-y-1.5 border-t border-white/10 px-[clamp(16px,3.2vw,56px)] pt-2.5 text-[0.82rem] text-[#98A2B3] ${reviewSpace ? "pb-[120px]" : "pb-6"}`}>
         <p>&copy; {site.name}</p>
         <p>Design preview. {site.sampleDataNotice}</p>
       </div>

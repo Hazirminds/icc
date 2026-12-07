@@ -66,7 +66,7 @@ export default function Home() {
         </section>
         <EventsStrip />
       </main>
-      <SiteFooter />
+      <SiteFooter reviewSpace />
       <AskFab />
       <ReviewBar />
     </DesignProvider>

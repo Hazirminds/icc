@@ -112,6 +112,6 @@ export const footerLinks = [
   { label: "Contact", href: "#contact" },
   { label: "Volunteer", href: "#volunteer" },
   { label: "Mailing list", href: "#mailing-list" },
-  { label: "Le Crystal Manor", href: "#le-crystal-manor" },
+  { label: "Le Crystal Manor", href: "/lecrystalmanor" },
   { label: "Accessibility", href: "#accessibility" },
 ]

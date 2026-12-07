@@ -56,7 +56,7 @@ function answer(q: string): Omit<Msg, "id" | "from"> {
   if (/banquet|hall|manor|wedding|book/.test(s))
     return {
       text: "Le Crystal Manor is the masjid's banquet hall. Booking details are on its page.",
-      link: { label: "Le Crystal Manor", href: "#le-crystal-manor" },
+      link: { label: "Le Crystal Manor", href: "/lecrystalmanor" },
     }
   return {
     text: `I can't answer that yet in this preview. Try one of the suggestions, or call the office at ${site.phone}.`,
