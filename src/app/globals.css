@@ -4,18 +4,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ICC "Calm" theme: warm ivory, deep masjid green, soft gold. */
+/* ICC "Calm" theme, matched to the chosen Calm homepage design:
+   warm off-white, ink navy text, masjid green accent, quiet sand for Jumuʼah. */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-display);
+  --font-heading: var(--font-body);
   --font-arabic: var(--font-amiri);
-  --color-wheel: var(--wheel);
-  --color-wheel-active: var(--wheel-active);
-  --color-gold: var(--gold);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-mint: var(--mint);
+  --color-sand: var(--sand);
+  --color-sand-line: var(--sand-line);
+  --color-night: var(--night);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,55 +43,37 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-calm: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 28px -14px rgb(16 24 40 / 0.16);
 }
 
 :root {
-  --background: oklch(0.982 0.008 85);
-  --foreground: oklch(0.24 0.03 170);
-  --card: oklch(0.995 0.004 85);
-  --card-foreground: oklch(0.24 0.03 170);
-  --popover: oklch(0.995 0.004 85);
-  --popover-foreground: oklch(0.24 0.03 170);
-  --primary: oklch(0.42 0.07 165);
-  --primary-foreground: oklch(0.985 0.008 85);
-  --secondary: oklch(0.95 0.015 150);
-  --secondary-foreground: oklch(0.3 0.05 165);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.45 0.02 170);
-  --accent: oklch(0.93 0.04 85);
-  --accent-foreground: oklch(0.45 0.08 70);
-  --gold: oklch(0.72 0.1 80);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.89 0.015 110);
-  --input: oklch(0.89 0.015 110);
-  --ring: oklch(0.55 0.09 165);
-  --wheel: oklch(0.965 0.012 120);
-  --wheel-active: oklch(0.42 0.07 165);
+  color-scheme: light;
+  --text-scale: 1;
+  --background: #f6f6f2;
+  --foreground: #101828;
+  --card: #ffffff;
+  --card-foreground: #101828;
+  --popover: #ffffff;
+  --popover-foreground: #101828;
+  --primary: #0b6b58;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f7;
+  --secondary-foreground: #101828;
+  --muted: #f2f4f7;
+  --muted-foreground: #475467;
+  --soft: #667085;
+  --line: #e4e7ec;
+  --accent: #e3f1ec;
+  --accent-foreground: #0b6b58;
+  --mint: #e7f3ef;
+  --sand: #f2f0ea;
+  --sand-line: #e3dfd5;
+  --night: #0c1a16;
+  --destructive: #b42318;
+  --border: #e4e7ec;
+  --input: #d0d5dd;
+  --ring: #0b6b58;
   --radius: 0.75rem;
-}
-
-.dark {
-  --background: oklch(0.2 0.02 170);
-  --foreground: oklch(0.95 0.01 85);
-  --card: oklch(0.24 0.025 170);
-  --card-foreground: oklch(0.95 0.01 85);
-  --popover: oklch(0.24 0.025 170);
-  --popover-foreground: oklch(0.95 0.01 85);
-  --primary: oklch(0.78 0.08 160);
-  --primary-foreground: oklch(0.2 0.02 170);
-  --secondary: oklch(0.28 0.03 170);
-  --secondary-foreground: oklch(0.95 0.01 85);
-  --muted: oklch(0.27 0.02 170);
-  --muted-foreground: oklch(0.76 0.02 150);
-  --accent: oklch(0.32 0.04 80);
-  --accent-foreground: oklch(0.85 0.09 80);
-  --gold: oklch(0.8 0.1 80);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.78 0.08 160);
-  --wheel: oklch(0.26 0.025 170);
-  --wheel-active: oklch(0.78 0.08 160);
 }
 
 @layer base {
@@ -96,17 +82,23 @@
   }
   html {
     @apply font-sans;
+    font-size: calc(100% * var(--text-scale));
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground;
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums tabular-nums;
   }
   h1, h2, h3 {
-    @apply font-heading;
-    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
