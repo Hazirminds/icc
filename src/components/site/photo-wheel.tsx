@@ -2,22 +2,16 @@
 
 import { useId, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { ArrowRight, BookOpen, CalendarDays, ChevronRight, Clock, HandCoins, LayoutGrid, Phone, PieChart, Users } from "lucide-react"
+import { ArrowRight, ChevronRight, LayoutGrid, PieChart } from "lucide-react"
 
-import { wheelItems, type WheelItem } from "@/lib/site-data"
+import { wheelItems } from "@/lib/site-data"
 import { format12h, hubCountdown, nextPrayer, spokenCountdown } from "@/lib/prayer-time"
 import { useNow } from "@/hooks/use-now"
 import { cn } from "@/lib/utils"
 import { C, VB, dir, petalPath, pt } from "./wheel-geometry"
-
-export const WHEEL_ICONS: Record<WheelItem["icon"], typeof Clock> = {
-  clock: Clock,
-  heart: HandCoins,
-  calendar: CalendarDays,
-  book: BookOpen,
-  users: Users,
-  phone: Phone,
-}
+import { WHEEL_ICONS } from "./wheel-icons"
+import { useDesign } from "./design-context"
+import { OrbitWheel, RotaryWheel } from "./wheels-alt"
 
 const R_IN = 150
 const R_OUT = 452
@@ -27,6 +21,8 @@ const IMG = 520
 
 export function PhotoWheel() {
   const [view, setView] = useState<"wheel" | "list">("wheel")
+  const { wheel } = useDesign()
+  const Chosen = wheel === 2 ? OrbitWheel : wheel === 3 ? RotaryWheel : Wheel
   return (
     <div id="main-menu" className="flex w-full min-w-0 flex-col items-center gap-4 scroll-mt-6">
       <div role="group" aria-label="Menu view" className="inline-flex gap-1 rounded-2xl border bg-card p-1 shadow-xs">
@@ -51,7 +47,7 @@ export function PhotoWheel() {
           </button>
         ))}
       </div>
-      {view === "wheel" ? <Wheel /> : <MenuList />}
+      {view === "wheel" ? <Chosen /> : <MenuList />}
     </div>
   )
 }

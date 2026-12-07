@@ -30,7 +30,7 @@ export function AskFab() {
           initial={{ opacity: 0, y: 16, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.95 }}
-          className="fixed right-[18px] bottom-[18px] z-[75] inline-flex h-[60px] items-center gap-2.5 rounded-full bg-[#0A4F42] pr-5 pl-2 font-bold text-white shadow-[0_18px_36px_-12px_rgba(11,107,88,.6)] max-[520px]:pr-2"
+          className="fixed right-[18px] bottom-[104px] z-[75] inline-flex h-[60px] items-center gap-2.5 rounded-full bg-[#0A4F42] pr-5 pl-2 font-bold text-white shadow-[0_18px_36px_-12px_rgba(11,107,88,.6)] max-[520px]:pr-2"
           aria-label="Ask the ICC assistant"
         >
           <span

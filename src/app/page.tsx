@@ -3,13 +3,15 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { PhotoWheel } from "@/components/site/photo-wheel"
 import { Assistant } from "@/components/site/assistant"
 import { MasjidVideo } from "@/components/site/masjid-video"
-import { JumuahCard, PrayerActions, TodayCard } from "@/components/site/prayer-cards"
+import { PrayerColumn } from "@/components/site/prayer-column"
 import { AskFab } from "@/components/site/ask-fab"
+import { DesignProvider } from "@/components/site/design-context"
+import { ReviewBar } from "@/components/site/review-bar"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 export default function Home() {
   return (
-    <>
+    <DesignProvider>
       <div id="top" />
       <SiteHeader />
       <main id="main">
@@ -58,16 +60,13 @@ export default function Home() {
             delay={0.1}
             className="flex flex-col gap-3.5 min-[760px]:max-[1279px]:grid min-[760px]:max-[1279px]:grid-cols-2 min-[760px]:max-[1279px]:grid-rows-[auto_1fr] min-[760px]:max-[1279px]:[grid-template-areas:'t_j'_'t_a']"
           >
-            <TodayCard className="flex-1 [grid-area:t]" />
-            <JumuahCard className="self-start [grid-area:j] min-[1280px]:self-auto" />
-            <div className="[grid-area:a]">
-              <PrayerActions />
-            </div>
+            <PrayerColumn />
           </BlurFade>
         </section>
       </main>
       <SiteFooter />
       <AskFab />
-    </>
+      <ReviewBar />
+    </DesignProvider>
   )
 }
