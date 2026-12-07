@@ -75,10 +75,7 @@ export function MasjidVideo({ className }: { className?: string }) {
       </a>
 
       <figcaption className="relative z-[2] max-w-[820px] p-[18px_16px_20px] text-white md:absolute md:bottom-0 md:left-0 md:p-[clamp(22px,3vw,52px)]">
-        <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[0.82rem] font-bold tracking-[0.12em] uppercase backdrop-blur-md">
-          Life at the masjid
-        </span>
-        <h2 className="mt-[0.35em] mb-[0.3em] text-[1.7rem] leading-[1.05] font-extrabold tracking-[-0.035em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)] md:text-[clamp(2rem,3.6vw,3.6rem)]">
+        <h2 className="mb-[0.3em] text-[1.7rem] leading-[1.05] font-extrabold tracking-[-0.035em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)] md:text-[clamp(2rem,3.6vw,3.6rem)]">
           Step inside the prayer hall of the Islamic Center of Cary.
         </h2>
         <p className="mb-[18px] text-[1.05rem] opacity-90">{site.address}</p>

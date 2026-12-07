@@ -1,4 +1,5 @@
 "use client"
+// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
 
 // "Schedule a visit": the masjid's Google Form rebuilt in the page. shadcn Card, Popover + Calendar
 // (Saturdays only), RadioGroup, Input, Textarea, Label and Sonner toast; Aceternity Glowing Effect
@@ -17,8 +18,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
-import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const fmt = (d?: Date) => (d ? d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : "")
@@ -125,7 +125,6 @@ export function VisitForm() {
 
       {/* Form */}
       <div className="relative rounded-[28px] border p-1.5">
-        <GlowingEffect spread={40} glow disabled={false} proximity={70} inactiveZone={0.05} borderWidth={2} />
         <div className="relative rounded-[22px] bg-card p-5 shadow-calm sm:p-7">
           {sent ? (
             <div role="status" className="flex flex-col items-center py-10 text-center">
@@ -218,11 +217,11 @@ export function VisitForm() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
                 <p className="text-[0.85rem] text-muted-foreground">Takes about two minutes.</p>
-                <ShimmerButton type="submit" background="#0b6b58" shimmerColor="#9fe3cf" borderRadius="14px" className="h-12 px-6 text-base font-semibold">
+                <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
                   <span className="flex items-center gap-2">
                     Request a visit <IconSend aria-hidden className="size-5" stroke={1.8} />
                   </span>
-                </ShimmerButton>
+                </Button>
               </div>
             </form>
           )}

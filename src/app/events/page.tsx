@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -46,7 +47,9 @@ export default function EventsPage() {
             </a>
           </p>
         </BlurFade>
-        <EventsBrowser />
+        <Suspense>
+          <EventsBrowser />
+        </Suspense>
       </main>
       <SiteFooter />
     </>

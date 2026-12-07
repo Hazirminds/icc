@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { Search, X } from "lucide-react"
 
 import { EVENT_CATEGORIES, events, type EventCategory, type MasjidEvent } from "@/lib/events-data"
@@ -21,9 +22,11 @@ function matches(e: MasjidEvent, cat: EventCategory | "all") {
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 
 export function EventsBrowser() {
+  const param = useSearchParams().get("category")
+  const initialCategory: EventCategory | "all" = EVENT_CATEGORIES.some((c) => c.id === param) ? (param as EventCategory) : "all"
   const now = useNow(60_000)
   const today = now ? isoDay(now) : null
-  const [cat, setCat] = useState<EventCategory | "all">("all")
+  const [cat, setCat] = useState<EventCategory | "all">(initialCategory)
   const [q, setQ] = useState("")
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
 
@@ -162,7 +165,7 @@ export function EventsBrowser() {
           <section key={year} id={`year-${year}`} aria-labelledby={`y-${year}`} className="mb-14 scroll-mt-40">
             <div className="mb-5 flex items-baseline justify-between gap-3 border-b pb-3">
               <h2 id={`y-${year}`} className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-extrabold tracking-[-0.03em]">
-                {yi === 0 && current.length + upcoming.length === 0 ? `Recent events · ${year}` : year}
+                {yi === 0 && current.length + upcoming.length === 0 ? `Recent events, ${year}` : year}
               </h2>
               <span className="text-[0.9rem] text-soft">
                 {list.length} event{list.length === 1 ? "" : "s"}

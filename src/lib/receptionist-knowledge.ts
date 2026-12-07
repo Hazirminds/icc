@@ -159,7 +159,7 @@ export function answer(q: string, now = new Date()): Reply {
   if (/youth|teen|sport/.test(s))
     return {
       text: "ICC Youth runs socials, halaqahs and sports for ages 13 and up. See their past and current events.",
-      actions: [{ kind: "link", label: "Youth events", href: "/events" }],
+      actions: [{ kind: "link", label: "ICC Youth", href: "/youth" }, { kind: "link", label: "Youth events", href: "/events?category=youth" }],
     }
 
   return {

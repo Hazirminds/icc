@@ -1,4 +1,5 @@
 "use client"
+// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
 
 // Volunteer signup: the masjid's form rebuilt in the page. The nine areas are large selectable
 // tiles (shadcn Checkbox), then name, email and phone (all required on the masjid's form).
@@ -26,8 +27,7 @@ import { volunteerAreas } from "@/lib/contact-data"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
-import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const ICONS = {
@@ -147,7 +147,6 @@ export function VolunteerForm() {
       </fieldset>
 
       <div className="relative mt-8 rounded-[28px] border p-1.5">
-        <GlowingEffect spread={40} glow disabled={false} proximity={70} inactiveZone={0.05} borderWidth={2} />
         <div className="relative grid gap-4 rounded-[22px] bg-card p-5 shadow-calm sm:grid-cols-3 sm:p-7">
           <p className="text-[1.15rem] font-bold sm:col-span-3">How can we reach you?</p>
           <div>
@@ -175,11 +174,11 @@ export function VolunteerForm() {
                 "No areas chosen yet"
               )}
             </p>
-            <ShimmerButton type="submit" background="#0b6b58" shimmerColor="#9fe3cf" borderRadius="14px" className="h-12 px-6 text-base font-semibold">
+            <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
               <span className="flex items-center gap-2">
                 Sign up to volunteer <IconSend aria-hidden className="size-5" stroke={1.8} />
               </span>
-            </ShimmerButton>
+            </Button>
           </div>
         </div>
       </div>

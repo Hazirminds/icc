@@ -4,7 +4,6 @@ import Link from "next/link"
 import { IconArrowRight, IconBook2, IconBriefcase2, IconCalendarWeek, IconMail, IconPhone, IconSchool } from "@tabler/icons-react"
 
 import { fullTime, hiring, iqra, sunday } from "@/lib/iqra-data"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 export const metadata: Metadata = {
@@ -54,7 +53,6 @@ export default function IqraHome() {
       <section aria-label="Programs" className={`${wrap} grid gap-4 pb-[clamp(48px,6vw,80px)] md:grid-cols-2`}>
         {PROGRAMS.map(({ href, Icon, title, image, alt, lead, facts, cta }) => (
           <div key={href} className="relative rounded-[30px] border border-[var(--sand-line)] p-1.5">
-            <GlowingEffect spread={40} glow disabled={false} proximity={70} inactiveZone={0.05} borderWidth={2} />
             <Link href={href} className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-white focus-visible:outline-3 focus-visible:outline-offset-2">
               <div className="relative aspect-[16/9] overflow-hidden bg-[var(--mint)]">
                 <Image src={image} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />

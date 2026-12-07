@@ -85,7 +85,7 @@ function Avatar({ size = 48 }: { size?: number }) {
     <span
       aria-hidden
       style={{ width: size, height: size }}
-      className="relative grid shrink-0 place-items-center rounded-full bg-[radial-gradient(120%_120%_at_25%_15%,#2FD3A6_0%,#0E8C70_45%,#06493B_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_6px_16px_-6px_rgba(6,73,59,.7)]"
+      className="relative grid shrink-0 place-items-center rounded-full bg-primary text-white"
     >
       <Sparkles className="size-[50%] [&_path:nth-child(n+2)]:stroke-[#FCD34D]" />
       <span className="absolute right-0 bottom-0.5 size-[11px] rounded-full border-2 border-white bg-[#12B76A]" />
@@ -250,7 +250,7 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
         <Avatar />
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.02rem] font-bold">ICC Receptionist</h2>
-          <p className="text-[0.82rem] text-soft">Answers questions · connects you to the right person</p>
+          <p className="text-[0.82rem] text-soft">Answers questions and connects you to the right person</p>
         </div>
         {route === null && (
           <button

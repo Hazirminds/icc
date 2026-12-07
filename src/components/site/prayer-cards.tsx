@@ -37,7 +37,7 @@ export function TodayCard({ className }: { className?: string }) {
         <h3 id="today-title" className="text-[1.1rem] font-bold tracking-[-0.02em]">
           Today&rsquo;s prayers
         </h3>
-        <p className="text-[0.8rem] text-soft">{date ? `${date} · sample times` : "Sample times"}</p>
+        <p className="text-[0.8rem] text-soft">{date ? `${date}, sample times` : "Sample times"}</p>
       </div>
 
       <div className="mb-2.5 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 rounded-[18px] bg-primary px-4 py-3.5 text-white">
@@ -134,7 +134,7 @@ export function JumuahCard({ className }: { className?: string }) {
           <h3 id="jumuah-title" className="text-[1.1rem] font-bold tracking-[-0.02em]">
             Friday Jumuʼah
           </h3>
-          <p className="text-[0.8rem] text-muted-foreground">{friday} · 3 shifts · lecture, then khutbah</p>
+          <p className="text-[0.8rem] text-muted-foreground">{friday}: three shifts, each a lecture then the khutbah</p>
         </div>
       </div>
       <ol className="grid grid-cols-1 gap-2 min-[421px]:grid-cols-3">

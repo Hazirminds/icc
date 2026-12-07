@@ -1,4 +1,5 @@
 "use client"
+// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
 
 // The hall at a glance: Magic UI Hero Video Dialog for the tour beside three cards with the
 // Aceternity Glowing Effect border and Magic UI Number Ticker. Tabler icons.
@@ -6,13 +7,11 @@
 import { IconSofa, IconToolsKitchen3, IconUsersGroup } from "@tabler/icons-react"
 
 import { manor } from "@/lib/manor-data"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
-import { NumberTicker } from "@/components/ui/number-ticker"
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 const FACTS = [
-  { Icon: IconUsersGroup, title: <><NumberTicker value={manor.capacity} className="text-[var(--m-ink)]" /> guests</>, text: "Seated, with round tables or long head tables." },
+  { Icon: IconUsersGroup, title: <>{manor.capacity} guests</>, text: "Seated, with round tables or long head tables." },
   { Icon: IconToolsKitchen3, title: "Commercial kitchen", text: "On site, for your caterer to prepare and serve." },
   { Icon: IconSofa, title: "A stage for the head table", text: "Ready for floral arches, drapes and the couple’s seating." },
 ]
@@ -41,7 +40,6 @@ export function ManorHighlights() {
             <li key={i} className="flex-1">
               <BlurFade inView delay={0.1 + i * 0.06} className="h-full">
                 <div className="relative h-full rounded-[24px] border border-[var(--m-line)] p-1">
-                  <GlowingEffect spread={40} glow disabled={false} proximity={64} inactiveZone={0.05} borderWidth={2} />
                   <div className="relative flex h-full items-center gap-4 rounded-[20px] bg-[var(--m-pearl)] px-5 py-5">
                     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--m-blush)] text-[var(--m-rose-deep)]">
                       <Icon aria-hidden className="size-6" stroke={1.6} />

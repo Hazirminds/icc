@@ -6,8 +6,7 @@ import { fullTime, hiring } from "@/lib/iqra-data"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
-import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
   title: "Iqra Academy Full-time School · Islamic Center of Cary",
@@ -40,11 +39,11 @@ export default function FullTimeSchool() {
           <p className="mt-3 max-w-[56ch] text-[1rem] leading-relaxed text-muted-foreground">{fullTime.goal}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href={fullTime.registerUrl} target="_blank" rel="noreferrer" className="rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-4">
-              <ShimmerButton tabIndex={-1} background="#1f4d34" shimmerColor="#efe4c2" borderRadius="16px" className="h-14 px-7 text-[1.02rem] font-semibold">
+              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "#1f4d34", borderRadius: "16px" }}>
                 <span className="flex items-center gap-2">
                   Register a student <IconArrowUpRight aria-hidden className="size-5" />
                 </span>
-              </ShimmerButton>
+              </Button>
             </a>
             <span className="rounded-full bg-[var(--i-gold-soft)] px-4 py-1.5 text-[0.92rem] font-semibold text-[#4a3a0c]">{fullTime.financialAid}</span>
           </div>
@@ -70,7 +69,6 @@ export default function FullTimeSchool() {
               const Icon = SUBJECT_ICONS[i]
               return (
                 <li key={s.title} className="relative rounded-[26px] border border-[var(--sand-line)] p-1.5">
-                  <GlowingEffect spread={36} glow disabled={false} proximity={60} inactiveZone={0.05} borderWidth={2} />
                   <div className="relative h-full rounded-[20px] bg-white p-6">
                     <span className="grid size-12 place-items-center rounded-2xl bg-[var(--mint)] text-primary">
                       <Icon aria-hidden className="size-6" stroke={1.6} />

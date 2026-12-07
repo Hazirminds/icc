@@ -1,4 +1,5 @@
 "use client"
+// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
 
 // Hero, light and warm: the hall photos crossfade with a slow zoom in a large framed panel (Motion),
 // with a soft blurred copy of the same photo as the page background. Magic UI Word Rotate (kept, as
@@ -9,15 +10,12 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { IconArrowDown, IconHeadset, IconPlayerPauseFilled, IconPlayerPlayFilled, IconToolsKitchen3, IconUsersGroup, IconRosette } from "@tabler/icons-react"
+import { IconArrowDown, IconHeadset, IconPlayerPauseFilled, IconPlayerPlayFilled, IconToolsKitchen3, IconUsersGroup } from "@tabler/icons-react"
 
 import { manor, manorPhotos } from "@/lib/manor-data"
 import { WordRotate } from "@/components/ui/word-rotate"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { ShimmerButton } from "@/components/ui/shimmer-button"
-import { BorderBeam } from "@/components/ui/border-beam"
-import { NumberTicker } from "@/components/ui/number-ticker"
-import { HoverBorderGradient } from "@/components/ui/hover-border-gradient"
+import { Button } from "@/components/ui/button"
 import { useReceptionist } from "@/components/site/receptionist"
 import { cn } from "@/lib/utils"
 
@@ -39,15 +37,7 @@ export function ManorHero() {
   const slide = SLIDES[i]
 
   return (
-    <section aria-labelledby="manor-title" className="relative isolate overflow-hidden">
-      {/* Ambient background: the current photo, softly blurred */}
-      <AnimatePresence initial={false}>
-        <motion.div key={slide.src} aria-hidden className="absolute inset-0 -z-20" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4 }}>
-          <Image src={slide.src} alt="" fill sizes="60vw" className="scale-110 object-cover opacity-45 blur-3xl saturate-[.85]" />
-        </motion.div>
-      </AnimatePresence>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(246,241,235,.55),rgba(246,241,235,.92)_70%,var(--m-ivory))]" />
-
+    <section aria-labelledby="manor-title" className="relative isolate overflow-hidden bg-[var(--m-ivory)]">
       <div className="mx-auto grid max-w-[1760px] items-center gap-10 px-[clamp(18px,4vw,64px)] pt-8 pb-16 lg:min-h-[min(80svh,720px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-16">
         <div>
           <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-[var(--m-muted)]">
@@ -57,8 +47,8 @@ export function ManorHero() {
             <span aria-hidden className="px-1.5">/</span>
             <span aria-current="page">Le Crystal Manor</span>
           </nav>
-          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--m-line)] bg-white/70 px-3.5 py-1.5 text-[0.9rem] font-medium text-[var(--m-rose-deep)] backdrop-blur">
-            <IconRosette aria-hidden className="size-4" stroke={1.7} /> The banquet hall at the Islamic Center of Cary
+          <p className="text-[1rem] font-medium text-[var(--m-rose-deep)]">
+            The banquet hall at the Islamic Center of Cary
           </p>
           <BlurFade delay={0.1} duration={0.7}>
             <h1 id="manor-title" className="font-display mt-5 text-[clamp(3rem,6.2vw,5.6rem)] leading-[0.95] font-semibold text-balance text-[var(--m-plum)]">
@@ -75,21 +65,15 @@ export function ManorHero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#reserve" className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4">
-              <ShimmerButton tabIndex={-1} background="#2f2420" shimmerColor="#eadcc4" className="h-14 px-7 text-[1.02rem] font-semibold">
+              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "#2f2420" }}>
                 <span className="flex items-center gap-2">
                   Request a date <IconArrowDown aria-hidden className="size-5" stroke={1.8} />
                 </span>
-              </ShimmerButton>
+              </Button>
             </a>
-            <HoverBorderGradient
-              as="button"
-              type="button"
-              onClick={() => connect("hall")}
-              containerClassName="rounded-full border-[var(--m-line)] [--hbg:#fffdfa]"
-              className="flex h-[52px] items-center gap-2 bg-[var(--m-pearl)] px-6 font-semibold text-[var(--m-ink)]"
-            >
+            <button type="button" onClick={() => connect("hall")} className="flex h-[52px] items-center gap-2 bg-[var(--m-pearl)] px-6 font-semibold text-[var(--m-ink)] rounded-full border border-[var(--m-line)] transition-colors hover:border-[var(--m-rose)]">
               <IconHeadset aria-hidden className="size-5 text-[var(--m-rose)]" stroke={1.7} /> Talk to a person
-            </HoverBorderGradient>
+            </button>
           </div>
         </div>
 
@@ -108,7 +92,6 @@ export function ManorHero() {
               </motion.div>
             </AnimatePresence>
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.28),transparent_30%,transparent_70%,rgba(0,0,0,.35))]" />
-            <BorderBeam size={180} duration={9} colorFrom="#eadcc4" colorTo="#a47864" borderWidth={2} />
 
             {/* progress + pause */}
             <div className="absolute inset-x-5 bottom-5 flex items-center gap-3">
@@ -132,7 +115,7 @@ export function ManorHero() {
             {/* Key facts on the photo */}
             <div className="absolute top-5 left-5 flex flex-col gap-2.5 sm:flex-row">
               {[
-                { Icon: IconUsersGroup, big: <NumberTicker value={manor.capacity} className="text-white" />, small: "guests, seated" },
+                { Icon: IconUsersGroup, big: String(manor.capacity), small: "guests, seated" },
                 { Icon: IconToolsKitchen3, big: "Commercial", small: "kitchen on site" },
               ].map(({ Icon, big, small }, k) => (
                 <motion.div

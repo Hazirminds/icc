@@ -1,4 +1,5 @@
 "use client"
+// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
 
 // "Get in touch": the masjid's contact form, plus a topic choice that shows who the message
 // would go to. shadcn RadioGroup, Input, Textarea, Label; Aceternity Glowing Effect; Magic UI
@@ -13,8 +14,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { GlowingEffect } from "@/components/ui/glowing-effect"
-import { ShimmerButton } from "@/components/ui/shimmer-button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const field = "h-12 rounded-xl bg-white text-base"
@@ -54,7 +54,6 @@ export function ContactForm() {
 
   return (
     <div className="relative rounded-[28px] border p-1.5">
-      <GlowingEffect spread={40} glow disabled={false} proximity={70} inactiveZone={0.05} borderWidth={2} />
       <div className="relative rounded-[22px] bg-card p-5 shadow-calm sm:p-7">
         {sent ? (
           <div role="status" className="flex flex-col items-center py-10 text-center">
@@ -124,11 +123,11 @@ export function ContactForm() {
               {err("message")}
             </div>
             <div className="flex justify-end sm:col-span-2">
-              <ShimmerButton type="submit" background="#0b6b58" shimmerColor="#9fe3cf" borderRadius="14px" className="h-12 px-6 text-base font-semibold">
+              <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
                 <span className="flex items-center gap-2">
                   Send message <IconSend aria-hidden className="size-5" stroke={1.8} />
                 </span>
-              </ShimmerButton>
+              </Button>
             </div>
           </form>
         )}

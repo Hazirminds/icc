@@ -8,7 +8,6 @@ import { DesignProvider } from "@/components/site/design-context"
 import { ReviewBar } from "@/components/site/review-bar"
 import { EventsStrip } from "@/components/site/events-strip"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { AnimatedShinyText } from "@/components/ui/animated-shiny-text"
 import { WordRotate } from "@/components/ui/word-rotate"
 
 export default function Home() {
@@ -23,10 +22,6 @@ export default function Home() {
           className="mx-auto grid max-w-[1800px] grid-cols-1 gap-[clamp(20px,3vw,40px)] px-[clamp(16px,3.2vw,56px)] pt-2 pb-[clamp(28px,4vw,48px)] [grid-template-areas:'intro'_'wheel'_'assist'] min-[1000px]:grid-cols-[minmax(0,1.2fr)_minmax(360px,.8fr)] min-[1000px]:grid-rows-[auto_1fr] min-[1000px]:items-start min-[1000px]:[grid-template-areas:'wheel_intro'_'wheel_assist']"
         >
           <BlurFade delay={0.05} className="[grid-area:intro] min-[1000px]:pt-6">
-            <p className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1 text-[0.88rem] font-semibold">
-              <span aria-hidden className="size-2 rounded-full bg-primary shadow-[0_0_0_4px_rgba(11,107,88,.18)]" />
-              <AnimatedShinyText className="mx-0 max-w-none text-muted-foreground">Assalamu alaikum, welcome</AnimatedShinyText>
-            </p>
             <h1 id="hero-title" className="my-[0.3em] text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.05] font-extrabold tracking-[-0.035em]">
               <span className="sr-only">Everything at the masjid, in one place: prayer, learning, community and giving.</span>
               <span aria-hidden>

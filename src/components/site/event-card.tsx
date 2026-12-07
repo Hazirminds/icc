@@ -116,7 +116,7 @@ export function EventCard({ event, status, priority, featured, variant = "grid" 
           </motion.div>
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/35 to-black/70" />
           <div className="relative flex h-full flex-col p-6 text-white">
-            <p className="text-[0.85rem] font-semibold opacity-90">{dateLabel(event)}{status ? ` · ${status === "now" ? "Happening now" : "Coming up"}` : ""}</p>
+            <p className="text-[0.85rem] font-semibold opacity-90">{dateLabel(event)}{status ? `, ${status === "now" ? "happening now" : "coming up"}` : ""}</p>
             <motion.h3 layoutId={`title-${uid}`} className="mt-1.5 text-[1.35rem] leading-tight font-extrabold tracking-[-0.02em] [text-wrap:balance] md:text-[1.6rem]">
               <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
                 {event.title}

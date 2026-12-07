@@ -54,7 +54,7 @@ export function NightToday({ className }: { className?: string }) {
           <h3 id="today-title" className="text-[1.1rem] font-bold">
             Today&rsquo;s prayers
           </h3>
-          <p className="text-[0.8rem] text-[#E8F2EE]/60">{date ? `${date} · sample times` : "Sample times"}</p>
+          <p className="text-[0.8rem] text-[#E8F2EE]/60">{date ? `${date}, sample times` : "Sample times"}</p>
         </div>
 
         <div className="mb-3 flex items-center gap-4 rounded-[18px] border border-white/10 bg-white/5 p-3.5">
@@ -73,7 +73,7 @@ export function NightToday({ className }: { className?: string }) {
             <small className="text-[0.78rem] font-semibold text-[#9FE3CF]">Next prayer</small>
             <p className="text-[1.7rem] leading-tight font-extrabold tracking-[-0.03em] text-white">{next?.prayer.name ?? " "}</p>
             <p className="text-[0.85rem] text-[#E8F2EE]/75">
-              {next ? `Adhan ${format12h(next.prayer.adhan)} · Iqamah ${format12h(next.prayer.iqamah)}` : " "}
+              {next ? `Adhan ${format12h(next.prayer.adhan)}, iqamah ${format12h(next.prayer.iqamah)}` : " "}
             </p>
             <span className="sr-only">{next ? `${spokenCountdown(next.secondsLeft)} until the adhan.` : ""}</span>
           </div>
@@ -141,7 +141,7 @@ export function NightJumuah({ className }: { className?: string }) {
             <h3 id="jumuah-title" className="text-[1.1rem] font-bold text-white">
               Friday Jumuʼah
             </h3>
-            <p className="text-[0.8rem] text-[#C9D9D3]">{friday} · 3 shifts · lecture, then khutbah</p>
+            <p className="text-[0.8rem] text-[#C9D9D3]">{friday}: three shifts, each a lecture then the khutbah</p>
           </div>
         </div>
         <ol className="grid grid-cols-1 gap-2 min-[421px]:grid-cols-3">
@@ -178,7 +178,7 @@ export function TilesToday({ className }: { className?: string }) {
         <h3 id="today-title" className="text-[1.1rem] font-bold">
           Today&rsquo;s prayers
         </h3>
-        <p className="text-[0.8rem] text-soft">{date ? `${date} · sample times` : "Sample times"}</p>
+        <p className="text-[0.8rem] text-soft">{date ? `${date}, sample times` : "Sample times"}</p>
       </div>
 
       <div className="mb-3 rounded-[18px] border border-[#CFE6DE] bg-[#F1F8F5] p-3.5">
@@ -255,7 +255,7 @@ export function TilesJumuah({ className }: { className?: string }) {
           <h3 id="jumuah-title" className="text-[1.1rem] font-bold">
             Friday Jumuʼah
           </h3>
-          <p className="text-[0.8rem] text-muted-foreground">{friday} · 3 shifts · lecture, then khutbah</p>
+          <p className="text-[0.8rem] text-muted-foreground">{friday}: three shifts, each a lecture then the khutbah</p>
         </div>
       </div>
       <ol className="grid grid-cols-1 gap-2 min-[421px]:grid-cols-3">

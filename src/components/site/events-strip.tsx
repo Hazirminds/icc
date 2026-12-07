@@ -32,7 +32,6 @@ export function EventsStrip() {
     <section id="programs" aria-labelledby="events-title" className="scroll-mt-24 py-[clamp(32px,4vw,56px)]">
       <div className="mx-auto mb-2 flex max-w-[1800px] flex-wrap items-end justify-between gap-3 px-[clamp(16px,3.2vw,56px)]">
         <div>
-          <p className="text-[0.88rem] font-semibold text-muted-foreground">On the calendar</p>
           <h2 id="events-title" className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-extrabold tracking-[-0.03em]">
             Events at the masjid
           </h2>

@@ -23,7 +23,7 @@ const COLUMNS = [
     links: [
       { label: "All events", href: "/events" },
       { label: "Iqra Academy", href: "/iqra-academy" },
-      { label: "ICC Youth", href: "/events" },
+      { label: "ICC Youth", href: "/youth" },
       { label: "Revert Program and Interfaith", href: "/revert-and-interfaith" },
     ],
   },
