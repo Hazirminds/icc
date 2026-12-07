@@ -8,7 +8,6 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { ManorHero } from "@/components/manor/manor-hero"
 import { ManorHighlights } from "@/components/manor/manor-highlights"
 import { ManorGallery } from "@/components/manor/manor-gallery"
-import { ManorRouting } from "@/components/manor/manor-routing"
 import { ManorReserve } from "@/components/manor/manor-reserve"
 import { manor } from "@/lib/manor-data"
 
@@ -28,7 +27,6 @@ export default function ManorPage() {
         <ManorHero />
         <ManorHighlights />
         <ManorGallery />
-        <ManorRouting />
         <ManorReserve />
         <p className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,64px)] pb-10 text-center text-[0.82rem] text-[var(--m-muted)]">
           Design preview: requests are not sent yet. Hall details, photos and the video tour are from the masjid&rsquo;s current page.{" "}

@@ -1,8 +1,7 @@
 "use client"
 
 // Gallery: Aceternity "Parallax Scroll" (three columns drifting at different speeds as you scroll the
-// page) and a lightbox built on shadcn Dialog with sliding photo transitions. Plus a Magic UI Marquee
-// ribbon of the hall. Tabler icons.
+// page) and a lightbox built on shadcn Dialog with sliding photo transitions. Tabler icons.
 
 import { useRef, useState } from "react"
 import Image from "next/image"
@@ -11,13 +10,12 @@ import { IconArrowsMaximize, IconChevronLeft, IconChevronRight } from "@tabler/i
 
 import { manorPhotos } from "@/lib/manor-data"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
-import { Marquee } from "@/components/ui/marquee"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 const COLUMNS = [
   [0, 3],
-  [1, 4, 2],
-  [5, 2],
+  [1, 4],
+  [2, 5],
 ]
 
 export function ManorGallery() {
@@ -75,14 +73,6 @@ export function ManorGallery() {
         </div>
       </div>
 
-      {/* Ribbon */}
-      <Marquee pauseOnHover className="mt-14 [--duration:45s] [--gap:1rem]" aria-hidden>
-        {manorPhotos.map((p) => (
-          <div key={p.src} className="relative h-28 w-48 overflow-hidden rounded-2xl opacity-90 md:h-36 md:w-64">
-            <Image src={p.src} alt="" fill sizes="256px" className="object-cover" />
-          </div>
-        ))}
-      </Marquee>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent

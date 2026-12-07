@@ -53,8 +53,8 @@ export function ManorReserve() {
 
   return (
     <section id="reserve" aria-labelledby="reserve-title" className="relative isolate scroll-mt-20 overflow-hidden py-[clamp(64px,8vw,120px)]">
-      <Particles className="absolute inset-0 -z-10" quantity={reduce ? 0 : 60} color="#C6A15B" size={0.5} staticity={60} />
-      <div aria-hidden className="absolute -top-40 left-1/2 -z-10 size-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,218,221,.8),transparent_65%)]" />
+      <Particles className="absolute inset-0 -z-10" quantity={reduce ? 0 : 40} color="#A47864" size={0.4} staticity={60} />
+      <div aria-hidden className="absolute -top-40 left-1/2 -z-10 size-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(239,226,216,.9),transparent_65%)]" />
       <div className="mx-auto max-w-[1180px] px-[clamp(18px,4vw,64px)]">
         <BlurFade inView className="text-center">
           <p className="text-[0.82rem] font-semibold tracking-[0.18em] text-[var(--m-rose)] uppercase">Reservations</p>
@@ -199,7 +199,7 @@ export function ManorReserve() {
                         </ul>
                         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
                           <p className="text-[0.85rem] text-[var(--m-muted)]">Takes under a minute.</p>
-                          <ShimmerButton type="submit" background="linear-gradient(110deg,#8e3a52,#b4536d)" shimmerColor="#f4e4bf" borderRadius="999px" className="h-13 px-7 text-[1.02rem] font-bold">
+                          <ShimmerButton type="submit" background="#2f2420" shimmerColor="#eadcc4" borderRadius="999px" className="h-13 px-7 text-[1.02rem] font-bold">
                             <span className="flex items-center gap-2">
                               Request this date <IconCalendarCheck aria-hidden className="size-5" stroke={1.8} />
                             </span>
@@ -232,7 +232,7 @@ export function ManorReserve() {
                           <p className="text-[var(--m-muted)]">Hall reservations · {c.phone}</p>
                         </div>
                       </div>
-                      <HoverBorderGradient as="a" href={`tel:${c.tel}`} containerClassName="w-full rounded-full [--hbg:#8e3a52]" className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--m-rose-deep)] font-semibold text-white">
+                      <HoverBorderGradient as="a" href={`tel:${c.tel}`} containerClassName="w-full rounded-full [--hbg:#2f2420]" className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--m-plum)] font-semibold text-white">
                         <IconPhoneCall aria-hidden className="size-5" stroke={1.7} /> Call {c.name.replace("Br. ", "")}
                       </HoverBorderGradient>
                     </motion.div>

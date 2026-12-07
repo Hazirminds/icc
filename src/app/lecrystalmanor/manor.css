@@ -1,18 +1,18 @@
-/* Le Crystal Manor has its own look: ivory, blush rose, champagne gold and a plum night tone,
-   taken from the hall's own décor (blush drapes, white linens, crystal chandeliers, gold accents). */
+/* Le Crystal Manor palette: a current warm-neutral look (cloud cream, mocha, cocoa, soft champagne),
+   matched to the hall's white linens and blush florals. Variable names are kept so every section follows. */
 .manor {
-  --m-ivory: #fbf6f1;
-  --m-pearl: #fffdfb;
-  --m-blush: #f3dadd;
-  --m-rose: #b4536d;
-  --m-rose-deep: #8e3a52;
-  --m-gold: #c6a15b;
-  --m-gold-soft: #ead8b0;
-  --m-plum: #2a1b2a;
-  --m-plum-2: #3b2639;
-  --m-ink: #2b2026;
-  --m-muted: #6f5f66;
-  --m-line: #ecdfd8;
+  --m-ivory: #f6f1eb; /* cloud cream page */
+  --m-pearl: #fffdfa; /* cards */
+  --m-blush: #efe2d8; /* soft sand-rose tint */
+  --m-rose: #a47864; /* mocha accent */
+  --m-rose-deep: #6f4a3b; /* deep mocha for text accents and buttons */
+  --m-gold: #c2a37a; /* soft champagne */
+  --m-gold-soft: #eadcc4;
+  --m-plum: #2f2420; /* cocoa (dark tone) */
+  --m-plum-2: #43342d;
+  --m-ink: #2a211d;
+  --m-muted: #77675e;
+  --m-line: #e8ddd3;
   background: var(--m-ivory);
   color: var(--m-ink);
 }
@@ -20,12 +20,6 @@
   font-family: var(--font-manor-display), Georgia, serif;
   letter-spacing: -0.01em;
 }
-.manor .gold-text {
-  background: linear-gradient(100deg, #e9d4a3 0%, #c6a15b 40%, #f4e4bf 60%, #b38a43 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .manor :focus-visible {
-  outline-color: var(--m-rose);
+  outline-color: var(--m-rose-deep);
 }

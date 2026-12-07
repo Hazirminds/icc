@@ -85,10 +85,7 @@ export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
           ))}
         </div>
       </div>
-      <p aria-hidden className="mx-auto mt-14 max-w-[1500px] bg-gradient-to-b from-[#F2F0EA] to-[#E3E8E4] bg-clip-text text-center text-[clamp(3.5rem,13vw,12rem)] leading-none font-extrabold tracking-[-0.04em] text-transparent select-none">
-        Cary Masjid
-      </p>
-      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
+      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-12 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
         <p>&copy; {site.name}</p>
         <p>Design preview. Prayer times shown are sample data.</p>
       </div>
