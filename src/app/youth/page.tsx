@@ -17,11 +17,12 @@ export const metadata: Metadata = {
 }
 
 const wrap = "mx-auto max-w-[1500px] px-[clamp(16px,3.2vw,56px)]"
-const H2 = "text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.02] font-extrabold tracking-[-0.035em]"
+const H2 = "text-[clamp(2rem,3.8vw,3.2rem)] leading-[1] font-extrabold tracking-[-0.04em]"
 // The youth brand colour, from the ICC Youth logo.
 const TEAL = "#0098b3"
 
-const recent = events.filter((e) => e.categories.includes("youth")).slice(0, 4)
+const youthEvents = events.filter((e) => e.categories.includes("youth"))
+const recent = youthEvents.slice(0, 4)
 const ext = { target: "_blank", rel: "noreferrer" } as const
 
 export default function YouthPage() {
@@ -29,28 +30,28 @@ export default function YouthPage() {
     <>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
-        {/* Intro: black, like the youth logo */}
-        <section aria-labelledby="page-title" className="bg-black text-white">
-          <div className={`${wrap} grid items-center gap-10 py-[clamp(48px,7vw,104px)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]`}>
-            <div>
-              <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-white/60">
-                <Link href="/" className="hover:text-white hover:underline">
-                  Home
-                </Link>
-                <span aria-hidden className="px-1.5">/</span>
-                <span aria-current="page">ICC Youth</span>
-              </nav>
-              <BlurFade>
-                <h1 id="page-title" className="max-w-[13ch] text-[clamp(2.8rem,6.6vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">
-                  A home for the youth of our community.
-                </h1>
-                <p className="mt-6 max-w-[52ch] text-[1.12rem] leading-relaxed text-white/75">
-                  Halaqahs, socials, sports, volunteering and mentorship for {youth.ages.toLowerCase()} at the Islamic Center of Cary.
-                </p>
-              </BlurFade>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a href={youth.whatsapp} {...ext} className="inline-flex min-h-13 items-center gap-2.5 rounded-full px-6 font-semibold text-black transition-opacity hover:opacity-90" style={{ background: TEAL }}>
+      <main id="main" className="bg-black text-white">
+        {/* Intro: headline, then the group photo uncropped */}
+        <section aria-labelledby="page-title" className={`${wrap} pt-8 pb-4 md:pt-12`}>
+          <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-white/60">
+            <Link href="/" className="hover:text-white hover:underline">
+              Home
+            </Link>
+            <span aria-hidden className="px-1.5">/</span>
+            <span aria-current="page">ICC Youth</span>
+          </nav>
+          <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
+            <BlurFade>
+              <h1 id="page-title" className="max-w-[13ch] text-[clamp(3rem,7vw,6.6rem)] leading-[0.92] font-extrabold tracking-[-0.05em]">
+                A home for the youth of our community.
+              </h1>
+            </BlurFade>
+            <div className="lg:pb-3">
+              <p className="max-w-[46ch] text-[1.12rem] leading-relaxed text-white/75">
+                Halaqahs, socials, sports, volunteering and mentorship for {youth.ages.toLowerCase()} at the Islamic Center of Cary.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href={youth.whatsapp} {...ext} className="inline-flex min-h-13 items-center gap-2.5 rounded-full px-6 font-semibold text-black transition-transform hover:-translate-y-0.5" style={{ background: TEAL }}>
                   <SiWhatsapp aria-hidden size={20} /> Join the WhatsApp group
                 </a>
                 <a href={youth.instagram.href} {...ext} className="inline-flex min-h-13 items-center gap-2.5 rounded-full border border-white/25 px-6 font-semibold transition-colors hover:border-white/60">
@@ -58,131 +59,154 @@ export default function YouthPage() {
                 </a>
               </div>
             </div>
-            <Image src={youth.logo} alt="ICC Youth logo" width={520} height={571} priority className="mx-auto w-[min(300px,70vw)] lg:w-full lg:max-w-[380px]" />
           </div>
+          <figure className="relative mt-10 md:mt-14">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-[1600/820]">
+              <Image src={youth.photo} alt={youth.photoAlt} fill priority sizes="(max-width: 1500px) 100vw, 1500px" className="object-cover object-[50%_40%] motion-safe:animate-[youth-zoom_18s_ease-out_both]" />
+            </div>
+            <Image src={youth.logo} alt="ICC Youth logo" width={520} height={571} className="absolute -bottom-8 right-5 w-[96px] rounded-[22px] border-4 border-black sm:w-[140px] md:right-10 md:w-[170px]" />
+            <figcaption className="mt-4 pr-[120px] text-[0.9rem] text-white/55 sm:pr-[170px] md:pr-[230px]">ICC Youth brothers and sisters at a bowling night.</figcaption>
+          </figure>
         </section>
 
         {/* Mission and vision */}
-        <section aria-label="Mission and vision" className={`${wrap} grid gap-10 border-b py-[clamp(48px,6vw,88px)] md:grid-cols-2 md:gap-16`}>
+        <section aria-label="Mission and vision" className={`${wrap} grid gap-12 py-[clamp(56px,7vw,112px)] md:grid-cols-2 md:gap-20`}>
           {[
-            { label: "Mission", text: youth.mission },
-            { label: "Vision", text: youth.vision },
+            { label: "Our mission", text: youth.mission },
+            { label: "Our vision", text: youth.vision },
           ].map((m) => (
-            <div key={m.label}>
+            <div key={m.label} className="border-t-2 pt-6" style={{ borderColor: TEAL }}>
               <h2 className="text-[1rem] font-bold" style={{ color: TEAL }}>
                 {m.label}
               </h2>
-              <p className="mt-3 text-[clamp(1.35rem,2.2vw,1.8rem)] leading-[1.3] font-semibold tracking-[-0.02em]">{m.text}</p>
+              <p className="mt-4 text-[clamp(1.5rem,2.5vw,2.1rem)] leading-[1.25] font-semibold tracking-[-0.025em]">{m.text}</p>
             </div>
           ))}
         </section>
 
-        {/* Programs */}
-        <section aria-labelledby="programs-title" className={`${wrap} py-[clamp(48px,6vw,88px)]`}>
-          <h2 id="programs-title" className={H2}>
-            What we do
-          </h2>
-          <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
-            {youth.programs.map((g) => (
-              <div key={g.group}>
-                <h3 className="border-b-2 pb-3 text-[1.15rem] font-bold" style={{ borderColor: TEAL }}>
-                  {g.group}
-                </h3>
-                <dl className="divide-y">
-                  {g.items.map((it) => (
-                    <div key={it.title} className="py-4">
-                      <dt className="font-semibold">{it.title}</dt>
-                      <dd className="mt-0.5 text-[0.95rem] text-muted-foreground">{it.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
+        {/* Programs, each with a real poster */}
+        <section aria-labelledby="programs-title" className="bg-[#0b0d0e] py-[clamp(56px,7vw,112px)]">
+          <div className={wrap}>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="programs-title" className={H2}>
+                What we do
+              </h2>
+              <a href={`mailto:${youth.email}?subject=Interested in ICC Youth`} className="inline-flex items-center gap-2 font-semibold hover:underline" style={{ color: TEAL }}>
+                Interested? Email the youth team <IconArrowRight aria-hidden className="size-5" />
+              </a>
+            </div>
+            <div className="mt-10 grid gap-4 lg:grid-cols-3">
+              {youth.programs.map((g) => (
+                <article key={g.group} className="group overflow-hidden rounded-[28px] bg-[#16191b]">
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image src={g.image} alt={g.imageAlt} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  </div>
+                  <div className="p-6 md:p-7">
+                    <h3 className="text-[1.6rem] font-extrabold tracking-[-0.03em]">{g.group}</h3>
+                    <dl className="mt-4 divide-y divide-white/10">
+                      {g.items.map((it) => (
+                        <div key={it.title} className="py-3.5">
+                          <dt className="font-semibold">{it.title}</dt>
+                          <dd className="mt-0.5 text-[0.95rem] text-white/60">{it.text}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-          <a href={`mailto:${youth.email}?subject=Interested in ICC Youth`} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-            Interested? Email the youth team <IconArrowRight aria-hidden className="size-5" />
-          </a>
         </section>
 
         {/* Recent events */}
-        <section aria-labelledby="events-title" className="bg-muted/60 py-[clamp(48px,6vw,88px)]">
+        <section aria-labelledby="events-title" className={`${wrap} py-[clamp(56px,7vw,112px)]`}>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="events-title" className={H2}>
+              Recent youth events
+            </h2>
+            <Link href="/events?category=youth" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-black hover:bg-white/90">
+              All {youthEvents.length} youth events <IconArrowRight aria-hidden className="size-5" />
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {recent.map((e, i) => (
+              <li key={e.id} className="h-[460px]">
+                <EventCard event={e} variant="tall" priority={i < 2} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-white/70">
+            More photos:{" "}
+            {youth.albums.map((a, i) => (
+              <span key={a.href}>
+                {i > 0 && " and "}
+                <a href={a.href} {...ext} className="font-semibold text-white underline-offset-4 hover:underline">
+                  {a.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        </section>
+
+        {/* Join */}
+        <section aria-labelledby="join-title" className="py-[clamp(24px,3vw,40px)]">
           <div className={wrap}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="events-title" className={H2}>
-                Recent youth events
-              </h2>
-              <Link href="/events?category=youth" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-                All youth events <IconArrowRight aria-hidden className="size-5" />
-              </Link>
-            </div>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {recent.map((e, i) => (
-                <li key={e.id}>
-                  <EventCard event={e} priority={i < 2} />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-[0.95rem] text-muted-foreground">
-              See the photos:{" "}
-              {youth.albums.map((a, i) => (
-                <span key={a.href}>
-                  {i > 0 && " and "}
-                  <a href={a.href} {...ext} className="font-semibold text-primary hover:underline">
-                    {a.label}
+            <div className="grid items-center gap-10 overflow-hidden rounded-[36px] p-7 text-black md:p-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]" style={{ background: TEAL }}>
+              <div>
+                <h2 id="join-title" className={H2}>
+                  Join ICC Youth
+                </h2>
+                <p className="mt-4 max-w-[46ch] text-[1.1rem] text-black/75">
+                  Scan the code or tap the button to join the ICC Youth General Updates group on WhatsApp for updates.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href={youth.whatsapp} {...ext} className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-black px-6 font-semibold text-white hover:bg-black/85">
+                    <SiWhatsapp aria-hidden size={20} /> Join on WhatsApp
                   </a>
-                </span>
-              ))}
-              .
-            </p>
+                  <a href={youth.instagram.href} {...ext} className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-white/30 px-6 font-semibold hover:bg-white/45">
+                    <SiInstagram aria-hidden size={18} /> Follow {youth.instagram.handle}
+                  </a>
+                  <a href={`mailto:${youth.email}`} className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-white/30 px-6 font-semibold hover:bg-white/45">
+                    <IconMail aria-hidden className="size-5" /> {youth.email}
+                  </a>
+                </div>
+              </div>
+              <Image src={youth.whatsappQr} alt="QR code to join the ICC Youth General Updates WhatsApp group" width={700} height={695} className="mx-auto w-full max-w-[340px] rounded-[28px] shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)]" />
+            </div>
           </div>
         </section>
 
-        {/* Resources, support, contact */}
-        <section aria-label="Resources and support" className={`${wrap} grid gap-12 py-[clamp(48px,6vw,88px)] lg:grid-cols-3`}>
-          <div>
-            <h2 className="text-[1.5rem] font-extrabold tracking-[-0.02em]">College and career planning</h2>
-            <p className="mt-2 text-muted-foreground">{youth.resources.text}</p>
-            <a href={youth.resources.href} {...ext} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-              Open the resource folder <IconArrowUpRight aria-hidden className="size-4" />
-            </a>
-          </div>
-          <div>
-            <h2 className="text-[1.5rem] font-extrabold tracking-[-0.02em]">Support ICC Youth</h2>
-            <p className="mt-2 text-muted-foreground">{youth.donate.text}</p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-              <a href={youth.donate.href} {...ext} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+        {/* Resources and support */}
+        <section aria-label="Resources and support" className={`${wrap} grid gap-4 py-[clamp(40px,5vw,72px)] md:grid-cols-2`}>
+          <a href={youth.resources.href} {...ext} className="group flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 transition-colors hover:bg-[#1d2124] md:p-9">
+            <span>
+              <span className="block text-[1.7rem] font-extrabold tracking-[-0.03em]">College and career planning</span>
+              <span className="mt-2 block text-white/65">{youth.resources.text}</span>
+            </span>
+            <span className="inline-flex items-center gap-2 font-semibold" style={{ color: TEAL }}>
+              Open the resource folder <IconArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+          <div className="flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 md:p-9">
+            <span>
+              <span className="block text-[1.7rem] font-extrabold tracking-[-0.03em]">Support ICC Youth</span>
+              <span className="mt-2 block text-white/65">{youth.donate.text}</span>
+            </span>
+            <span className="flex flex-wrap gap-3">
+              <a href={youth.donate.href} {...ext} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold text-black hover:bg-white/90">
                 Donate to ICC Youth <IconArrowUpRight aria-hidden className="size-4" />
               </a>
-              <a href={youth.aidFund} {...ext} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+              <a href={youth.aidFund} {...ext} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-5 font-semibold hover:border-white/60">
                 IAC Youth aid fund <IconArrowUpRight aria-hidden className="size-4" />
               </a>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-[1.5rem] font-extrabold tracking-[-0.02em]">Talk to us</h2>
-            <ul className="mt-3 flex flex-col gap-2.5">
-              <li>
-                <a href={`mailto:${youth.email}`} className="inline-flex items-center gap-2.5 hover:underline">
-                  <IconMail aria-hidden className="size-5 text-primary" stroke={1.7} /> {youth.email}
-                </a>
-              </li>
-              <li>
-                <a href={youth.instagram.href} {...ext} className="inline-flex items-center gap-2.5 hover:underline">
-                  <SiInstagram aria-hidden size={18} color="default" /> {youth.instagram.handle} on Instagram
-                </a>
-              </li>
-              <li>
-                <a href={youth.whatsapp} {...ext} className="inline-flex items-center gap-2.5 hover:underline">
-                  <SiWhatsapp aria-hidden size={18} color="default" /> WhatsApp group for updates
-                </a>
-              </li>
-            </ul>
+            </span>
           </div>
         </section>
 
-        <p className={`${wrap} pb-8 text-[0.82rem] text-soft`}>
-          Content from the masjid&rsquo;s{" "}
-          <a href={youth.sourceUrl} {...ext} className="font-semibold text-primary hover:underline">
+        <p className={`${wrap} pb-10 text-[0.82rem] text-white/50`}>
+          Content and photos from the masjid&rsquo;s{" "}
+          <a href={youth.sourceUrl} {...ext} className="font-semibold text-white/80 hover:underline">
             ICC Youth page
           </a>
           .

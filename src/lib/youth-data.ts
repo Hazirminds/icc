@@ -4,6 +4,9 @@
 export const youth = {
   sourceUrl: "https://www.carymasjid.org/icc-youth/",
   logo: "/media/youth/logo.webp",
+  photo: "/media/youth/group.webp",
+  photoAlt: "A big group of ICC Youth brothers and sisters smiling together at a bowling alley",
+  whatsappQr: "/media/youth/whatsapp-qr.webp",
   tagline: "A home for the youth of our community.",
   ages: "Brothers and sisters aged 13+",
   mission:
@@ -28,6 +31,8 @@ export const youth = {
   programs: [
     {
       group: "Our series",
+      image: "/media/events/5113.webp",
+      imageAlt: "Poster for the ICC Youth Sahaba Series",
       items: [
         { title: "Monthly Sahabi Series", text: "Companions of the prophets" },
         { title: "Monthly Siraat + Hadiths", text: "with Imam Sami" },
@@ -36,6 +41,8 @@ export const youth = {
     },
     {
       group: "Aid and relief",
+      image: "/media/events/4901.webp",
+      imageAlt: "Poster for ICC Youth volunteering at Oak City Cares",
       items: [
         { title: "Volunteering", text: "Opportunities for youth and students to help out in the community" },
         { title: "Local Aid", text: "Donations and drives" },
@@ -44,6 +51,8 @@ export const youth = {
     },
     {
       group: "Development",
+      image: "/media/events/5392.webp",
+      imageAlt: "Poster for the ICC Youth college admissions seminar",
       items: [
         { title: "Mentorship", text: "Tutoring and mentorship programs between members of the youth" },
         { title: "College/Career Development", text: "Workshops for resume building, interview skills, shadowing opportunities, etc." },
