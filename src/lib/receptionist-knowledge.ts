@@ -129,8 +129,8 @@ export function answer(q: string, now = new Date()): Reply {
 
   if (/zakat|donat|sadaq|give|giving|pay/.test(s))
     return {
-      text: "You can give zakat or sadaqah on the Donate page. Payments are made only by you, on the masjid's secure giving page. I can't take payments.",
-      actions: [{ kind: "link", label: "Donate", href: "/#donate" }],
+      text: "You can give zakat or sadaqah online by category, or by Zelle to donations@carymasjid.org, Venmo or PayPal. All the options are on the Donate page. Payments are made only by you, on the masjid's secure giving page. I can't take payments.",
+      actions: [{ kind: "link", label: "Ways to give", href: "/donate" }],
     }
 
   if (/sunday|school|iqra|register|enrol|class|tuition|hifz/.test(s))

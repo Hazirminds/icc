@@ -18,6 +18,7 @@ const NAV = [
   { name: "Prayer Times", link: "/#prayer-times" },
   { name: "Events", link: "/events" },
   { name: "Le Crystal Manor", link: "/lecrystalmanor" },
+  { name: "About", link: "/about" },
   { name: "Contact", link: "/contact" },
 ]
 
@@ -82,7 +83,7 @@ export function SiteHeader() {
     </button>
   )
   const donate = (
-    <Link href="/#donate" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-[0.92rem] font-semibold text-white transition-transform hover:-translate-y-0.5">
+    <Link href="/donate" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-[0.92rem] font-semibold text-white transition-transform hover:-translate-y-0.5">
       <HandCoins aria-hidden className="size-[18px]" /> Donate
     </Link>
   )

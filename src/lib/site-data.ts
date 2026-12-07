@@ -60,7 +60,7 @@ export const wheelItems: WheelItem[] = [
     id: "donate",
     label: "Donate",
     description: "Give sadaqah or zakat to support the masjid and community",
-    href: "#donate",
+    href: "/donate",
     icon: "heart",
     color: "#0B6B58",
     photo: "/media/photo-m-donate.webp",

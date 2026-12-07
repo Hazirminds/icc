@@ -12,8 +12,8 @@ const COLUMNS = [
   {
     title: "Visit",
     links: [
+      { label: "About us", href: "/about" },
       { label: "Prayer times", href: "/#prayer-times" },
-      { label: "Jumuʼah", href: "/#prayer-times" },
       { label: "Directions", href: site.mapHref },
       { label: "Contact us", href: "/contact" },
     ],
@@ -39,7 +39,7 @@ const COLUMNS = [
   {
     title: "Get involved",
     links: [
-      { label: "Donate", href: "/#donate" },
+      { label: "Donate", href: "/donate" },
       { label: "Volunteer", href: "/volunteer" },
       { label: "Newsletter", href: "#newsletter" },
       { label: "Accessibility", href: "#accessibility" },
