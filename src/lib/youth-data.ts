@@ -24,9 +24,39 @@ export const youth = {
     href: "https://drive.google.com/drive/folders/13d0FpvNMgfoqKqaCgWUL13N4P-m0OVCp",
     text: "We've compiled together a set of resources for college and career planning.",
   },
+  calendarHref: "/events?category=youth",
+  // The two Google Photos albums embedded on the masjid's youth page. Six photos from each are shown here.
   albums: [
-    { label: "Youth Cookout photos", href: "https://photos.app.goo.gl/pzTKQtuCzL6jF1s57" },
-    { label: "Taco Tuesday photos", href: "https://photos.app.goo.gl/RQvpmtJo4nuvLkkZ9" },
+    {
+      id: "cookout",
+      label: "Youth Cookout",
+      when: "August 7, 2022 at Apex Community Park, with Apex and Al Noor",
+      href: "https://photos.app.goo.gl/pzTKQtuCzL6jF1s57",
+      count: 83,
+      photos: [
+        { src: "/media/youth/cookout-1.webp", w: 1100, h: 825, alt: "Brothers lined up for prayer under the trees at the park" },
+        { src: "/media/youth/cookout-2.webp", w: 825, h: 1100, alt: "Burgers on a flaming grill" },
+        { src: "/media/youth/cookout-5.webp", w: 829, h: 1100, alt: "Friends holding plates of food, smiling" },
+        { src: "/media/youth/cookout-3.webp", w: 1100, h: 825, alt: "A crowd of youth under the park pavilion" },
+        { src: "/media/youth/cookout-6.webp", w: 829, h: 1100, alt: "A brother giving a thumbs up with his burger" },
+        { src: "/media/youth/cookout-4.webp", w: 1100, h: 825, alt: "A full pavilion listening to a talk after dinner" },
+      ],
+    },
+    {
+      id: "taco",
+      label: "Taco Tuesday",
+      when: "July 12, 2022 at the masjid, a taco night with a halaqah",
+      href: "https://photos.app.goo.gl/RQvpmtJo4nuvLkkZ9",
+      count: 55,
+      photos: [
+        { src: "/media/youth/taco-1.webp", w: 825, h: 1100, alt: "Three friends smiling with their tacos" },
+        { src: "/media/youth/taco-2.webp", w: 825, h: 1100, alt: "A brother in a red shirt cheering at the taco table" },
+        { src: "/media/youth/taco-3.webp", w: 825, h: 1100, alt: "Sisters serving food at the taco bar" },
+        { src: "/media/youth/taco-4.webp", w: 825, h: 1100, alt: "Youth filling their plates along the buffet" },
+        { src: "/media/youth/taco-5.webp", w: 829, h: 1100, alt: "A youth speaker and the Imam talking to the group" },
+        { src: "/media/youth/taco-6.webp", w: 825, h: 1100, alt: "Youth sitting together in the prayer hall for the halaqah" },
+      ],
+    },
   ],
   programs: [
     {

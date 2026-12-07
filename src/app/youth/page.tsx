@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { EventCard } from "@/components/site/event-card"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { events } from "@/lib/events-data"
 import { youth } from "@/lib/youth-data"
 
@@ -24,6 +25,8 @@ const TEAL = "#0098b3"
 const youthEvents = events.filter((e) => e.categories.includes("youth"))
 const recent = youthEvents.slice(0, 4)
 const ext = { target: "_blank", rel: "noreferrer" } as const
+// Bento layout for six photos: two wide tiles, four tall ones, every row filled.
+const TILE = ["col-span-2 row-span-2", "row-span-2", "row-span-2", "col-span-2 row-span-2 md:col-span-2", "row-span-2", "row-span-2"]
 
 export default function YouthPage() {
   return (
@@ -111,6 +114,18 @@ export default function YouthPage() {
                         </div>
                       ))}
                     </dl>
+                    {(() => {
+                      const cta = [
+                        { label: "View on calendar", href: youth.calendarHref, external: false },
+                        { label: "Donate to IAC Youth", href: youth.aidFund, external: true },
+                        { label: "Interested? Email us", href: `mailto:${youth.email}?subject=Interested in ICC Youth`, external: false },
+                      ][youth.programs.indexOf(g)]
+                      return (
+                        <a href={cta.href} {...(cta.external ? ext : {})} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 font-semibold transition-colors hover:border-white/60">
+                          {cta.label} <IconArrowRight aria-hidden className="size-4" />
+                        </a>
+                      )
+                    })()}
                   </div>
                 </article>
               ))}
@@ -122,7 +137,7 @@ export default function YouthPage() {
         <section aria-labelledby="events-title" className={`${wrap} py-[clamp(56px,7vw,112px)]`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="events-title" className={H2}>
-              Recent youth events
+              Latest youth events
             </h2>
             <Link href="/events?category=youth" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-black hover:bg-white/90">
               All {youthEvents.length} youth events <IconArrowRight aria-hidden className="size-5" />
@@ -135,22 +150,47 @@ export default function YouthPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-white/70">
-            More photos:{" "}
-            {youth.albums.map((a, i) => (
-              <span key={a.href}>
-                {i > 0 && " and "}
-                <a href={a.href} {...ext} className="font-semibold text-white underline-offset-4 hover:underline">
-                  {a.label}
-                </a>
-              </span>
-            ))}
-            .
-          </p>
+        </section>
+
+        {/* Photos from the two albums */}
+        <section aria-labelledby="photos-title" className="bg-[#0b0d0e] py-[clamp(56px,7vw,112px)]">
+          <div className={wrap}>
+            <Tabs defaultValue={youth.albums[0].id}>
+              <div className="flex flex-wrap items-end justify-between gap-5">
+                <h2 id="photos-title" className={H2}>
+                  Moments together
+                </h2>
+                <TabsList className="h-auto rounded-full bg-white/10 p-1">
+                  {youth.albums.map((al) => (
+                    <TabsTrigger key={al.id} value={al.id} className="h-11 rounded-full px-5 text-[0.98rem] font-semibold text-white/70 data-active:bg-white data-active:text-black">
+                      {al.label}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </div>
+              {youth.albums.map((al) => (
+                <TabsContent key={al.id} value={al.id} className="mt-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <p className="text-white/70">{al.when}</p>
+                    <a href={al.href} {...ext} className="inline-flex items-center gap-1.5 font-semibold hover:underline" style={{ color: TEAL }}>
+                      See all {al.count} photos <IconArrowUpRight aria-hidden className="size-4" />
+                    </a>
+                  </div>
+                  <ul className="mt-5 grid auto-rows-[170px] grid-cols-2 gap-3 md:auto-rows-[clamp(150px,15vw,230px)] md:grid-cols-4">
+                    {al.photos.map((ph, i) => (
+                      <li key={ph.src} className={`group relative overflow-hidden rounded-[22px] ${TILE[i]}`}>
+                        <Image src={ph.src} alt={ph.alt} fill sizes="(max-width: 768px) 50vw, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      </li>
+                    ))}
+                  </ul>
+                </TabsContent>
+              ))}
+            </Tabs>
+          </div>
         </section>
 
         {/* Join */}
-        <section aria-labelledby="join-title" className="py-[clamp(24px,3vw,40px)]">
+        <section aria-labelledby="join-title" className="pt-[clamp(48px,6vw,88px)] pb-[clamp(24px,3vw,40px)]">
           <div className={wrap}>
             <div className="grid items-center gap-10 overflow-hidden rounded-[36px] p-7 text-black md:p-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]" style={{ background: TEAL }}>
               <div>
