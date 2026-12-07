@@ -49,7 +49,7 @@ export function FeeCalculator() {
         <p className="mt-3 text-white/85">
           Or about <b>${Math.round(fee.tuition / 9)}</b> a month if you choose monthly payments (9 months, September to May).
         </p>
-        <p className="mt-6 inline-block rounded-full bg-[var(--i-gold)] px-4 py-1.5 text-[0.92rem] font-semibold text-[#1b1606]">{sunday.scholarship}</p>
+        <p className="mt-6 inline-block rounded-full bg-[var(--i-gold-soft)] px-4 py-1.5 text-[0.92rem] font-semibold text-[#3a2d08]">{sunday.scholarship}</p>
       </div>
 
       <div className="overflow-hidden rounded-[26px] border border-[var(--sand-line)] bg-white">

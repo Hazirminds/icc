@@ -34,7 +34,7 @@ function Tile({ photo, cls, drift, onOpen }: { photo: number; cls: string; drift
       aria-label={`View larger: ${manorPhotos[photo].alt}`}
       className={cn("group relative overflow-hidden rounded-[18px] bg-[var(--m-blush)] text-left focus-visible:outline-3 focus-visible:outline-offset-2", cls)}
     >
-      <motion.div style={{ y: drift }} className="absolute -inset-y-[8%] inset-x-0">
+      <motion.div style={{ y: drift }} className="absolute -inset-y-[8%] inset-x-0 motion-reduce:!transform-none">
         <Image src={manorPhotos[photo].src} alt="" fill sizes="(max-width: 768px) 100vw, 58vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       </motion.div>
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
@@ -52,7 +52,8 @@ export function ManorGallery() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
-  const drift = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-6%", "6%"])
+  // Same values on server and client; reduced motion is handled in CSS (motion-reduce) to avoid a hydration mismatch.
+  const drift = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"])
   const n = manorPhotos.length
   const [open, setOpen] = useState<number | null>(null)
   const [dir, setDir] = useState(1)

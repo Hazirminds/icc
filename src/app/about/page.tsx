@@ -2,16 +2,16 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { SiYoutube } from "@icons-pack/react-simple-icons"
-import { IconArrowRight, IconArrowUpRight, IconFileText, IconMail, IconPhone } from "@tabler/icons-react"
+import { IconArrowRight, IconArrowUpRight, IconFileText } from "@tabler/icons-react"
 
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { about } from "@/lib/about-data"
-import { people } from "@/lib/contact-data"
 
 export const metadata: Metadata = {
-  title: "About us · Islamic Center of Cary",
+  title: "About us",
+  alternates: { canonical: "/about" },
   description: "The story of the Islamic Center of Cary since 2004: our mission, leadership, governance, weekly programs and the building of the masjid.",
 }
 
@@ -119,32 +119,21 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Leadership */}
+        {/* Leadership: details live on the Contact page */}
         <section id="leadership" aria-labelledby="lead-title" className={`${wrap} scroll-mt-36 py-[clamp(48px,6vw,96px)]`}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="lead-title" className={H2}>
-              Masjid leadership
-            </h2>
-            <Link href="/contact" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-              All contacts <IconArrowRight aria-hidden className="size-5" />
+          <div className="flex flex-col gap-6 rounded-[28px] border bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
+            <div>
+              <h2 id="lead-title" className={H2}>
+                Masjid leadership
+              </h2>
+              <p className="mt-3 max-w-[60ch] text-[1.05rem] text-muted-foreground">
+                The masjid is led by its Ameer, with the Imam guiding religious affairs and teams for finance and operations. Their phone numbers and emails are on the Contact page.
+              </p>
+            </div>
+            <Link href="/contact#people-title" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-white hover:bg-primary/90">
+              Meet the team <IconArrowRight aria-hidden className="size-5" />
             </Link>
           </div>
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-[28px] border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {people.map((p) => (
-              <li key={p.id} className="flex flex-col bg-white p-6">
-                <p className="text-[0.9rem] font-semibold text-primary">{p.role}</p>
-                <p className="mt-1 text-[1.35rem] font-extrabold tracking-[-0.02em]">{p.name}</p>
-                <div className="mt-auto flex flex-col gap-1.5 pt-6 text-[0.95rem]">
-                  <a href={`tel:${p.tel}`} className="inline-flex w-fit items-center gap-2 hover:text-primary hover:underline">
-                    <IconPhone aria-hidden className="size-4 text-primary" /> {p.phone}
-                  </a>
-                  <a href={`mailto:${p.email}`} className="inline-flex w-fit items-center gap-2 break-all hover:text-primary hover:underline">
-                    <IconMail aria-hidden className="size-4 shrink-0 text-primary" /> {p.email}
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* Weekly programs */}

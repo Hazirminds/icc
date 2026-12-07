@@ -6,11 +6,11 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { OutreachTabs } from "@/components/outreach/outreach-tabs"
 import { VisitForm } from "@/components/outreach/visit-form"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { Toaster } from "@/components/ui/sonner"
 import { interfaith, revert } from "@/lib/outreach-data"
 
 export const metadata: Metadata = {
-  title: "Revert Program and Interfaith · Islamic Center of Cary",
+  title: "Revert Program and Interfaith",
+  alternates: { canonical: "/revert-and-interfaith" },
   description: "Monthly gatherings for new Muslims, interfaith programs with our neighbors, and Saturday tours of the Islamic Center of Cary.",
 }
 
@@ -63,7 +63,6 @@ export default function OutreachPage() {
         </p>
       </main>
       <SiteFooter />
-      <Toaster position="bottom-center" richColors theme="light" />
     </>
   )
 }

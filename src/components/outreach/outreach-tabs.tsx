@@ -36,7 +36,7 @@ function PastList({ title, list }: { title: string; list: typeof events }) {
   )
 }
 
-const tabTrigger = "h-12 flex-1 rounded-full px-5 text-[1rem] font-semibold data-active:bg-white data-active:text-primary data-active:shadow-sm sm:flex-none"
+const tabTrigger = "h-12 flex-1 rounded-full px-5 text-[1rem] font-semibold text-[#3d4a47] data-active:bg-white data-active:text-primary data-active:shadow-sm sm:flex-none"
 
 export function OutreachTabs() {
   return (

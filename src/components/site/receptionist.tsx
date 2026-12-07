@@ -6,7 +6,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, Phone, PhoneCall, Sparkles, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, Mic, MicOff, Phone, PhoneCall, Sparkles, UserRound, Volume2, VolumeX } from "lucide-react"
 
 import { ROUTES, SUGGESTIONS, answer, type Action } from "@/lib/receptionist-knowledge"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input"
 import { PulsatingButton } from "@/components/ui/pulsating-button"
 import { cn } from "@/lib/utils"
 import { AskInput } from "./ask-input"
+import { useSpeech } from "./use-speech"
 
 type Msg = { id: number; from: "bot" | "me"; text: string; actions?: Action[] }
 
@@ -239,6 +240,25 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
   }, [msgs, typing, reduce])
 
   const send = (q: string) => (/^talk to a person$/i.test(q) ? setRoute("pick") : ask(q))
+  const voice = useSpeech()
+  const [readAloud, setReadAloud] = useState(false)
+  const spoken = useRef(0)
+
+  // Read new answers aloud when the visitor turned it on, or asked by voice.
+  useEffect(() => {
+    const last = msgs[msgs.length - 1]
+    if (!readAloud || !last || last.from !== "bot" || last.id <= spoken.current) return
+    spoken.current = last.id
+    voice.speak(last.text)
+  }, [msgs, readAloud, voice])
+
+  const talk = () => {
+    if (voice.listening) return voice.stop()
+    voice.listen((t) => {
+      setReadAloud(true)
+      send(t)
+    })
+  }
 
   return (
     <section
@@ -250,7 +270,7 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
         <Avatar />
         <div className="min-w-0 flex-1">
           <h2 className="text-[1.02rem] font-bold">ICC Receptionist</h2>
-          <p className="text-[0.82rem] text-soft">Answers questions and connects you to the right person</p>
+          <p className={cn("text-[0.82rem] text-soft", variant === "panel" && "sr-only")}>Answers questions and connects you to the right person</p>
         </div>
         {route === null && (
           <button
@@ -303,10 +323,42 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
               </button>
             ))}
           </div>
-          <div className="px-3 pb-2">
-            <AskInput label="Ask the ICC receptionist a question" placeholders={["Ask anything about the masjid", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId={variant === "card" ? "ask-input" : "ask-input-panel"} />
+          <div className="flex items-center gap-2 px-3 pb-2">
+            <div className="min-w-0 flex-1">
+              <AskInput label="Ask the ICC receptionist a question" placeholders={["Ask anything about the masjid", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId={variant === "card" ? "ask-input" : "ask-input-panel"} />
+            </div>
+            {voice.canListen && (
+              <button
+                type="button"
+                onClick={talk}
+                aria-pressed={voice.listening}
+                aria-label={voice.listening ? "Stop listening" : "Ask by voice"}
+                className={cn("relative grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white text-primary transition-colors hover:border-primary", voice.listening && "border-primary bg-primary text-white")}
+              >
+                {voice.listening && <span aria-hidden className="absolute inset-0 animate-ping rounded-2xl bg-primary/30 motion-reduce:animate-none" />}
+                {voice.listening ? <MicOff aria-hidden className="relative size-5" /> : <Mic aria-hidden className="relative size-5" />}
+              </button>
+            )}
+            {voice.canSpeak && (
+              <button
+                type="button"
+                aria-pressed={readAloud}
+                aria-label="Read answers aloud"
+                title="Read answers aloud"
+                onClick={() => {
+                  if (readAloud) voice.hush()
+                  else spoken.current = msgs[msgs.length - 1]?.id ?? 0
+                  setReadAloud(!readAloud)
+                }}
+                className={cn("grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white hover:border-primary", readAloud && "border-primary bg-mint text-primary")}
+              >
+                {readAloud ? <Volume2 aria-hidden className="size-[18px]" /> : <VolumeX aria-hidden className="size-[18px]" />}
+              </button>
+            )}
           </div>
-          <p className="px-3.5 pb-2.5 text-center text-[0.75rem] text-soft">Preview: answers come from this site. Voice and live AI answers come next.</p>
+          <p role="status" className="px-3.5 pb-2.5 text-center text-[0.78rem] text-soft">
+            {voice.listening ? "Listening… ask your question." : voice.error ?? (voice.canListen ? "Type, or tap the microphone to talk. Answers come from this site." : "Answers come from this site.")}
+          </p>
         </>
       )}
     </section>

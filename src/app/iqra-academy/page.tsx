@@ -7,7 +7,8 @@ import { fullTime, hiring, iqra, sunday } from "@/lib/iqra-data"
 import { BlurFade } from "@/components/ui/blur-fade"
 
 export const metadata: Metadata = {
-  title: "Iqra Academy · Islamic Center of Cary",
+  title: "Iqra Academy",
+  alternates: { canonical: "/iqra-academy" },
   description: "Iqra Academy at the Islamic Center of Cary: a K–8 full-time Islamic school and a Sunday school for children 5 and up.",
 }
 

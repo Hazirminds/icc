@@ -8,8 +8,10 @@ export default function IqraLayout({ children }: { children: React.ReactNode }) 
     <div className="iqra">
       <div id="top" />
       <SiteHeader />
-      <IqraNav />
-      <main id="main">{children}</main>
+      <main id="main">
+        <IqraNav />
+        {children}
+      </main>
       <SiteFooter />
     </div>
   )

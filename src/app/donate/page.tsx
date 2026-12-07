@@ -11,7 +11,8 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { donate } from "@/lib/about-data"
 
 export const metadata: Metadata = {
-  title: "Donate · Islamic Center of Cary",
+  title: "Donate",
+  alternates: { canonical: "/donate" },
   description: "Give zakat, sadaqah or a gift to a program at the Islamic Center of Cary: online by category, Zelle, Venmo or PayPal. Fundraising dinner tickets.",
 }
 

@@ -13,7 +13,8 @@ import { events } from "@/lib/events-data"
 import { youth } from "@/lib/youth-data"
 
 export const metadata: Metadata = {
-  title: "ICC Youth · Islamic Center of Cary",
+  title: "ICC Youth",
+  alternates: { canonical: "/youth" },
   description: "ICC Youth: halaqahs, socials, volunteering, mentorship and college and career help for brothers and sisters aged 13 and up at the Islamic Center of Cary.",
 }
 

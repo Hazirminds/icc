@@ -9,7 +9,8 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "Iqra Academy Full-time School · Islamic Center of Cary",
+  title: "Iqra Academy Full-time School (K–8)",
+  alternates: { canonical: "/iqra-academy/full-time-school" },
   description: "A K–8 full-time Islamic school at the Islamic Center of Cary: core subjects, Islamic studies, Hifz and Arabic.",
 }
 

@@ -7,11 +7,11 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { VolunteerForm } from "@/components/contact/volunteer-form"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { Toaster } from "@/components/ui/sonner"
 import { people, sources, volunteerAreas } from "@/lib/contact-data"
 
 export const metadata: Metadata = {
-  title: "Volunteer · Islamic Center of Cary",
+  title: "Volunteer",
+  alternates: { canonical: "/volunteer" },
   description: "Sign up to volunteer at the Islamic Center of Cary: Ramadan, youth, IT and audio/video, parking, maintenance, Sunday school teaching and more.",
 }
 
@@ -85,7 +85,6 @@ export default function VolunteerPage() {
         </p>
       </main>
       <SiteFooter />
-      <Toaster position="top-center" richColors />
     </>
   )
 }

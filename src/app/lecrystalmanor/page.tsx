@@ -14,7 +14,8 @@ import { manor } from "@/lib/manor-data"
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-manor-display" })
 
 export const metadata: Metadata = {
-  title: "Le Crystal Manor · Banquet Hall · Islamic Center of Cary",
+  title: "Le Crystal Manor Banquet Hall",
+  alternates: { canonical: "/lecrystalmanor" },
   description: "Reserve Le Crystal Manor, the Islamic Center of Cary banquet hall: up to 350 guests with a commercial kitchen.",
 }
 

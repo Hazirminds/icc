@@ -9,11 +9,11 @@ import { ConnectButton } from "@/components/site/connect-button"
 import { SocialLinks } from "@/components/site/social-links"
 import { ContactForm } from "@/components/contact/contact-form"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { Toaster } from "@/components/ui/sonner"
 import { office, people, sources } from "@/lib/contact-data"
 
 export const metadata: Metadata = {
-  title: "Contact us · Islamic Center of Cary",
+  title: "Contact us",
+  alternates: { canonical: "/contact" },
   description: "Call, email or visit the Islamic Center of Cary at 1155 W Chatham St, Cary, NC. Reach the Imam, finance and operations, or send a message.",
 }
 
@@ -148,7 +148,6 @@ export default function ContactPage() {
         </p>
       </main>
       <SiteFooter />
-      <Toaster position="top-center" richColors />
     </>
   )
 }

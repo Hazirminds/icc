@@ -42,14 +42,14 @@ const COLUMNS = [
       { label: "Donate", href: "/donate" },
       { label: "Volunteer", href: "/volunteer" },
       { label: "Newsletter", href: "#newsletter" },
-      { label: "Accessibility", href: "#accessibility" },
+      { label: "Accessibility", href: "/accessibility" },
     ],
   },
 ]
 
 const link = "rounded-sm transition-colors hover:text-foreground"
 
-export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
+export function SiteFooter() {
   return (
     <>
     <section id="newsletter" aria-labelledby="newsletter-title" className="mt-8 scroll-mt-24 border-t bg-white px-[clamp(16px,3.2vw,56px)] py-[clamp(40px,5vw,64px)]">
@@ -103,9 +103,17 @@ export function SiteFooter({ reviewSpace = false }: { reviewSpace?: boolean }) {
           ))}
         </div>
       </div>
-      <div className={`mx-auto flex max-w-[1500px] flex-wrap justify-between gap-x-5 gap-y-1.5 mt-12 border-t pt-4 text-[0.82rem] text-soft ${reviewSpace ? "pb-[150px] sm:pb-[100px]" : "pb-[96px] sm:pb-6"}`}>
-        <p>&copy; {site.name}</p>
-        <p>Design preview. Prayer times shown are sample data.</p>
+      <div className="mx-auto mt-12 flex max-w-[1500px] flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-4 pb-[96px] text-[0.85rem] text-muted-foreground sm:pb-6">
+        <p>
+          &copy; {site.name}. Prayer times shown are sample data.
+        </p>
+        <p>
+          Built by{" "}
+          <a href="https://hazirminds.ai" target="_blank" rel="noopener" className="font-semibold text-foreground underline-offset-4 hover:underline">
+            hazirminds.ai
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
       </div>
     </footer>
     </>

@@ -10,7 +10,8 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { events } from "@/lib/events-data"
 
 export const metadata: Metadata = {
-  title: "Events · Islamic Center of Cary",
+  title: "Events",
+  alternates: { canonical: "/events" },
   description: "Programs, lectures, youth, sisters and brothers events at the Islamic Center of Cary.",
 }
 

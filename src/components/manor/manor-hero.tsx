@@ -84,8 +84,8 @@ export function ManorHero() {
               <motion.div
                 key={slide.src}
                 className="absolute inset-0"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
-                animate={{ opacity: 1, scale: 1, transition: { opacity: { duration: 1 }, scale: { duration: 6.5, ease: "easeOut" } } }}
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1, transition: reduce ? { duration: 0 } : { opacity: { duration: 1 }, scale: { duration: 6.5, ease: "easeOut" } } }}
                 exit={{ opacity: 0, transition: { duration: 1 } }}
               >
                 <Image src={slide.src} alt={slide.alt} fill priority={i === 0} sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
@@ -120,9 +120,9 @@ export function ManorHero() {
               ].map(({ Icon, big, small }, k) => (
                 <motion.div
                   key={small}
-                  initial={reduce ? false : { opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + k * 0.12 }}
+                  transition={reduce ? { duration: 0 } : { delay: 0.4 + k * 0.12 }}
                   className="flex items-center gap-3 rounded-2xl border border-white/25 bg-black/35 py-2.5 pr-4 pl-2.5 text-white shadow-lg backdrop-blur-md"
                 >
                   <span className="grid size-10 place-items-center rounded-xl bg-white/90 text-[var(--m-plum)]">

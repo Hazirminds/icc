@@ -157,16 +157,12 @@ export function PrayerActions() {
   return (
     <div className="flex flex-wrap gap-2">
       <a
-        href="#watch-live"
+        href="https://tinyurl.com/icc1155live"
+        target="_blank"
+        rel="noreferrer"
         className="inline-flex min-h-[46px] flex-[1_1_150px] items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[0.94rem] font-semibold whitespace-nowrap text-white shadow-xs transition-transform hover:-translate-y-px"
       >
-        <Radio aria-hidden className="size-5" /> Watch live
-      </a>
-      <a
-        href="#monthly-schedule"
-        className="inline-flex min-h-[46px] flex-[1_1_150px] items-center justify-center gap-2 rounded-xl border bg-white px-4 text-[0.94rem] font-semibold whitespace-nowrap shadow-xs transition-transform hover:-translate-y-px"
-      >
-        <CalendarDays aria-hidden className="size-5" /> Monthly schedule
+        <Radio aria-hidden className="size-5" /> Watch Jumuʼah and lectures live<span className="sr-only"> (opens YouTube in a new tab)</span>
       </a>
     </div>
   )
