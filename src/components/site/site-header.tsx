@@ -116,9 +116,9 @@ export function SiteHeader() {
                   onMouseEnter={() => setHovered(i)}
                   onFocus={() => setHovered(i)}
                   aria-current={active ? "page" : undefined}
-                  className={cn("relative block rounded-full px-4 py-2", active ? "text-primary" : "text-foreground/75 hover:text-foreground")}
+                  className={cn("relative block rounded-full px-4 py-2", active ? "bg-primary font-semibold text-white" : "text-foreground/75 hover:text-foreground")}
                 >
-                  {hovered === i && <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-muted" />}
+                  {hovered === i && !active && <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-muted" />}
                   <span className="relative z-10">{item.name}</span>
                 </Link>
               </li>
@@ -164,7 +164,7 @@ export function SiteHeader() {
               className="absolute inset-x-0 top-full z-50 mt-2 flex flex-col gap-1 rounded-3xl border bg-white p-3 shadow-xl"
             >
               {NAV.map((item) => (
-                <Link key={item.link} href={item.link} onClick={() => setMenu(false)} className="rounded-2xl px-4 py-3 text-[1.02rem] font-semibold hover:bg-muted">
+                <Link key={item.link} href={item.link} onClick={() => setMenu(false)} aria-current={item.link === path ? "page" : undefined} className={cn("rounded-2xl px-4 py-3 text-[1.02rem] font-semibold", item.link === path ? "bg-primary text-white" : "hover:bg-muted")}>
                   {item.name}
                 </Link>
               ))}

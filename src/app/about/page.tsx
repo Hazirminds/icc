@@ -7,6 +7,7 @@ import { IconArrowRight, IconArrowUpRight, IconFileText } from "@tabler/icons-re
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { SectionNav } from "@/components/site/section-nav"
 import { about } from "@/lib/about-data"
 import { imam } from "@/lib/site-data"
 
@@ -57,20 +58,12 @@ export default function AboutPage() {
         </section>
 
         {/* On this page */}
-        <nav aria-label="On this page" className={`${wrap} sticky top-[72px] z-20 mt-6`}>
-          <ul className="flex gap-1.5 overflow-x-auto rounded-full border bg-white/90 p-1.5 backdrop-blur-md [scrollbar-width:none] sm:w-fit">
-            {SECTIONS.map((s) => (
-              <li key={s.id} className="shrink-0">
-                <a href={`#${s.id}`} className="inline-flex min-h-10 items-center rounded-full px-4 text-[0.95rem] font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={`${wrap} sticky top-[90px] z-20 mt-6`}>
+          <SectionNav sections={SECTIONS} />
+        </div>
 
         {/* Story */}
-        <section id="story" aria-labelledby="story-title" className={`${wrap} grid scroll-mt-36 gap-8 py-[clamp(48px,6vw,96px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
+        <section id="story" aria-labelledby="story-title" className={`${wrap} grid scroll-mt-44 gap-8 py-[clamp(48px,6vw,96px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
           <h2 id="story-title" className={H2}>
             Our story
           </h2>
@@ -91,7 +84,7 @@ export default function AboutPage() {
         </section>
 
         {/* Mission and governance */}
-        <section id="mission" aria-labelledby="mission-title" className="scroll-mt-36 bg-sand py-[clamp(48px,6vw,96px)]">
+        <section id="mission" aria-labelledby="mission-title" className="scroll-mt-44 bg-sand py-[clamp(48px,6vw,96px)]">
           <div className={wrap}>
             <h2 id="mission-title" className={H2}>
               Our mission
@@ -122,7 +115,7 @@ export default function AboutPage() {
         </section>
 
         {/* Imam's corner */}
-        <section id="imam" aria-labelledby="imam-title" className={`${wrap} grid scroll-mt-36 gap-8 pt-[clamp(48px,6vw,96px)] md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-14`}>
+        <section id="imam" aria-labelledby="imam-title" className={`${wrap} grid scroll-mt-44 gap-8 pt-[clamp(48px,6vw,96px)] md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:gap-14`}>
           <Image src={imam.photo} alt={imam.name} width={800} height={749} sizes="(max-width: 768px) 100vw, 30vw" className="w-full max-w-[420px] rounded-[28px] object-cover" />
           <div>
             <h2 id="imam-title" className={H2}>
@@ -138,7 +131,7 @@ export default function AboutPage() {
         </section>
 
         {/* Leadership: details live on the Contact page */}
-        <section id="leadership" aria-labelledby="lead-title" className={`${wrap} scroll-mt-36 py-[clamp(48px,6vw,96px)]`}>
+        <section id="leadership" aria-labelledby="lead-title" className={`${wrap} scroll-mt-44 py-[clamp(48px,6vw,96px)]`}>
           <div className="flex flex-col gap-6 rounded-[28px] border bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
             <div>
               <h2 id="lead-title" className={H2}>
@@ -155,7 +148,7 @@ export default function AboutPage() {
         </section>
 
         {/* Weekly programs */}
-        <section id="programs" aria-labelledby="programs-title" className="scroll-mt-36 bg-night py-[clamp(48px,6vw,96px)] text-white">
+        <section id="programs" aria-labelledby="programs-title" className="scroll-mt-44 bg-night py-[clamp(48px,6vw,96px)] text-white">
           <div className={wrap}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="programs-title" className={H2}>
@@ -190,7 +183,7 @@ export default function AboutPage() {
         </section>
 
         {/* Building */}
-        <section id="building" aria-labelledby="building-title" className={`${wrap} scroll-mt-36 py-[clamp(48px,6vw,96px)]`}>
+        <section id="building" aria-labelledby="building-title" className={`${wrap} scroll-mt-44 py-[clamp(48px,6vw,96px)]`}>
           <h2 id="building-title" className={H2}>
             Building our masjid
           </h2>

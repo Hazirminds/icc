@@ -64,10 +64,10 @@ export function ManorReserve() {
           <Card className="mt-10 gap-0 rounded-[32px] border border-[var(--m-line)] bg-white/80 p-2 shadow-[0_30px_80px_-40px_rgba(43,32,38,.45)] ring-0 backdrop-blur-xl sm:p-3">
             <Tabs defaultValue="date">
               <TabsList className="mx-auto mt-2 h-auto w-full max-w-[460px] rounded-full bg-[var(--m-blush)]/60 p-1">
-                <TabsTrigger value="date" className="h-11 flex-1 rounded-full text-[0.95rem] font-semibold data-active:bg-white data-active:text-[var(--m-rose-deep)] data-active:shadow-sm">
+                <TabsTrigger value="date" className="h-11 flex-1 rounded-full text-[0.95rem] font-semibold data-active:bg-[var(--m-rose-deep)] data-active:text-white data-active:shadow-[0_6px_16px_-8px_rgba(47,36,32,.7)]">
                   <IconCalendarHeart aria-hidden className="size-5" stroke={1.7} /> Request a date
                 </TabsTrigger>
-                <TabsTrigger value="talk" className="h-11 flex-1 rounded-full text-[0.95rem] font-semibold data-active:bg-white data-active:text-[var(--m-rose-deep)] data-active:shadow-sm">
+                <TabsTrigger value="talk" className="h-11 flex-1 rounded-full text-[0.95rem] font-semibold data-active:bg-[var(--m-rose-deep)] data-active:text-white data-active:shadow-[0_6px_16px_-8px_rgba(47,36,32,.7)]">
                   <IconHeadset aria-hidden className="size-5" stroke={1.7} /> Talk to a person
                 </TabsTrigger>
               </TabsList>
