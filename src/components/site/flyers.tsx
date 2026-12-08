@@ -1,17 +1,23 @@
 "use client"
 
-// Home page flyers, matching what carymasjid.org features on its home page:
+// Flyer carousels (shadcn Carousel on Embla, with autoplay that pauses on hover or touch), matching what
+// carymasjid.org features on its home page:
 // "Weekly programs" = its 12 Key Programs, in the same order; "Events" = anything running now or coming up,
 // the Iqra Academy job opening, and the latest events. Posters show at their own shape, with no dark overlay.
 
+import { useEffect, useState } from "react"
+import { useReducedMotion } from "motion/react"
 import Image from "next/image"
+import Autoplay from "embla-carousel-autoplay"
 import Link from "next/link"
-import { IconArrowRight, IconArrowUpRight, IconCalendarEvent, IconRepeat } from "@tabler/icons-react"
+import { IconArrowUpRight, IconCalendarEvent, IconRepeat } from "@tabler/icons-react"
 
 import { events } from "@/lib/events-data"
 import { about } from "@/lib/about-data"
 import { useNow } from "@/hooks/use-now"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
+import { cn } from "@/lib/utils"
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 
@@ -40,11 +46,11 @@ function FlyerCard({ f, priority }: { f: Flyer; priority?: boolean }) {
   const body = (
     <>
       {f.src ? (
-        <span className="block overflow-hidden rounded-[18px] bg-muted">
-          <Image src={f.src} alt={`Flyer: ${f.title}`} width={f.w ?? 800} height={f.h ?? 1000} sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw" priority={priority} className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
+        <span className="relative block aspect-[4/5] overflow-hidden rounded-[18px] bg-[#eef1f1]">
+          <Image src={f.src} alt={`Flyer: ${f.title}`} fill sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 22vw" priority={priority} className="object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
         </span>
       ) : (
-        <span className="flex aspect-[4/3] flex-col justify-end rounded-[18px] bg-mint p-5">
+        <span className="flex aspect-[4/5] flex-col justify-end rounded-[18px] bg-mint p-5">
           <IconRepeat aria-hidden className="mb-auto size-7 text-primary" stroke={1.6} />
           <span className="text-[1rem] leading-snug text-foreground/80">{f.text ?? f.when}</span>
         </span>
@@ -62,7 +68,7 @@ function FlyerCard({ f, priority }: { f: Flyer; priority?: boolean }) {
       </span>
     </>
   )
-  const cls = "group block rounded-[20px] bg-white p-2 pb-3 ring-1 ring-border transition-shadow hover:shadow-calm"
+  const cls = "group block h-full rounded-[20px] bg-white p-2 pb-3 ring-1 ring-border transition-shadow hover:shadow-calm"
   if (!f.href) return <div className={cls}>{body}</div>
   if (f.external)
     return (
@@ -78,15 +84,61 @@ function FlyerCard({ f, priority }: { f: Flyer; priority?: boolean }) {
   )
 }
 
-function Wall({ items, label }: { items: Flyer[]; label: string }) {
+function Row({ items, label }: { items: Flyer[]; label: string }) {
+  const [autoplay] = useState(() => Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }))
+  const reduce = useReducedMotion()
+  const [api, setApi] = useState<CarouselApi>()
+  const [index, setIndex] = useState(0)
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!api) return
+    const update = () => {
+      setIndex(api.selectedScrollSnap())
+      setCount(api.scrollSnapList().length)
+    }
+    const raf = requestAnimationFrame(update)
+    api.on("select", update).on("reInit", update)
+    return () => {
+      cancelAnimationFrame(raf)
+      api.off("select", update).off("reInit", update)
+    }
+  }, [api])
+
   return (
-    <ul aria-label={label} className="mt-6 columns-2 gap-4 md:columns-3 xl:columns-4 [&>li]:mb-4">
-      {items.map((f, i) => (
-        <li key={f.key} className="break-inside-avoid">
-          <FlyerCard f={f} priority={i < 2} />
-        </li>
-      ))}
-    </ul>
+    <Carousel setApi={setApi} opts={{ align: "start", loop: true }} plugins={reduce ? [] : [autoplay]} aria-label={label} className="mt-6">
+      <CarouselContent className="-ml-4">
+        {items.map((f, i) => (
+          <CarouselItem key={f.key} className="basis-[78%] pl-4 sm:basis-1/2 md:basis-1/3 xl:basis-1/4 2xl:basis-1/5">
+            <FlyerCard f={f} priority={i < 3} />
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <p aria-live="polite" className="text-[0.92rem] font-semibold text-muted-foreground sm:hidden">
+          {count ? `${index + 1} of ${count}` : ""}
+        </p>
+        <div className="flex flex-wrap gap-1 max-sm:hidden" role="tablist" aria-label="Choose a slide">
+          {Array.from({ length: count }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-label={`Slide ${i + 1} of ${count}`}
+              onClick={() => api?.scrollTo(i)}
+              className="grid size-6 place-items-center"
+            >
+              <span className={cn("block h-2 rounded-full transition-all", i === index ? "w-6 bg-primary" : "w-2 bg-foreground/25")} />
+            </button>
+          ))}
+        </div>
+        <div className="relative flex gap-2">
+          <CarouselPrevious className="static size-11 translate-none" />
+          <CarouselNext className="static size-11 translate-none" />
+        </div>
+      </div>
+    </Carousel>
   )
 }
 
@@ -111,14 +163,14 @@ export function Flyers() {
   const eventItems = [...upcoming, hiring, ...featured].filter((f): f is Flyer => !!f)
 
   return (
-    <section aria-labelledby="flyers-title" className="mx-auto max-w-[1600px] px-[clamp(16px,2.6vw,48px)] py-[clamp(48px,6vw,96px)]">
+    <section aria-labelledby="flyers-title" className="pb-[clamp(40px,5vw,72px)]">
       <Tabs defaultValue="weekly">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="flyers-title" className="text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.03] font-extrabold tracking-[-0.035em]">
               Happening at the masjid
             </h2>
-            <p className="mt-2 text-[1.05rem] text-muted-foreground">Programs that run every week, and the latest events.</p>
+            <p className="mt-2 text-[1.05rem] text-muted-foreground">Programs that run every week, and the latest events. Swipe or use the arrows.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <TabsList className="h-auto rounded-full bg-muted p-1">
@@ -129,16 +181,13 @@ export function Flyers() {
                 Events
               </TabsTrigger>
             </TabsList>
-            <Link href="/events" className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-white px-5 font-semibold hover:border-primary">
-              All events <IconArrowRight aria-hidden className="size-5" />
-            </Link>
           </div>
         </div>
         <TabsContent value="weekly">
-          <Wall items={weekly} label="Weekly programs" />
+          <Row items={weekly} label="Weekly programs" />
         </TabsContent>
         <TabsContent value="events">
-          <Wall items={eventItems} label="Events" />
+          <Row items={eventItems} label="Events" />
         </TabsContent>
       </Tabs>
     </section>

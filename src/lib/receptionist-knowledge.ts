@@ -49,6 +49,12 @@ export function answer(q: string, now = new Date()): Reply {
   if (/talk|person|human|speak|someone|call|phone|connect/.test(s) && !/banquet|hall|manor/.test(s))
     return { text: "Of course. Who would you like to talk to? I'll connect you to the right person.", actions: [{ kind: "route" }] }
 
+  if (/app|mobile|iphone|android|download/.test(s))
+    return {
+      text: "The Cary Masjid app has prayer, iqama and Jumuʼah timings, masjid updates and events, and secure donations. It is on the App Store and Google Play.",
+      actions: [{ kind: "link", label: "Get the app", href: "/prayer-times#app" }],
+    }
+
   if (/volunteer|help out|serve the masjid|get involved/.test(s))
     return {
       text: "JazakAllah khair for offering! You can sign up for fundraising, Ramadan and Taraweeh, the youth committee, IT and audio/video, parking on big days, maintenance, Sunday school teaching, events or general help. It takes a minute.",
@@ -92,19 +98,19 @@ export function answer(q: string, now = new Date()): Reply {
   if (/jum|friday|khutbah/.test(s))
     return {
       text: `Jumuʼah is every Friday in three shifts: ${jummah.map((j) => `${format12h(j.prayer)} (lecture ${format12h(j.lecture)})`).join(", ")}.`,
-      actions: [{ kind: "link", label: "Prayer times", href: "/#prayer-times" }],
+      actions: [{ kind: "link", label: "Prayer times", href: "/prayer-times" }],
     }
 
   const prayer = prayers.find((p) => s.includes(p.key) || s.includes(p.name.toLowerCase()))
   if (prayer || /prayer|salah|salat|iqamah|adhan|namaz/.test(s)) {
     if (prayer)
       return {
-        text: `Today's ${prayer.name}: adhan ${format12h(prayer.adhan)}, iqamah ${format12h(prayer.iqamah)}. These are sample times until the masjid's calendar is added.`,
-        actions: [{ kind: "link", label: "Full timetable", href: "/#prayer-times" }],
+        text: `Today's ${prayer.name}: adhan ${format12h(prayer.adhan)}, iqamah ${format12h(prayer.iqamah)}.`,
+        actions: [{ kind: "link", label: "Full timetable", href: "/prayer-times" }],
       }
     return {
-      text: `Today's iqamah times: ${prayers.map((p) => `${p.name} ${format12h(p.iqamah)}`).join(", ")}. These are sample times for now.`,
-      actions: [{ kind: "link", label: "Full timetable", href: "/#prayer-times" }],
+      text: `Today's iqamah times: ${prayers.map((p) => `${p.name} ${format12h(p.iqamah)}`).join(", ")}.`,
+      actions: [{ kind: "link", label: "Full timetable", href: "/prayer-times" }],
     }
   }
 

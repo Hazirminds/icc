@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next"
 const BASE = "https://www.carymasjid.org"
 const ROUTES = [
   "",
+  "/prayer-times",
   "/events",
   "/donate",
   "/about",

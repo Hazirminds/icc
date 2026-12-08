@@ -12,9 +12,9 @@ const COLUMNS = [
     title: "Visit",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Prayer times", href: "/#prayer-times" },
+      { label: "Prayer times", href: "/prayer-times" },
       { label: "Contact us", href: "/contact" },
-      { label: "Accessibility", href: "/accessibility" },
+      { label: "Mobile app", href: "/prayer-times#app" },
     ],
   },
   {
@@ -32,7 +32,7 @@ const COLUMNS = [
       { label: "Donate", href: "/donate" },
       { label: "Volunteer", href: "/volunteer" },
       { label: "Banquet hall", href: "/lecrystalmanor" },
-      { label: "Newsletter", href: "#newsletter" },
+      { label: "Accessibility", href: "/accessibility" },
     ],
   },
 ]

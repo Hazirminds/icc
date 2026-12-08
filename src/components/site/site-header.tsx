@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 
 const SCALES = [1, 1.15, 1.3]
 const NAV = [
-  { name: "Prayer Times", link: "/#prayer-times" },
+  { name: "Prayer Times", link: "/prayer-times" },
   { name: "Events", link: "/events" },
   { name: "Le Crystal Manor", link: "/lecrystalmanor" },
   { name: "About", link: "/about" },

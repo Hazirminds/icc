@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { EventsBrowser } from "@/components/site/events-browser"
+import { Flyers } from "@/components/site/flyers"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { events } from "@/lib/events-data"
 
@@ -30,10 +31,6 @@ export default function EventsPage() {
             <span aria-hidden className="px-1.5">/</span>
             <span aria-current="page">Events</span>
           </nav>
-          <p className="inline-flex items-center gap-2 text-[0.88rem] font-semibold text-muted-foreground">
-            <span aria-hidden className="size-2 rounded-full bg-primary shadow-[0_0_0_4px_rgba(11,107,88,.18)]" />
-            Our events
-          </p>
           <h1 className="my-[0.3em] text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.05] font-extrabold tracking-[-0.035em]">
             Gather, learn and serve together.
           </h1>
@@ -48,6 +45,8 @@ export default function EventsPage() {
             </a>
           </p>
         </BlurFade>
+        <Flyers />
+        <h2 className="mb-4 text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold tracking-[-0.03em]">All events</h2>
         <Suspense>
           <EventsBrowser />
         </Suspense>
