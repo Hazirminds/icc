@@ -10,25 +10,25 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils"
 
 export const FONTS = [
-  { id: "jakarta", name: "Plus Jakarta Sans", note: "Current design", sample: "var(--font-jakarta)" },
-  { id: "icc", name: "Roboto Slab + Cinzel Decorative", note: "Fonts on carymasjid.org today", sample: "var(--font-roboto-slab)" },
+  { id: "icc", name: "ICC website fonts", note: "Roboto Slab and Cinzel Decorative, as on carymasjid.org (default)", sample: "var(--font-cinzel)" },
+  { id: "jakarta", name: "Plus Jakarta Sans", note: "The earlier design", sample: "var(--font-jakarta)" },
   { id: "inter", name: "Inter", note: "Clean and very readable", sample: "var(--font-inter)" },
   { id: "manrope", name: "Manrope", note: "Modern and friendly", sample: "var(--font-manrope)" },
   { id: "outfit", name: "Outfit", note: "Rounded and warm", sample: "var(--font-outfit)" },
 ] as const
 
 const apply = (id: string) => {
-  if (id === "jakarta") delete document.documentElement.dataset.font
+  if (id === "icc") delete document.documentElement.dataset.font
   else document.documentElement.dataset.font = id
 }
 
 export function FontPicker() {
-  const [font, setFont] = useState<string>("jakarta")
+  const [font, setFont] = useState<string>("icc")
 
   useEffect(() => {
     let id = new URLSearchParams(window.location.search).get("font")
     try {
-      id = id ?? localStorage.getItem("icc-font")
+      id = id ?? localStorage.getItem("icc-font-v2")
     } catch {}
     if (id && FONTS.some((f) => f.id === id)) {
       apply(id)
@@ -41,7 +41,7 @@ export function FontPicker() {
     setFont(id)
     apply(id)
     try {
-      localStorage.setItem("icc-font", id)
+      localStorage.setItem("icc-font-v2", id)
     } catch {}
   }
 

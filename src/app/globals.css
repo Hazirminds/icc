@@ -192,10 +192,11 @@
   .explore-ring, .explore-halo { animation: none; }
 }
 
-/* Font options for review. The choice is stored per device and set on <html data-font>. */
-:root { --font-body: var(--font-jakarta); --font-head: var(--font-body); }
-html[data-font="icc"] { --font-body: var(--font-roboto-slab); --font-head: var(--font-cinzel); }
-html[data-font="icc"] :is(h1, h2, h3) { letter-spacing: 0 !important; font-weight: 700 !important; }
-html[data-font="inter"] { --font-body: var(--font-inter); }
-html[data-font="manrope"] { --font-body: var(--font-manrope); }
-html[data-font="outfit"] { --font-body: var(--font-outfit); }
+/* Fonts. The default matches carymasjid.org today: Roboto Slab for text, Cinzel Decorative for headings
+   (measured on the live site, Dec 2026). Other options for review are set on <html data-font>. */
+:root { --font-body: var(--font-roboto-slab); --font-head: var(--font-cinzel); }
+:root:not([data-font]) :is(h1, h2, h3) { letter-spacing: 0 !important; font-weight: 700 !important; }
+html[data-font="jakarta"] { --font-body: var(--font-jakarta); --font-head: var(--font-jakarta); }
+html[data-font="inter"] { --font-body: var(--font-inter); --font-head: var(--font-inter); }
+html[data-font="manrope"] { --font-body: var(--font-manrope); --font-head: var(--font-manrope); }
+html[data-font="outfit"] { --font-body: var(--font-outfit); --font-head: var(--font-outfit); }
