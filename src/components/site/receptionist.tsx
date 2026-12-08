@@ -1,11 +1,11 @@
 "use client"
 
 // ICC AI Receptionist (prototype). One conversation shared by the floating launcher and the
-// main-page card. Built from: shadcn Sheet + Button + Input, Magic UI Pulsating Button and Blur Fade,
-// Aceternity "Placeholders and Vanish Input" (adapted in ask-input.tsx).
+// main-page card. Built from: Vercel AI Elements (Conversation, Message, Suggestion, Shimmer), the
+// ElevenLabs UI Orb, shadcn Sheet, Magic UI Pulsating Button and Aceternity "Placeholders and Vanish Input".
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useReducedMotion } from "motion/react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, Mic, MicOff, Phone, PhoneCall, Sparkles, UserRound, Volume2, VolumeX } from "lucide-react"
 
 import { ROUTES, SUGGESTIONS, answer, type Action } from "@/lib/receptionist-knowledge"
@@ -15,6 +15,14 @@ import { PulsatingButton } from "@/components/ui/pulsating-button"
 import { cn } from "@/lib/utils"
 import { AskInput } from "./ask-input"
 import { useSpeech } from "./use-speech"
+import dynamic from "next/dynamic"
+import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
+import { Message, MessageContent } from "@/components/ai-elements/message"
+import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion"
+import { Shimmer } from "@/components/ai-elements/shimmer"
+import type { AgentState } from "@/components/ui/orb"
+
+const LazyOrb = dynamic(() => import("@/components/ui/orb").then((m) => m.Orb), { ssr: false })
 import { usePathname, useRouter } from "next/navigation"
 import { act, keywordCommand, look } from "./navigator/actions"
 import { sendLiveText, startLive, stopLive, type LiveState } from "./navigator/live"
@@ -284,12 +292,6 @@ function RouteView() {
 /** The conversation UI. Used in the side panel and as the main-page card. */
 export function ReceptionistChat({ className, variant = "card" }: { className?: string; variant?: "card" | "panel" }) {
   const { msgs, typing, ask, route, setRoute, live, startNavigator, stopNavigator } = useReceptionist()
-  const reduce = useReducedMotion()
-  const logRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: reduce ? "auto" : "smooth" })
-  }, [msgs, typing, reduce])
 
   const send = (q: string) => (/^talk to a person$/i.test(q) ? setRoute("pick") : ask(q))
   const voice = useSpeech()
@@ -319,74 +321,119 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
   }
   const liveOn = live !== "off"
 
+  const orbState: AgentState =
+    live === "connecting" || live === "thinking" || typing ? "thinking" : live === "listening" || voice.listening ? "listening" : live === "speaking" ? "talking" : null
+  const started = msgs.length > 1 || typing
+  const statusText =
+    live === "connecting"
+      ? "Connecting to the AI navigator…"
+      : live === "listening"
+        ? "Listening. Just talk, and I can open pages for you."
+        : live === "thinking"
+          ? "Working on it…"
+          : live === "speaking"
+            ? "Speaking. Talk any time to interrupt."
+            : voice.listening
+              ? "Listening… ask your question."
+              : (voice.error ?? "Type, or tap the microphone to talk.")
+
   return (
     <section
       id={variant === "card" ? "assistant" : undefined}
       aria-label="ICC Receptionist"
-      className={cn("flex min-h-[380px] flex-col overflow-hidden bg-card", variant === "card" && "rounded-3xl border shadow-calm", className)}
+      className={cn("flex min-h-[380px] flex-col overflow-hidden bg-[#f7f8f8]", variant === "card" && "rounded-3xl border shadow-calm", className)}
     >
-      <header className="flex items-center gap-3 border-b px-[18px] py-4">
-        <Avatar />
+      {/* Header: live orb, name and status */}
+      <header className="flex items-center gap-3 border-b bg-white px-[18px] py-3.5">
+        <span className="size-11 shrink-0">
+          <AgentOrb state={orbState} />
+        </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[1.02rem] font-bold">ICC Receptionist</h2>
-          <p className={cn("text-[0.82rem] text-soft", variant === "panel" && "sr-only")}>Answers questions and connects you to the right person</p>
+          <h2 className="font-sans text-[1.02rem] leading-tight font-bold whitespace-nowrap">ICC Receptionist</h2>
+          <p className="flex items-center gap-1.5 text-[0.8rem] text-muted-foreground">
+            <span aria-hidden className={cn("size-2 rounded-full", liveOn ? "bg-[#2FD3A6]" : "bg-[#12B76A]")} />
+            {liveOn ? "AI navigator on" : "Online"}
+          </p>
         </div>
         {route === null && (
           <button
             type="button"
             onClick={() => setRoute("pick")}
-            className={cn("inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-white px-3 text-[0.85rem] font-semibold hover:border-primary", variant === "panel" && "mr-8")}
+            className={cn("inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-white px-3 text-[0.85rem] font-semibold hover:border-primary", variant === "panel" && "mr-8 size-10 justify-center px-0")}
+            title="Talk to a person"
           >
-            <Headset aria-hidden className="size-4 text-primary" /> <span className="hidden sm:inline">Talk to a person</span>
+            <Headset aria-hidden className="size-4 text-primary" /> <span className={variant === "panel" ? "sr-only" : "hidden sm:inline"}>Talk to a person</span>
           </button>
         )}
       </header>
 
       {route !== null ? (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto bg-white">
           <RouteView />
         </div>
       ) : (
         <>
-          <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation" className="flex min-h-[120px] flex-1 flex-col gap-2.5 overflow-y-auto px-[18px] py-4">
-            <AnimatePresence initial={false}>
-              {msgs.map((m) => (
-                <motion.div
-                  key={m.id}
-                  initial={reduce ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={cn(
-                    "max-w-[90%] rounded-[18px] px-3.5 py-[11px] text-[0.95rem] leading-[1.45]",
-                    m.from === "bot" ? "self-start rounded-bl-md border border-[#EAEFEC] bg-[#F4F6F5]" : "self-end rounded-br-md bg-primary text-white"
-                  )}
-                >
-                  {m.from === "me" && <span className="sr-only">You: </span>}
-                  {m.text}
-                  {m.actions && <ActionButtons actions={m.actions} />}
-                </motion.div>
-              ))}
-              {typing && (
-                <motion.div key="typing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex gap-1 self-start rounded-[18px] rounded-bl-md bg-[#F2F4F7] p-3.5">
-                  <span className="sr-only">Receptionist is typing</span>
-                  {[0, 1, 2].map((i) => (
-                    <i key={i} className="size-[7px] animate-bounce rounded-full bg-[#98A2B3]" style={{ animationDelay: `${i * 0.15}s` }} />
+          {/* Conversation (Vercel AI Elements) */}
+          <Conversation className="min-h-[140px] flex-1">
+            <ConversationContent role="log" aria-live="polite" aria-label="Conversation" className="gap-4 px-[18px] py-5">
+              {!started ? (
+                <div className="flex flex-col items-center px-2 pt-2 text-center">
+                  <span className="size-[148px]">
+                    <AgentOrb state={orbState} big />
+                  </span>
+                  <p className="mt-4 text-[1.35rem] leading-tight font-bold">Assalamu alaikum</p>
+                  <p className="mt-1.5 max-w-[34ch] text-[0.95rem] text-muted-foreground">{msgs[0].text.replace(/^Assalamu alaikum! /, "")}</p>
+                  <div className="mt-5 grid w-full grid-cols-2 gap-2">
+                    {SUGGESTIONS.slice(0, 6).map((q) => (
+                      <button key={q} type="button" onClick={() => send(q)} className="min-h-12 rounded-2xl border bg-white px-3 py-2 text-left text-[0.88rem] font-semibold leading-snug shadow-[0_1px_0_rgba(16,24,40,.04)] transition-colors hover:border-primary hover:bg-mint/50">
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {msgs.map((m) => (
+                    <Message key={m.id} from={m.from === "me" ? "user" : "assistant"}>
+                      <MessageContent
+                        className={cn(
+                          "text-[0.95rem] leading-[1.5]",
+                          m.from === "me" ? "rounded-2xl rounded-br-md !bg-primary px-4 py-2.5 !text-white" : "rounded-2xl rounded-bl-md border bg-white px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,.04)]",
+                        )}
+                      >
+                        {m.from === "me" && <span className="sr-only">You: </span>}
+                        <p>{m.text}</p>
+                        {m.actions && <ActionButtons actions={m.actions} />}
+                      </MessageContent>
+                    </Message>
                   ))}
-                </motion.div>
+                  {typing && (
+                    <Message from="assistant">
+                      <MessageContent className="px-1">
+                        <Shimmer className="text-[0.95rem]">Thinking…</Shimmer>
+                      </MessageContent>
+                    </Message>
+                  )}
+                </>
               )}
-            </AnimatePresence>
-          </div>
-          <div role="group" aria-label="Suggested questions" className="flex gap-2 overflow-x-auto px-[18px] pt-0.5 pb-3 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none]">
-            {SUGGESTIONS.map((s) => (
-              <button key={s} type="button" onClick={() => send(s)} className="min-h-10 shrink-0 rounded-full border border-[#CFE6DE] bg-mint px-[13px] py-2 text-[0.86rem] font-semibold hover:bg-[#D7EDE6]">
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2 px-3 pb-2">
-            <div className="min-w-0 flex-1">
-              <AskInput label="Ask the ICC receptionist a question" placeholders={["Ask anything about the masjid", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId={variant === "card" ? "ask-input" : "ask-input-panel"} />
-            </div>
-            {(
+            </ConversationContent>
+            <ConversationScrollButton aria-label="Scroll to the latest message" />
+          </Conversation>
+
+          {started && (
+            <Suggestions className="px-[18px] pb-2.5" aria-label="Suggested questions">
+              {SUGGESTIONS.map((q) => (
+                <Suggestion key={q} suggestion={q} onClick={send} className="h-10 rounded-full border-[#CFE6DE] bg-mint px-3.5 text-[0.86rem] font-semibold text-foreground hover:bg-[#D7EDE6]" />
+              ))}
+            </Suggestions>
+          )}
+
+          {/* Composer: type, talk, read aloud */}
+          <div className="border-t bg-white px-3 pt-3 pb-2">
+            <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <AskInput label="Ask the ICC receptionist a question" placeholders={["Ask anything about the masjid", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId={variant === "card" ? "ask-input" : "ask-input-panel"} />
+              </div>
               <button
                 type="button"
                 onClick={talk}
@@ -397,40 +444,46 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
                 {(voice.listening || live === "listening") && <span aria-hidden className="absolute inset-0 animate-ping rounded-2xl bg-primary/30 motion-reduce:animate-none" />}
                 {voice.listening || liveOn ? <MicOff aria-hidden className="relative size-5" /> : <Mic aria-hidden className="relative size-5" />}
               </button>
-            )}
-            {voice.canSpeak && (
-              <button
-                type="button"
-                aria-pressed={readAloud}
-                aria-label="Read answers aloud"
-                title="Read answers aloud"
-                onClick={() => {
-                  if (readAloud) voice.hush()
-                  else spoken.current = msgs[msgs.length - 1]?.id ?? 0
-                  setReadAloud(!readAloud)
-                }}
-                className={cn("grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white hover:border-primary", readAloud && "border-primary bg-mint text-primary")}
-              >
-                {readAloud ? <Volume2 aria-hidden className="size-[18px]" /> : <VolumeX aria-hidden className="size-[18px]" />}
-              </button>
-            )}
+              {voice.canSpeak && (
+                <button
+                  type="button"
+                  aria-pressed={readAloud}
+                  aria-label="Read answers aloud"
+                  title="Read answers aloud"
+                  onClick={() => {
+                    if (readAloud) voice.hush()
+                    else spoken.current = msgs[msgs.length - 1]?.id ?? 0
+                    setReadAloud(!readAloud)
+                  }}
+                  className={cn("grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white hover:border-primary", readAloud && "border-primary bg-mint text-primary")}
+                >
+                  {readAloud ? <Volume2 aria-hidden className="size-[18px]" /> : <VolumeX aria-hidden className="size-[18px]" />}
+                </button>
+              )}
+            </div>
+            <p role="status" className="px-1 pt-2 text-center text-[0.78rem] text-muted-foreground">
+              {statusText}
+            </p>
           </div>
-          <p role="status" className="px-3.5 pb-2.5 text-center text-[0.78rem] text-soft">
-            {live === "connecting"
-              ? "Connecting to the AI navigator…"
-              : live === "listening"
-                ? "Listening. Just talk, and I can open pages for you."
-                : live === "thinking"
-                  ? "Working on it…"
-                  : live === "speaking"
-                    ? "Speaking. Talk any time to interrupt."
-                    : voice.listening
-                      ? "Listening… ask your question."
-                      : (voice.error ?? "Type, or tap the microphone to talk. I can answer and open pages for you.")}
-          </p>
         </>
       )}
     </section>
+  )
+}
+
+/** The receptionist's face: the ElevenLabs UI Orb (three.js), loaded only when the panel opens.
+ *  A still gradient circle stands in while it loads, and for visitors who prefer reduced motion. */
+function AgentOrb({ state, big }: { state: AgentState; big?: boolean }) {
+  const reduce = useReducedMotion()
+  const still = <span aria-hidden className="block size-full rounded-full bg-[radial-gradient(circle_at_35%_30%,#b8f0de,#2fd3a6_45%,#0b6b58)] shadow-[inset_0_-6px_14px_rgba(0,0,0,.18)]" />
+  if (reduce) return still
+  return (
+    <span aria-hidden className={cn("relative block size-full overflow-hidden rounded-full", big && "shadow-[0_24px_60px_-24px_rgba(11,107,88,.55)]")}>
+      <span className="absolute inset-0">{still}</span>
+      <span className="absolute inset-0">
+        <LazyOrb colors={["#9fe3cf", "#0b6b58"]} agentState={state} />
+      </span>
+    </span>
   )
 }
 

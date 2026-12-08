@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Library components copied in from shadcn / Aceternity / Magic UI keep their upstream code style.
   {
-    files: ["src/components/ui/**", "src/components/interactions/**", "src/block/**"],
+    files: ["src/components/ui/**", "src/components/ai-elements/**", "src/components/interactions/**", "src/block/**"],
     rules: {
       "@next/next/no-img-element": "off",
       "@typescript-eslint/no-explicit-any": "off",
