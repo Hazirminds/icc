@@ -407,32 +407,62 @@ function ReceptionistLauncher() {
     }
   }, [open, closeChat])
 
-  // Browser-voice fallback: listen, answer from the site, and speak the answer.
+  // Browser-voice fallback: one tap starts a conversation that keeps going (listen, answer in a
+  // female voice, listen again) until the visitor taps the orb again or stays quiet for a while.
+  const conversing = useRef(false)
+  const quiet = useRef(0)
+  const [inConversation, setInConversation] = useState(false)
+
+  const endConversation = (msg = "") => {
+    conversing.current = false
+    setInConversation(false)
+    voice.stop()
+    voice.hush()
+    setSpeaking(false)
+    show(msg, msg ? 6000 : 0)
+  }
+
+  const listenLoop = () => {
+    if (!conversing.current) return
+    show("Listening… just talk.", 0)
+    voice.listen(
+      async (q) => {
+        quiet.current = 0
+        show("You: " + q, 0)
+        const cmd = await keywordCommand(q)
+        const text = cmd.handled ? (cmd.text ?? "Done.") : answer(q).text
+        if (!conversing.current) return
+        show(text, 0)
+        setSpeaking(true)
+        voice.speak(text, () => {
+          setSpeaking(false)
+          listenLoop() // straight back to listening
+        })
+      },
+      (heard, err) => {
+        if (!conversing.current || heard) return
+        if (err === "not-allowed" || err === "service-not-allowed") return endConversation()
+        quiet.current++
+        if (quiet.current >= 6) return endConversation("I'll stop listening for now. Tap me to talk again.")
+        listenLoop()
+      },
+    )
+  }
+
   const fallback = () => {
     if (!voice.canListen) return show("Voice isn't available in this browser. Tap the chat button to type.")
-    show("Listening… ask your question.", 0)
-    voice.listen(async (q) => {
-      show("You: " + q, 0)
-      const cmd = await keywordCommand(q)
-      const text = cmd.handled ? (cmd.text ?? "Done.") : answer(q).text
-      show(text, 12000)
-      setSpeaking(true)
-      voice.speak(text)
-      window.setTimeout(() => setSpeaking(false), Math.min(15000, 900 + text.length * 55))
-    })
+    conversing.current = true
+    quiet.current = 0
+    setInConversation(true)
+    listenLoop()
   }
 
   const tapOrb = async () => {
     if (live !== "off") return stopNavigator()
-    if (voice.listening) return voice.stop()
-    if (speaking) {
-      voice.hush()
-      setSpeaking(false)
-      return show("")
-    }
+    if (conversing.current) return endConversation()
     show("One moment…", 0)
     try {
-      await startNavigator() // asks for the microphone, then talks
+      await startNavigator() // asks for the microphone once, then the conversation keeps going
       show("")
     } catch {
       fallback()
@@ -442,7 +472,7 @@ function ReceptionistLauncher() {
   const state: OrbState =
     live === "connecting" ? "connecting" : live === "thinking" ? "thinking" : live === "speaking" || speaking ? "speaking" : live === "listening" || voice.listening ? "listening" : "idle"
   const line = live !== "off" ? caption || (live === "connecting" ? "Connecting…" : "Listening. Just talk.") : voice.error ?? note
-  const voiceOn = live !== "off" || voice.listening || speaking
+  const voiceOn = live !== "off" || inConversation
 
   return (
     <>

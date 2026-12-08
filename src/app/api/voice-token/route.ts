@@ -66,7 +66,12 @@ export async function POST(req: NextRequest) {
 
   const setup = {
     model: MODEL,
-    generationConfig: { responseModalities: ["AUDIO"], thinkingConfig: { thinkingLevel: "MINIMAL" } },
+    generationConfig: {
+      responseModalities: ["AUDIO"],
+      thinkingConfig: { thinkingLevel: "MINIMAL" },
+      // A female voice. Other female options include "Aoede", "Leda" and "Zephyr".
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+    },
     systemInstruction: { parts: [{ text: RULES }] },
     tools: [{ functionDeclarations: TOOLS }],
     inputAudioTranscription: {},
