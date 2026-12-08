@@ -28,7 +28,7 @@ export default function OutreachPage() {
               Home
             </Link>
             <span aria-hidden className="px-1.5">/</span>
-            <span aria-current="page">Revert Program and Interfaith</span>
+            <span aria-current="page">Visit and learn</span>
           </nav>
           <BlurFade>
             <h1 id="page-title" className="max-w-[20ch] text-[clamp(2.3rem,5vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">

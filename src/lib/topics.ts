@@ -1,5 +1,6 @@
-// The home page pie menu: one slice per section of the site. Each slice links to the one page that owns
-// that topic, so nothing is duplicated. About and Contact live in the header and footer.
+// The site's sections, in one place. The home page pie menu, the header, the phone menu and the footer
+// all read this list, so the names and the order match everywhere. Each topic links to the one page
+// that owns it, so nothing is duplicated.
 
 export type Topic = {
   id: string
@@ -20,3 +21,15 @@ export const topics: Topic[] = [
   { id: "visit", label: "Visit and\nlearn", description: "Masjid tours, the Revert Program and interfaith", href: "/revert-and-interfaith", icon: "visit", photo: "/media/outreach/interfaith.webp" },
   { id: "volunteer", label: "Volunteer", description: "Give your time and skills to the masjid", href: "/volunteer", icon: "volunteer", photo: "/media/youth/taco-3.webp" },
 ]
+
+/** Pages that belong to the masjid itself rather than a topic. Shown after the topics in menus. */
+export const masjidPages = [
+  { id: "about", label: "About", href: "/about" },
+  { id: "contact", label: "Contact", href: "/contact" },
+]
+
+/** One-line label for menus ("Prayer\ntimes" -> "Prayer times"). */
+export const menuLabel = (t: { label: string }) => t.label.replace("\n", " ")
+
+/** True when the current path is this page or one of its sub-pages. */
+export const isCurrent = (path: string, href: string) => path === href || path.startsWith(href + "/")

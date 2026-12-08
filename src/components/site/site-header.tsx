@@ -11,15 +11,14 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { HandCoins, Menu, Type, X } from "lucide-react"
 
 import { site } from "@/lib/site-data"
+import { isCurrent, masjidPages, menuLabel, topics } from "@/lib/topics"
 import { cn } from "@/lib/utils"
 
 const SCALES = [1, 1.15, 1.3]
+// Same names and order as the home page pie menu. Donate is the green button on the right.
 const NAV = [
-  { name: "Prayer Times", link: "/prayer-times" },
-  { name: "Events", link: "/events" },
-  { name: "Le Crystal Manor", link: "/lecrystalmanor" },
-  { name: "About", link: "/about" },
-  { name: "Contact", link: "/contact" },
+  ...topics.filter((t) => t.id !== "donate").map((t) => ({ name: menuLabel(t), link: t.href })),
+  ...masjidPages.map((m) => ({ name: m.label, link: m.href })),
 ]
 
 const pillShadow =
@@ -53,7 +52,7 @@ function Logo({ compact }: { compact?: boolean }) {
     <Link href="/" className="relative z-20 flex min-w-0 items-center gap-3 rounded-xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/icc-logo.webp" alt="" className={cn("w-auto transition-all duration-300", compact ? "h-10" : "h-14 md:h-16")} />
-      <span className={cn("min-w-0", compact ? "hidden xl:block" : "hidden sm:block")}>
+      <span className={cn("min-w-0", compact ? "hidden min-[1400px]:block" : "hidden sm:block")}>
         <b className="block text-[1.02rem] leading-tight font-bold whitespace-nowrap">{site.name}</b>
         {!compact && <small className="block text-[0.8rem] whitespace-nowrap text-muted-foreground">Cary, North Carolina</small>}
       </span>
@@ -101,14 +100,14 @@ export function SiteHeader() {
         }}
         transition={{ type: "spring", stiffness: 200, damping: 40 }}
         className={cn(
-          "relative mx-auto hidden max-w-[1800px] items-center justify-between rounded-full px-[clamp(16px,3.2vw,56px)] py-2 lg:flex",
+          "relative mx-auto hidden max-w-[1800px] items-center justify-between gap-4 rounded-full px-[clamp(16px,2.4vw,48px)] py-2 xl:flex",
           floating && "bg-white/85 px-4"
         )}
       >
-        <Logo compact={floating} />
-        <ul onMouseLeave={() => setHovered(null)} className="absolute inset-x-0 mx-auto flex w-fit items-center gap-1 text-[0.94rem] font-medium">
+        <Logo compact />
+        <ul onMouseLeave={() => setHovered(null)} className="flex min-w-0 items-center gap-0.5 text-[0.92rem] font-medium">
           {NAV.map((item, i) => {
-            const active = item.link === path
+            const active = isCurrent(path, item.link)
             return (
               <li key={item.link}>
                 <Link
@@ -116,7 +115,7 @@ export function SiteHeader() {
                   onMouseEnter={() => setHovered(i)}
                   onFocus={() => setHovered(i)}
                   aria-current={active ? "page" : undefined}
-                  className={cn("relative block rounded-full px-4 py-2", active ? "bg-primary font-semibold text-white" : "text-foreground/75 hover:text-foreground")}
+                  className={cn("relative block rounded-full px-3 py-2 whitespace-nowrap 2xl:px-4", active ? "bg-primary font-semibold text-white" : "text-foreground/75 hover:text-foreground")}
                 >
                   {hovered === i && !active && <motion.span layoutId="nav-hover" className="absolute inset-0 rounded-full bg-muted" />}
                   <span className="relative z-10">{item.name}</span>
@@ -136,7 +135,7 @@ export function SiteHeader() {
         aria-label="Primary"
         animate={{ width: floating ? "94%" : "100%", y: floating ? 8 : 0, boxShadow: floating ? pillShadow : "none" }}
         transition={{ type: "spring", stiffness: 200, damping: 40 }}
-        className={cn("relative mx-auto flex flex-col rounded-3xl px-4 py-1.5 lg:hidden", floating && "bg-white/90 backdrop-blur-md")}
+        className={cn("relative mx-auto flex flex-col rounded-3xl px-4 py-1.5 xl:hidden", floating && "bg-white/90 backdrop-blur-md")}
       >
         <div className="flex items-center justify-between gap-2">
           <Logo compact={floating} />
@@ -164,7 +163,7 @@ export function SiteHeader() {
               className="absolute inset-x-0 top-full z-50 mt-2 flex flex-col gap-1 rounded-3xl border bg-white p-3 shadow-xl"
             >
               {NAV.map((item) => (
-                <Link key={item.link} href={item.link} onClick={() => setMenu(false)} aria-current={item.link === path ? "page" : undefined} className={cn("rounded-2xl px-4 py-3 text-[1.02rem] font-semibold", item.link === path ? "bg-primary text-white" : "hover:bg-muted")}>
+                <Link key={item.link} href={item.link} onClick={() => setMenu(false)} aria-current={isCurrent(path, item.link) ? "page" : undefined} className={cn("rounded-2xl px-4 py-3 text-[1.02rem] font-semibold", isCurrent(path, item.link) ? "bg-primary text-white" : "hover:bg-muted")}>
                   {item.name}
                 </Link>
               ))}

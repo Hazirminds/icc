@@ -4,34 +4,20 @@ import Link from "next/link"
 import { IconMail, IconMapPin, IconPhone } from "@tabler/icons-react"
 
 import { site } from "@/lib/site-data"
+import { menuLabel, topics } from "@/lib/topics"
 import { NewsletterSignup } from "@/components/contact/newsletter-signup"
 import { SocialLinks } from "@/components/site/social-links"
 
+// "Explore" lists the same topics, in the same order, as the home page pie menu.
 const COLUMNS = [
+  { title: "Explore", wide: true, links: topics.map((t) => ({ label: menuLabel(t), href: t.href })) },
   {
-    title: "Visit",
+    title: "The masjid",
+    wide: false,
     links: [
       { label: "About us", href: "/about" },
-      { label: "Prayer times", href: "/prayer-times" },
       { label: "Contact us", href: "/contact" },
       { label: "Mobile app", href: "/app" },
-    ],
-  },
-  {
-    title: "Programs",
-    links: [
-      { label: "Events", href: "/events" },
-      { label: "Iqra Academy", href: "/iqra-academy" },
-      { label: "ICC Youth", href: "/youth" },
-      { label: "Visit and learn", href: "/revert-and-interfaith" },
-    ],
-  },
-  {
-    title: "Get involved",
-    links: [
-      { label: "Donate", href: "/donate" },
-      { label: "Volunteer", href: "/volunteer" },
-      { label: "Banquet hall", href: "/lecrystalmanor" },
       { label: "Accessibility", href: "/accessibility" },
     ],
   },
@@ -66,11 +52,11 @@ export function SiteFooter() {
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-[2fr_1fr] gap-8">
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={`Footer: ${c.title}`}>
               <p className="mb-3 font-bold">{c.title}</p>
-              <ul className="space-y-2.5">
+              <ul className={c.wide ? "grid grid-cols-2 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <Link href={l.href} className={link}>
