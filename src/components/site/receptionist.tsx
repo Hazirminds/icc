@@ -15,6 +15,9 @@ import { PulsatingButton } from "@/components/ui/pulsating-button"
 import { cn } from "@/lib/utils"
 import { AskInput } from "./ask-input"
 import { useSpeech } from "./use-speech"
+import { usePathname, useRouter } from "next/navigation"
+import { act, keywordCommand, look } from "./navigator/actions"
+import { sendLiveText, startLive, stopLive, type LiveState } from "./navigator/live"
 
 type Msg = { id: number; from: "bot" | "me"; text: string; actions?: Action[] }
 
@@ -28,6 +31,11 @@ type Ctx = {
   connect: (routeId?: string) => void
   route: string | null | "pick"
   setRoute: (r: string | null | "pick") => void
+  /** the AI navigator (Gemini Live): state, the line being spoken, start and stop */
+  live: LiveState
+  caption: string
+  startNavigator: () => Promise<void>
+  stopNavigator: () => void
 }
 
 const ReceptionistCtx = createContext<Ctx | null>(null)
@@ -51,14 +59,30 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
   const [route, setRoute] = useState<string | null | "pick">(null)
   const id = useRef(1)
 
+  const [live, setLive] = useState<LiveState>("off")
+  const [caption, setCaption] = useState("")
+  const router = useRouter()
+  const pathname = usePathname()
+
+  // Let the navigator's actions change pages with the Next.js router.
+  useEffect(() => {
+    window.iccNav = { push: (href) => router.push(href), path: () => pathname }
+    ;(window as unknown as { iccNavigator: unknown }).iccNavigator = { act, look } // for testing the tool calls
+  }, [router, pathname])
+
   const ask = useCallback(
     (q: string) => {
       setMsgs((m) => [...m, { id: id.current++, from: "me", text: q }])
+      if (sendLiveText(q)) return // the AI navigator answers (and acts) by voice; its reply arrives as a line
       setTyping(true)
       window.setTimeout(
-        () => {
+        async () => {
+          const cmd = await keywordCommand(q) // "open events", "show the menu", "scroll down"...
           setTyping(false)
-          setMsgs((m) => [...m, { id: id.current++, from: "bot", ...answer(q) }])
+          if (cmd.handled) {
+            setMsgs((m) => [...m, { id: id.current++, from: "bot", text: cmd.text ?? "Done." }])
+            setOpen(false)
+          } else setMsgs((m) => [...m, { id: id.current++, from: "bot", ...answer(q) }])
         },
         reduce ? 0 : 650
       )
@@ -66,13 +90,41 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
     [reduce]
   )
 
+  const startNavigator = useCallback(
+    () =>
+      startLive({
+        state: (st) => {
+          setLive(st)
+          if (st === "off") setCaption("")
+        },
+        caption: setCaption,
+        line: (who, text) => {
+          setMsgs((m) => [...m, { id: id.current++, from: who, text }])
+          if (who === "bot") setCaption(text)
+        },
+        acted: () => setOpen(false), // let the visitor see the page the navigator just changed
+      }),
+    []
+  )
+  const stopNavigator = useCallback(() => stopLive(), [])
+
+  // Other parts of the site (and the navigator) can ask to show "talk to a person".
+  useEffect(() => {
+    const onConnect = (e: Event) => {
+      setRoute((e as CustomEvent<string | undefined>).detail ?? "pick")
+      setOpen(true)
+    }
+    window.addEventListener("icc:connect", onConnect)
+    return () => window.removeEventListener("icc:connect", onConnect)
+  }, [])
+
   const connect = useCallback((routeId?: string) => {
     setRoute(routeId ?? "pick")
     setOpen(true)
   }, [])
 
   return (
-    <ReceptionistCtx.Provider value={{ msgs, typing, ask, open, setOpen, connect, route, setRoute }}>
+    <ReceptionistCtx.Provider value={{ msgs, typing, ask, open, setOpen, connect, route, setRoute, live, caption, startNavigator, stopNavigator }}>
       {children}
       <ReceptionistLauncher />
     </ReceptionistCtx.Provider>
@@ -231,7 +283,7 @@ function RouteView() {
 
 /** The conversation UI. Used in the side panel and as the main-page card. */
 export function ReceptionistChat({ className, variant = "card" }: { className?: string; variant?: "card" | "panel" }) {
-  const { msgs, typing, ask, route, setRoute } = useReceptionist()
+  const { msgs, typing, ask, route, setRoute, live, startNavigator, stopNavigator } = useReceptionist()
   const reduce = useReducedMotion()
   const logRef = useRef<HTMLDivElement>(null)
 
@@ -252,13 +304,20 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
     voice.speak(last.text)
   }, [msgs, readAloud, voice])
 
-  const talk = () => {
+  const talk = async () => {
+    if (live !== "off") return stopNavigator()
     if (voice.listening) return voice.stop()
-    voice.listen((t) => {
-      setReadAloud(true)
-      send(t)
-    })
+    try {
+      await startNavigator() // Gemini Live: talk naturally, and it operates the site
+    } catch {
+      // No AI available (no key, offline): use the browser's voice and the site's own answers.
+      voice.listen((t) => {
+        setReadAloud(true)
+        send(t)
+      })
+    }
   }
+  const liveOn = live !== "off"
 
   return (
     <section
@@ -327,16 +386,16 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
             <div className="min-w-0 flex-1">
               <AskInput label="Ask the ICC receptionist a question" placeholders={["Ask anything about the masjid", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId={variant === "card" ? "ask-input" : "ask-input-panel"} />
             </div>
-            {voice.canListen && (
+            {(
               <button
                 type="button"
                 onClick={talk}
-                aria-pressed={voice.listening}
-                aria-label={voice.listening ? "Stop listening" : "Ask by voice"}
-                className={cn("relative grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white text-primary transition-colors hover:border-primary", voice.listening && "border-primary bg-primary text-white")}
+                aria-pressed={voice.listening || liveOn}
+                aria-label={voice.listening || liveOn ? "Stop talking" : "Talk to the AI navigator"}
+                className={cn("relative grid size-[52px] shrink-0 place-items-center rounded-2xl border bg-white text-primary transition-colors hover:border-primary", (voice.listening || liveOn) && "border-primary bg-primary text-white")}
               >
-                {voice.listening && <span aria-hidden className="absolute inset-0 animate-ping rounded-2xl bg-primary/30 motion-reduce:animate-none" />}
-                {voice.listening ? <MicOff aria-hidden className="relative size-5" /> : <Mic aria-hidden className="relative size-5" />}
+                {(voice.listening || live === "listening") && <span aria-hidden className="absolute inset-0 animate-ping rounded-2xl bg-primary/30 motion-reduce:animate-none" />}
+                {voice.listening || liveOn ? <MicOff aria-hidden className="relative size-5" /> : <Mic aria-hidden className="relative size-5" />}
               </button>
             )}
             {voice.canSpeak && (
@@ -357,7 +416,17 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
             )}
           </div>
           <p role="status" className="px-3.5 pb-2.5 text-center text-[0.78rem] text-soft">
-            {voice.listening ? "Listening… ask your question." : voice.error ?? (voice.canListen ? "Type, or tap the microphone to talk. Answers come from this site." : "Answers come from this site.")}
+            {live === "connecting"
+              ? "Connecting to the AI navigator…"
+              : live === "listening"
+                ? "Listening. Just talk, and I can open pages for you."
+                : live === "thinking"
+                  ? "Working on it…"
+                  : live === "speaking"
+                    ? "Speaking. Talk any time to interrupt."
+                    : voice.listening
+                      ? "Listening… ask your question."
+                      : (voice.error ?? "Type, or tap the microphone to talk. I can answer and open pages for you.")}
           </p>
         </>
       )}
@@ -367,9 +436,21 @@ export function ReceptionistChat({ className, variant = "card" }: { className?: 
 
 /** Floating "Ask ICC" button (Magic UI Pulsating Button) that opens the receptionist in a shadcn Sheet. */
 function ReceptionistLauncher() {
-  const { open, setOpen, setRoute } = useReceptionist()
+  const { open, setOpen, setRoute, live, caption, stopNavigator } = useReceptionist()
   return (
     <>
+      {live !== "off" && !open && (
+        <div data-navigator-ui role="status" aria-live="polite" className="fixed right-[18px] bottom-[90px] z-[75] flex max-w-[min(420px,calc(100vw-36px))] items-center gap-3 rounded-2xl bg-[#0A4F42] py-2.5 pr-2.5 pl-4 text-[0.92rem] text-white shadow-[0_18px_36px_-12px_rgba(11,107,88,.6)]">
+          <span className="relative flex size-2.5 shrink-0">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#2FD3A6] opacity-75 motion-reduce:animate-none" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-[#2FD3A6]" />
+          </span>
+          <span className="line-clamp-2 flex-1">{caption || (live === "connecting" ? "Connecting…" : "Listening…")}</span>
+          <button type="button" onClick={stopNavigator} className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-[0.85rem] font-semibold hover:bg-white/25">
+            Stop
+          </button>
+        </div>
+      )}
       <PulsatingButton
         onClick={() => setOpen(true)}
         pulseColor="#2FD3A6"
