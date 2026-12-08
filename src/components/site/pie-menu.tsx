@@ -103,7 +103,7 @@ export function PieMenu({ className, hub, onPick, autoFocus }: { className?: str
       {/* Hub */}
       <div className="absolute top-1/2 left-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full" style={{ width: `${((PIE_R_IN - 16) * 2 * 100) / VB}%` }}>
         {hub}
-        <div aria-hidden className={cn("pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[10%] text-center text-white transition-opacity", hub && !active && "opacity-0")}>
+        <div aria-hidden className={cn("pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-[10%] text-center text-white transition-opacity", hub && "opacity-0", hub && active && "opacity-100")}>
           {active ? (
             <span className={cn("flex flex-col items-center", hub && "rounded-full bg-black/55 p-3")}>
               <span className="text-[clamp(14px,2.6vw,22px)] leading-tight font-extrabold tracking-[-0.02em]">{active.label.replace("\n", " ")}</span>

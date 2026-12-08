@@ -2,11 +2,12 @@
 
 // The home page: the masjid video and the photo pie menu, nothing else.
 // Four intros for the team to review (switch at the bottom of the screen, or ?intro= in the address):
-//   explore  A. The video plays, then an Explore button pops up; it opens the pie over the video.
-//   bottom   B1. The video plays, then the pie moves in by itself and settles at the bottom.
+//   explore  A. The video plays with an Explore button from the start; it opens the pie over the video.
+//   bottom   B1. The video plays, then a large pie moves in by itself and settles in the centre.
 //   side     B2. Same, but the pie settles on the right side (at the bottom on phones).
 //   hub      C. Suggested: the video plays full screen, then shrinks into the centre of the pie
-//              while the photo slices open around it. The video keeps playing in the hub.
+//              while the photo slices open around it. The video keeps playing in the hub. Tapping the hub
+//              goes back to the full video, with an Explore button to bring the pie back.
 // Visitors who prefer reduced motion get the pie straight away, with no autoplay.
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
@@ -21,7 +22,7 @@ import { cn } from "@/lib/utils"
 
 const INTROS = [
   { id: "explore", label: "A", name: "Explore button" },
-  { id: "bottom", label: "B1", name: "Pie moves to the bottom" },
+  { id: "bottom", label: "B1", name: "Large pie in the centre" },
   { id: "side", label: "B2", name: "Pie moves to the side" },
   { id: "hub", label: "C", name: "Video into the pie" },
 ] as const
@@ -68,14 +69,15 @@ function Stage({ intro }: { intro: Intro }) {
   const [sound, setSound] = useState(false)
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
+  const [back, setBack] = useState(false) // option C: the visitor tapped the hub to watch the full video
 
   // Start the video, then reveal the menu after a few seconds (straight away for reduced motion).
   useEffect(() => {
     const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (!prefersReduce) video.current?.play().catch(() => {})
-    const t = window.setTimeout(() => setReady(true), prefersReduce ? 0 : DELAY)
+    const t = window.setTimeout(() => setReady(true), prefersReduce || intro === "explore" ? 0 : DELAY)
     return () => window.clearTimeout(t)
-  }, [])
+  }, [intro])
 
   useEffect(() => {
     if (!open) return
@@ -102,7 +104,7 @@ function Stage({ intro }: { intro: Intro }) {
   const spring = reduce ? { duration: 0 } : { duration: 1.1, ease }
   const ctl = "inline-flex size-12 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/55"
   const hubSize = "min(88vmin, 720px)"
-  const inHub = intro === "hub" && ready
+  const inHub = intro === "hub" && ready && !back
 
   return (
     <section aria-label="The Islamic Center of Cary" className="relative isolate h-[100svh] min-h-[560px] overflow-hidden bg-night">
@@ -196,7 +198,7 @@ function Stage({ intro }: { intro: Intro }) {
               className={cn(
                 "absolute z-20",
                 intro === "bottom"
-                  ? "bottom-[84px] left-1/2 w-[min(92vw,58vh,580px)] -translate-x-1/2"
+                  ? "top-1/2 left-1/2 w-[min(94vw,82vh,820px)] -translate-x-1/2 -translate-y-1/2"
                   : "bottom-[84px] left-1/2 w-[min(92vw,60vh,560px)] -translate-x-1/2 sm:top-1/2 sm:right-[clamp(16px,4vw,64px)] sm:bottom-auto sm:left-auto sm:w-[min(48vw,74vh,640px)] sm:translate-x-0 sm:-translate-y-[45%]",
               )}
             >
@@ -215,10 +217,33 @@ function Stage({ intro }: { intro: Intro }) {
       {/* C. The video settles into the hub and the slices open around it */}
       {intro === "hub" && (
         <AnimatePresence>
-          {ready && (
+          {ready && back && (
+            <div key="explore-back" className="absolute bottom-[clamp(110px,14vh,160px)] left-1/2 z-20 -translate-x-1/2">
+              <motion.button
+                type="button"
+                onClick={() => setBack(false)}
+                initial={{ opacity: 0, scale: 0.6, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 18, delay: 0.6 }}
+                className="inline-flex min-h-16 items-center gap-3 rounded-full bg-white px-7 text-[1.15rem] font-bold whitespace-nowrap text-foreground shadow-[0_20px_50px_-12px_rgba(0,0,0,.6)] hover:bg-white/95"
+              >
+                <IconCompass aria-hidden className="size-6 text-primary" stroke={1.8} /> Explore the masjid
+              </motion.button>
+            </div>
+          )}
+          {ready && !back && (
             <div key="pie" className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2" style={{ width: hubSize }}>
               <motion.div initial={{ opacity: 0, scale: 1.25, rotate: -25 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={reduce ? { duration: 0 } : { duration: 1.2, ease, delay: 0.35 }}>
-                <PieMenu hub={<span aria-hidden className="block size-full" />} />
+                <PieMenu
+                  hub={
+                    <button type="button" onClick={() => setBack(true)} aria-label="Back to the full video" className="group/hub grid size-full place-items-center rounded-full outline-none focus-visible:ring-4 focus-visible:ring-white">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[clamp(11px,1.6vw,14px)] font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover/hub:opacity-100 group-focus-visible/hub:opacity-100">
+                        <IconPlayerPlayFilled aria-hidden className="size-4" /> Watch the video
+                      </span>
+                    </button>
+                  }
+                />
               </motion.div>
             </div>
           )}
