@@ -33,8 +33,7 @@ export function SiteFooter() {
         <div>
           <Link href="/" className="inline-flex items-center gap-3 rounded-xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/icc-logo.webp" alt="" className="h-14 w-auto" />
-            <span className="font-bold">{site.name}</span>
+            <img src="/media/icc-logo.webp" alt={site.name} className="h-20 w-auto" />
           </Link>
           <address className="mt-5 flex flex-col gap-2.5 not-italic">
             <a href={site.mapHref} target="_blank" rel="noreferrer" className={`inline-flex items-start gap-2.5 ${link}`}>

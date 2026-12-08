@@ -49,14 +49,9 @@ function useTextScale() {
 
 function Logo({ compact }: { compact?: boolean }) {
   return (
-    <Link href="/" className="relative z-20 flex min-w-0 items-center gap-3 rounded-xl">
+    <Link href="/" className="relative z-20 flex shrink-0 items-center rounded-xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/icc-logo.webp" alt="" className={cn("w-auto transition-all duration-300", compact ? "h-10" : "h-14 md:h-16")} />
-      <span className={cn("min-w-0", compact ? "hidden min-[1400px]:block" : "hidden sm:block")}>
-        <b className="block text-[1.02rem] leading-tight font-bold whitespace-nowrap">{site.name}</b>
-        {!compact && <small className="block text-[0.8rem] whitespace-nowrap text-muted-foreground">Cary, North Carolina</small>}
-      </span>
-      <span className="sr-only sm:hidden">{site.name}</span>
+      <img src="/media/icc-logo.webp" alt={site.name} className={cn("w-auto transition-all duration-300", compact ? "h-[54px]" : "h-16 xl:h-[72px]")} />
     </Link>
   )
 }
@@ -104,7 +99,7 @@ export function SiteHeader() {
           floating && "bg-white/85 px-4"
         )}
       >
-        <Logo compact />
+        <Logo compact={floating} />
         <ul onMouseLeave={() => setHovered(null)} className="flex min-w-0 items-center gap-0.5 text-[0.92rem] font-medium">
           {NAV.map((item, i) => {
             const active = isCurrent(path, item.link)
