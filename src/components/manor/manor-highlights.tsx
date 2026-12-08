@@ -23,8 +23,9 @@ export function ManorHighlights() {
           Everything your celebration needs
         </h2>
 
-      <div className="mt-8 grid gap-2.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <BlurFade inView delay={0.05}>
+      {/* The three cards stretch to exactly the height of the video beside them */}
+      <div className="mt-8 grid items-stretch gap-2.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <BlurFade inView delay={0.05} className="self-start">
           <HeroVideoDialog
             animationStyle="from-center"
             videoSrc={manor.video}
@@ -32,21 +33,20 @@ export function ManorHighlights() {
             thumbnailAlt="Video tour of Le Crystal Manor"
             className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-40px_rgba(47,36,32,.6)] [--primary:#6f4a3b] [&_button]:block [&_button]:w-full [&_img]:aspect-[16/10] [&_img]:rounded-[28px] [&_img]:border-0 [&_img]:object-cover"
           />
-          <p className="mt-3 text-[0.9rem] text-[var(--m-muted)]">Watch the tour: the hall dressed for an event.</p>
         </BlurFade>
 
-        <ul className="flex flex-col gap-2.5">
+        <ul className="grid gap-2.5 lg:grid-rows-3">
           {FACTS.map(({ Icon, title, text }, i) => (
-            <li key={i} className="flex-1">
+            <li key={i} className="min-h-0">
               <BlurFade inView delay={0.1 + i * 0.06} className="h-full">
                 <div className="relative h-full rounded-[24px] border border-[var(--m-line)] p-1">
-                  <div className="relative flex h-full items-center gap-4 rounded-[20px] bg-[var(--m-pearl)] px-5 py-5">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--m-blush)] text-[var(--m-rose-deep)]">
+                  <div className="relative flex h-full items-center gap-4 rounded-[20px] bg-[var(--m-pearl)] px-5 py-5 lg:py-3 xl:py-5">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--m-blush)] text-[var(--m-rose-deep)] lg:size-10 xl:size-12">
                       <Icon aria-hidden className="size-6" stroke={1.6} />
                     </span>
                     <span>
-                      <b className="block text-[1.15rem] font-semibold">{title}</b>
-                      <span className="text-[0.94rem] text-[var(--m-muted)]">{text}</span>
+                      <b className="block text-[1.15rem] font-semibold lg:text-[1.02rem] xl:text-[1.15rem]">{title}</b>
+                      <span className="text-[0.94rem] text-[var(--m-muted)] lg:text-[0.86rem] xl:text-[0.94rem]">{text}</span>
                     </span>
                   </div>
                 </div>
@@ -55,6 +55,7 @@ export function ManorHighlights() {
           ))}
         </ul>
       </div>
+      <p className="mt-3 text-[0.9rem] text-[var(--m-muted)]">Watch the tour: the hall dressed for an event.</p>
     </section>
   )
 }
