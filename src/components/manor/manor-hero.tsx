@@ -55,9 +55,9 @@ export function ManorHero() {
               Le Crystal Manor
             </h1>
           </BlurFade>
-          <p className="mt-6 text-[clamp(1.6rem,3vw,2.6rem)] leading-tight font-light text-[var(--m-ink)]">
+          <p className="mt-6 text-[clamp(1.1rem,1.9vw,2rem)] leading-tight font-light whitespace-nowrap text-[var(--m-ink)]">
             A graceful hall for{" "}
-            <WordRotate words={OCCASIONS} className="font-display min-w-[6ch] text-[1.15em] font-semibold whitespace-nowrap text-[var(--m-rose)] italic" />
+            <WordRotate words={OCCASIONS} className="font-display min-w-[6ch] text-[1.15em] font-semibold whitespace-nowrap text-[var(--m-rose-deep)] italic" />
           </p>
           <p className="mt-3 max-w-[46ch] text-[1.05rem] text-[var(--m-muted)]">
             White linens, crystal chandeliers and a stage for your head table, on the masjid campus in Cary.

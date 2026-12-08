@@ -9,13 +9,13 @@ import { useEffect, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import Image from "next/image"
 import Autoplay from "embla-carousel-autoplay"
+import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures"
 import Link from "next/link"
 import { IconArrowUpRight, IconCalendarEvent, IconRepeat } from "@tabler/icons-react"
 
 import { events } from "@/lib/events-data"
 import { about } from "@/lib/about-data"
 import { useNow } from "@/hooks/use-now"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 import { cn } from "@/lib/utils"
 
@@ -36,9 +36,6 @@ const WEEKLY = [
   "Sister's Dars Halaqah",
   "Surah Yasin Halaqah",
 ]
-// Events the masjid's home page features (Upcoming Events and IQRA Academy).
-const FEATURED_IDS = ["7072", "7067", "7057", "7053"]
-const HIRING_ID = "6659"
 
 type Flyer = { key: string; title: string; when: string; text?: string; src?: string; w?: number; h?: number; href?: string; external?: boolean; recurring?: boolean; tag?: string }
 
@@ -86,6 +83,7 @@ function FlyerCard({ f, priority }: { f: Flyer; priority?: boolean }) {
 
 function Row({ items, label }: { items: Flyer[]; label: string }) {
   const [autoplay] = useState(() => Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }))
+  const [wheel] = useState(() => WheelGesturesPlugin({ forceWheelAxis: "y" }))
   const reduce = useReducedMotion()
   const [api, setApi] = useState<CarouselApi>()
   const [index, setIndex] = useState(0)
@@ -106,7 +104,7 @@ function Row({ items, label }: { items: Flyer[]; label: string }) {
   }, [api])
 
   return (
-    <Carousel setApi={setApi} opts={{ align: "start", loop: true }} plugins={reduce ? [] : [autoplay]} aria-label={label} className="mt-6">
+    <Carousel setApi={setApi} opts={{ align: "start", loop: true }} plugins={reduce ? [wheel] : [autoplay, wheel]} aria-label={label} className="mt-6">
       <CarouselContent className="-ml-4">
         {items.map((f, i) => (
           <CarouselItem key={f.key} className="basis-[78%] pl-4 sm:basis-1/2 md:basis-1/3 xl:basis-1/4 2xl:basis-1/5">
@@ -158,38 +156,17 @@ export function Flyers() {
   const upcoming = today
     ? events.filter((e) => e.image && (e.start >= today || (e.end && e.end >= today)) && !/sunday school/i.test(e.title)).map((e) => toFlyer(e.id, "Coming up"))
     : []
-  const hiring = toFlyer(HIRING_ID, "Now hiring", "/iqra-academy/full-time-school#careers")
-  const featured = FEATURED_IDS.filter((id) => !upcoming.some((u) => u?.key === id)).map((id) => toFlyer(id))
-  const eventItems = [...upcoming, hiring, ...featured].filter((f): f is Flyer => !!f)
+
+  const current = upcoming.filter((f): f is Flyer => !!f)
+  const items = [...current, ...weekly]
 
   return (
     <section aria-labelledby="flyers-title" className="pb-[clamp(40px,5vw,72px)]">
-      <Tabs defaultValue="weekly">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="flyers-title" className="text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.03] font-extrabold tracking-[-0.035em]">
-              Happening at the masjid
-            </h2>
-            <p className="mt-2 text-[1.05rem] text-muted-foreground">Programs that run every week, and the latest events. Swipe or use the arrows.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <TabsList className="h-auto rounded-full bg-muted p-1">
-              <TabsTrigger value="weekly" className="h-11 rounded-full px-5 text-[0.98rem] font-semibold text-[#3d4a47] data-active:bg-white data-active:text-primary data-active:shadow-sm">
-                Weekly programs
-              </TabsTrigger>
-              <TabsTrigger value="events" className="h-11 rounded-full px-5 text-[0.98rem] font-semibold text-[#3d4a47] data-active:bg-white data-active:text-primary data-active:shadow-sm">
-                Events
-              </TabsTrigger>
-            </TabsList>
-          </div>
-        </div>
-        <TabsContent value="weekly">
-          <Row items={weekly} label="Weekly programs" />
-        </TabsContent>
-        <TabsContent value="events">
-          <Row items={eventItems} label="Events" />
-        </TabsContent>
-      </Tabs>
+      <h2 id="flyers-title" className="text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.03] font-extrabold tracking-[-0.035em]">
+        Current and weekly programs
+      </h2>
+      <p className="mt-2 text-[1.05rem] text-muted-foreground">Scroll with your mouse or trackpad, swipe, or use the arrows.</p>
+      <Row items={items} label="Program flyers" />
     </section>
   )
 }

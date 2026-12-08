@@ -1,13 +1,20 @@
 import type { Metadata, Viewport } from "next"
-import { Amiri, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google"
+import { Amiri, Cinzel_Decorative, Geist_Mono, Inter, Manrope, Outfit, Plus_Jakarta_Sans, Roboto_Slab } from "next/font/google"
 import "./globals.css"
 
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { ReceptionistProvider } from "@/components/site/receptionist"
 import { FeedbackButton } from "@/components/site/feedback"
 import { Toaster } from "@/components/ui/sonner"
+import { FontPicker } from "@/components/site/font-picker"
 
-const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] })
+// Font options for review (see font-picker.tsx). Plus Jakarta Sans is the default.
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] })
+const robotoSlab = Roboto_Slab({ variable: "--font-roboto-slab", subsets: ["latin"] }) // carymasjid.org body text
+const cinzel = Cinzel_Decorative({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "700"] }) // carymasjid.org headings
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] })
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] })
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] })
 const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["400", "700"] })
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
 
@@ -32,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${amiri.variable} ${mono.variable} antialiased`}>
+    <html lang="en" className={`${jakarta.variable} ${robotoSlab.variable} ${cinzel.variable} ${inter.variable} ${manrope.variable} ${outfit.variable} ${amiri.variable} ${mono.variable} antialiased`}>
       <body className="min-h-screen overflow-x-hidden">
         <a
           href="#main"
@@ -46,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <FeedbackButton />
           </ReceptionistProvider>
           <Toaster position="top-center" richColors theme="light" />
+          <FontPicker />
         </TooltipProvider>
       </body>
     </html>

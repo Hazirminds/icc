@@ -4,6 +4,7 @@
 // Four intros for the team to review (switch at the bottom of the screen, or ?intro= in the address):
 //   explore  A. The video plays with an Explore button from the start; it opens the pie over the video.
 //   bottom   B1. The video plays, then a large pie moves in by itself and settles in the centre.
+//            B1 and B2 can be closed (X or Escape) and reopened with the Explore button.
 //   side     B2. Same, but the pie settles on the right side (at the bottom on phones).
 //   hub      C. Suggested: the video plays full screen, then shrinks into the centre of the pie
 //              while the photo slices open around it. The video keeps playing in the hub. Tapping the hub
@@ -13,10 +14,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { IconCompass, IconHeartHandshake, IconPlayerPauseFilled, IconPlayerPlayFilled, IconRefresh, IconVolume, IconVolumeOff, IconX } from "@tabler/icons-react"
+import { IconHeartHandshake, IconPlayerPauseFilled, IconPlayerPlayFilled, IconRefresh, IconVolume, IconVolumeOff, IconX } from "@tabler/icons-react"
 
 import { site } from "@/lib/site-data"
 import { PieMenu } from "./pie-menu"
+import { ExploreButton } from "./explore-button"
 import { TextSizeButton } from "./site-header"
 import { cn } from "@/lib/utils"
 
@@ -69,6 +71,7 @@ function Stage({ intro }: { intro: Intro }) {
   const [sound, setSound] = useState(false)
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
+  const [closed, setClosed] = useState(false) // options B1/B2: the visitor closed the pie
   const [back, setBack] = useState(false) // option C: the visitor tapped the hub to watch the full video
 
   // Start the video, then reveal the menu after a few seconds (straight away for reduced motion).
@@ -80,11 +83,14 @@ function Stage({ intro }: { intro: Intro }) {
   }, [intro])
 
   useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      setOpen(false)
+      setClosed(true)
+    }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [open])
+  }, [])
 
   const togglePlay = () => {
     const v = video.current
@@ -157,20 +163,8 @@ function Stage({ intro }: { intro: Intro }) {
         <>
           <AnimatePresence>
             {ready && !open && (
-              <div key="explore-wrap" className="absolute bottom-[clamp(110px,14vh,160px)] left-1/2 z-20 -translate-x-1/2">
-              <motion.button
-                key="explore"
-                type="button"
-                onClick={() => setOpen(true)}
-                initial={{ opacity: 0, scale: 0.6, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 18 }}
-                className="inline-flex min-h-16 items-center gap-3 rounded-full bg-white px-7 text-[1.15rem] font-bold whitespace-nowrap text-foreground shadow-[0_20px_50px_-12px_rgba(0,0,0,.6)] hover:bg-white/95"
-                aria-haspopup="true"
-              >
-                <IconCompass aria-hidden className="size-6 text-primary" stroke={1.8} /> Explore the masjid
-              </motion.button>
+              <div key="explore-wrap" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+                <ExploreButton onClick={() => setOpen(true)} />
               </div>
             )}
           </AnimatePresence>
@@ -189,10 +183,15 @@ function Stage({ intro }: { intro: Intro }) {
         </>
       )}
 
-      {/* B1 / B2. The pie moves in by itself */}
+      {/* B1 / B2. The pie moves in by itself; it can be closed and reopened with Explore */}
       {(intro === "bottom" || intro === "side") && (
         <AnimatePresence>
-          {ready && (
+          {ready && closed && (
+            <div key="explore" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+              <ExploreButton onClick={() => setClosed(false)} />
+            </div>
+          )}
+          {ready && !closed && (
             <div
               key="pie"
               className={cn(
@@ -202,13 +201,18 @@ function Stage({ intro }: { intro: Intro }) {
                   : "bottom-[84px] left-1/2 w-[min(92vw,60vh,560px)] -translate-x-1/2 sm:top-1/2 sm:right-[clamp(16px,4vw,64px)] sm:bottom-auto sm:left-auto sm:w-[min(48vw,74vh,640px)] sm:translate-x-0 sm:-translate-y-[45%]",
               )}
             >
-            <motion.div
-              initial={intro === "bottom" ? { y: "70%", opacity: 0, scale: 0.85 } : { x: "60%", opacity: 0, rotate: 30 }}
-              animate={{ y: 0, x: 0, opacity: 1, scale: 1, rotate: 0 }}
-              transition={spring}
-            >
-              <PieMenu />
-            </motion.div>
+              <motion.div
+                className="relative"
+                initial={intro === "bottom" ? { y: "70%", opacity: 0, scale: 0.85 } : { x: "60%", opacity: 0, rotate: 30 }}
+                animate={{ y: 0, x: 0, opacity: 1, scale: 1, rotate: 0 }}
+                exit={intro === "bottom" ? { y: "40%", opacity: 0, scale: 0.9 } : { x: "40%", opacity: 0 }}
+                transition={spring}
+              >
+                <PieMenu />
+                <button type="button" onClick={() => setClosed(true)} aria-label="Close menu" className="absolute top-[4%] right-[4%] z-10 grid size-12 place-items-center rounded-full bg-white text-foreground shadow-lg ring-1 ring-black/5 hover:bg-white/90">
+                  <IconX aria-hidden className="size-5" />
+                </button>
+              </motion.div>
             </div>
           )}
         </AnimatePresence>
@@ -218,18 +222,8 @@ function Stage({ intro }: { intro: Intro }) {
       {intro === "hub" && (
         <AnimatePresence>
           {ready && back && (
-            <div key="explore-back" className="absolute bottom-[clamp(110px,14vh,160px)] left-1/2 z-20 -translate-x-1/2">
-              <motion.button
-                type="button"
-                onClick={() => setBack(false)}
-                initial={{ opacity: 0, scale: 0.6, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 18, delay: 0.6 }}
-                className="inline-flex min-h-16 items-center gap-3 rounded-full bg-white px-7 text-[1.15rem] font-bold whitespace-nowrap text-foreground shadow-[0_20px_50px_-12px_rgba(0,0,0,.6)] hover:bg-white/95"
-              >
-                <IconCompass aria-hidden className="size-6 text-primary" stroke={1.8} /> Explore the masjid
-              </motion.button>
+            <div key="explore-back" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+              <ExploreButton onClick={() => setBack(false)} delay={0.6} />
             </div>
           )}
           {ready && !back && (

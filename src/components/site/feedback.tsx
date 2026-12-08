@@ -87,11 +87,11 @@ export function FeedbackButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed right-[18px] bottom-[92px] z-[45] inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-foreground px-4 text-[0.88rem] font-semibold text-white shadow-[0_12px_28px_-12px_rgba(16,24,40,.55)] transition-transform hover:-translate-y-0.5 max-sm:size-11 max-sm:justify-center max-sm:px-0"
         aria-label="Send feedback or report a problem"
+        className="fixed top-1/2 right-0 z-[45] flex -translate-y-1/2 flex-col items-center gap-2.5 rounded-l-2xl border border-r-0 border-white/15 bg-foreground px-2.5 py-4 text-white shadow-[-8px_8px_24px_-12px_rgba(16,24,40,.5)] transition-[padding] hover:pr-3.5 max-sm:px-2 max-sm:py-3"
       >
-        <IconMessage2 aria-hidden className="size-[18px]" stroke={1.8} />
-        <span className="max-sm:sr-only">Feedback</span>
+        <IconMessage2 aria-hidden className="size-[18px] shrink-0" stroke={1.8} />
+        <span className="text-[0.82rem] font-semibold tracking-[0.02em] [writing-mode:vertical-rl] max-sm:text-[0.75rem]">Feedback</span>
       </button>
 
       <Sheet

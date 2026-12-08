@@ -5,7 +5,7 @@
 
 import { IconBroadcast, IconCalendarDown, IconMicrophone2 } from "@tabler/icons-react"
 
-import { jummah, jummahTopic, liveUrl, prayerDate, prayers, scheduleUrl, sunrise } from "@/lib/site-data"
+import { jummah, liveUrl, prayerDate, prayers, scheduleUrl, sunrise } from "@/lib/site-data"
 import { format12h, nextPrayer, shortCountdown } from "@/lib/prayer-time"
 import { useNow } from "@/hooks/use-now"
 import { cn } from "@/lib/utils"
@@ -84,24 +84,26 @@ export function FridayKhutbah({ className }: { className?: string }) {
         </h2>
         <p className="text-[0.9rem] text-muted-foreground">{now ? nextFriday(now) : "Every Friday"}</p>
       </div>
-      <p className="mt-4 rounded-2xl bg-mint px-4 py-3 text-[0.98rem]">
-        <span className="font-semibold">Topic:</span> {jummahTopic}
-      </p>
-      <ol className="mt-3 flex flex-1 flex-col divide-y">
+      <ol className="mt-4 flex flex-1 flex-col gap-3">
         {jummah.map((j) => (
-          <li key={j.shift} className="flex items-center justify-between gap-4 py-3.5">
-            <div className="min-w-0">
-              <p className="text-[0.85rem] font-semibold text-primary">{j.shift}</p>
-              <p className="flex items-center gap-1.5 font-semibold">
-                <IconMicrophone2 aria-hidden className="size-4 shrink-0 text-muted-foreground" stroke={1.7} />
-                <span className="truncate">{j.speaker}</span>
+          <li key={j.shift} className="rounded-2xl border bg-[#f7f8f8] p-4">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[0.85rem] font-semibold text-primary">{j.shift}</p>
+                <p className="flex items-center gap-1.5 font-semibold">
+                  <IconMicrophone2 aria-hidden className="size-4 shrink-0 text-muted-foreground" stroke={1.7} />
+                  <span className="truncate">{j.speaker}</span>
+                </p>
+              </div>
+              <p className="shrink-0 text-right">
+                <span className="block text-[0.8rem] text-muted-foreground">Khutbah</span>
+                <span className="text-[1.5rem] leading-none font-extrabold tracking-[-0.02em] tabular-nums">{format12h(j.prayer)}</span>
               </p>
-              <p className="text-[0.88rem] text-muted-foreground">Lecture {format12h(j.lecture)}</p>
             </div>
-            <p className="shrink-0 text-right">
-              <span className="block text-[0.8rem] text-muted-foreground">Khutbah</span>
-              <span className="text-[1.5rem] leading-none font-extrabold tracking-[-0.02em] tabular-nums">{format12h(j.prayer)}</span>
+            <p className="mt-2 text-[0.95rem]">
+              <span className="font-semibold">Topic:</span> {j.topic}
             </p>
+            <p className="mt-0.5 text-[0.85rem] text-muted-foreground">Lecture {format12h(j.lecture)}</p>
           </li>
         ))}
       </ol>

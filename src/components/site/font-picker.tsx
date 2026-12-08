@@ -1,0 +1,83 @@
+"use client"
+
+// Font options for the team to review: a vertical "Font" tab on the left edge of every page.
+// The choice is kept on this device and can be shared with ?font=. Remove before launch.
+
+import { useEffect, useState } from "react"
+import { IconCheck, IconTypography } from "@tabler/icons-react"
+
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+
+export const FONTS = [
+  { id: "jakarta", name: "Plus Jakarta Sans", note: "Current design", sample: "var(--font-jakarta)" },
+  { id: "icc", name: "Roboto Slab + Cinzel Decorative", note: "Fonts on carymasjid.org today", sample: "var(--font-roboto-slab)" },
+  { id: "inter", name: "Inter", note: "Clean and very readable", sample: "var(--font-inter)" },
+  { id: "manrope", name: "Manrope", note: "Modern and friendly", sample: "var(--font-manrope)" },
+  { id: "outfit", name: "Outfit", note: "Rounded and warm", sample: "var(--font-outfit)" },
+] as const
+
+const apply = (id: string) => {
+  if (id === "jakarta") delete document.documentElement.dataset.font
+  else document.documentElement.dataset.font = id
+}
+
+export function FontPicker() {
+  const [font, setFont] = useState<string>("jakarta")
+
+  useEffect(() => {
+    let id = new URLSearchParams(window.location.search).get("font")
+    try {
+      id = id ?? localStorage.getItem("icc-font")
+    } catch {}
+    if (id && FONTS.some((f) => f.id === id)) {
+      apply(id)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync the saved choice once on mount
+      setFont(id)
+    }
+  }, [])
+
+  const choose = (id: string) => {
+    setFont(id)
+    apply(id)
+    try {
+      localStorage.setItem("icc-font", id)
+    } catch {}
+  }
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        aria-label="Choose a font to review"
+        className="fixed top-1/2 left-0 z-[45] flex -translate-y-1/2 flex-col items-center gap-2.5 rounded-r-2xl border border-l-0 border-black/10 bg-white px-2.5 py-4 text-foreground shadow-[8px_8px_24px_-12px_rgba(16,24,40,.45)] transition-[padding] hover:pl-3.5 max-sm:hidden"
+      >
+        <IconTypography aria-hidden className="size-[18px]" stroke={1.8} />
+        <span className="text-[0.82rem] font-semibold [writing-mode:vertical-rl] max-sm:text-[0.75rem]">Font</span>
+      </PopoverTrigger>
+      <PopoverContent side="right" align="center" className="w-[300px] p-2">
+        <p className="px-2 pt-1 pb-2 text-[0.85rem] font-semibold text-muted-foreground">Font for review</p>
+        <ul className="flex flex-col gap-1">
+          {FONTS.map((f) => (
+            <li key={f.id}>
+              <button
+                type="button"
+                aria-pressed={font === f.id}
+                onClick={() => choose(f.id)}
+                className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-muted", font === f.id && "bg-accent")}
+              >
+                <span className="text-[1.6rem] leading-none font-bold" style={{ fontFamily: f.sample }} aria-hidden>
+                  Aa
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{f.name}</span>
+                  <span className="block text-[0.8rem] text-muted-foreground">{f.note}</span>
+                </span>
+                {font === f.id && <IconCheck aria-hidden className="size-4 text-primary" />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </PopoverContent>
+    </Popover>
+  )
+}

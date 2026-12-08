@@ -4,6 +4,7 @@ const BASE = "https://www.carymasjid.org"
 const ROUTES = [
   "",
   "/prayer-times",
+  "/app",
   "/events",
   "/donate",
   "/about",

@@ -14,7 +14,7 @@ const COLUMNS = [
       { label: "About us", href: "/about" },
       { label: "Prayer times", href: "/prayer-times" },
       { label: "Contact us", href: "/contact" },
-      { label: "Mobile app", href: "/prayer-times#app" },
+      { label: "Mobile app", href: "/app" },
     ],
   },
   {

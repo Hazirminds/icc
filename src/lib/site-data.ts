@@ -35,11 +35,11 @@ export const prayers: Prayer[] = [
 export const scheduleUrl = "https://www.carymasjid.org/wp-content/uploads/2026/12/Carysalat-2026-1.pdf"
 export const liveUrl = "https://tinyurl.com/icc1155live"
 
-export const jummahTopic = "Love of Rasulullah ﷺ and Following His Sunnah"
+// Each shift has its own khateeb and topic. (This week carymasjid.org lists the same topic for all three.)
 export const jummah = [
-  { shift: "1st shift", lecture: "12:00", prayer: "12:30", speaker: "Sh Manzarul Islam" },
-  { shift: "2nd shift", lecture: "13:15", prayer: "13:45", speaker: "Br Shakil Ahmed" },
-  { shift: "3rd shift", lecture: "14:30", prayer: "14:50", speaker: "Sh Sami Kocak" },
+  { shift: "1st shift", lecture: "12:00", prayer: "12:30", speaker: "Sh Manzarul Islam", topic: "Love of Rasulullah ﷺ and Following His Sunnah" },
+  { shift: "2nd shift", lecture: "13:15", prayer: "13:45", speaker: "Br Shakil Ahmed", topic: "Love of Rasulullah ﷺ and Following His Sunnah" },
+  { shift: "3rd shift", lecture: "14:30", prayer: "14:50", speaker: "Sh Sami Kocak", topic: "Love of Rasulullah ﷺ and Following His Sunnah" },
 ]
 
 export const app = {

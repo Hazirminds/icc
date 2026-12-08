@@ -2,10 +2,9 @@
 
 import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { Search, X } from "lucide-react"
+import { Search, X, ChevronDown } from "lucide-react"
 
 import { EVENT_CATEGORIES, events, type EventCategory, type MasjidEvent } from "@/lib/events-data"
-import { useNow } from "@/hooks/use-now"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { cn } from "@/lib/utils"
 import { EventCard } from "./event-card"
@@ -19,16 +18,14 @@ function matches(e: MasjidEvent, cat: EventCategory | "all") {
   return e.categories.includes(cat)
 }
 
-const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
-
 export function EventsBrowser() {
   const param = useSearchParams().get("category")
   const initialCategory: EventCategory | "all" = EVENT_CATEGORIES.some((c) => c.id === param) ? (param as EventCategory) : "all"
-  const now = useNow(60_000)
-  const today = now ? isoDay(now) : null
   const [cat, setCat] = useState<EventCategory | "all">(initialCategory)
   const [q, setQ] = useState("")
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  // Only the latest year is open at first, so older flyers load only when a visitor opens that year.
+  const [yearsOpen, setYearsOpen] = useState<Record<string, boolean>>({})
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase()
@@ -44,9 +41,7 @@ export function EventsBrowser() {
     const upcoming: MasjidEvent[] = []
     const past: MasjidEvent[] = []
     for (const e of filtered) {
-      if (today && e.start > today) upcoming.push(e)
-      else if (today && e.end && e.end >= today) current.push(e)
-      else past.push(e)
+      past.push(e)
     }
     upcoming.sort((a, b) => (a.start < b.start ? -1 : 1))
     const byYear = new Map<string, MasjidEvent[]>()
@@ -55,7 +50,7 @@ export function EventsBrowser() {
       byYear.set(y, [...(byYear.get(y) ?? []), e])
     }
     return { current, upcoming, byYear: [...byYear.entries()] }
-  }, [filtered, today])
+  }, [filtered])
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: events.length }
@@ -115,11 +110,6 @@ export function EventsBrowser() {
         {byYear.length > 1 && (
           <nav aria-label="Jump to year" className="mt-2.5 flex flex-wrap items-center gap-x-1 gap-y-1 text-[0.85rem]">
             <span className="mr-1 text-soft">Jump to</span>
-            {current.length + upcoming.length > 0 && (
-              <a href="#now" className="rounded-lg px-2 py-1 font-semibold hover:bg-muted">
-                Now
-              </a>
-            )}
             {byYear.map(([y]) => (
               <a key={y} href={`#year-${y}`} className="rounded-lg px-2 py-1 font-semibold hover:bg-muted">
                 {y}
@@ -159,35 +149,48 @@ export function EventsBrowser() {
       )}
 
       {byYear.map(([year, list], yi) => {
+        const searching = q.trim().length > 0 || cat !== "all"
+        const yearOpen = searching || (yearsOpen[year] ?? yi === 0)
         const open = expanded[year] || q.trim().length > 0
         const shown = open ? list : list.slice(0, PREVIEW)
         return (
-          <section key={year} id={`year-${year}`} aria-labelledby={`y-${year}`} className="mb-14 scroll-mt-40">
-            <div className="mb-5 flex items-baseline justify-between gap-3 border-b pb-3">
-              <h2 id={`y-${year}`} className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-extrabold tracking-[-0.03em]">
-                {yi === 0 && current.length + upcoming.length === 0 ? `Recent events, ${year}` : year}
-              </h2>
-              <span className="text-[0.9rem] text-soft">
-                {list.length} event{list.length === 1 ? "" : "s"}
-              </span>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {shown.map((e, i) => (
-                <BlurFade key={e.id} inView delay={Math.min(i, 5) * 0.04}>
-                  <EventCard event={e} priority={yi === 0 && i < 3} />
-                </BlurFade>
-              ))}
-            </div>
-            {list.length > PREVIEW && !q.trim() && (
-              <div className="mt-6 text-center">
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  onClick={() => setExpanded((x) => ({ ...x, [year]: !open }))}
-                  className="inline-flex min-h-[46px] items-center rounded-xl border bg-white px-5 font-semibold shadow-xs transition-transform hover:-translate-y-px"
-                >
-                  {open ? `Show fewer ${year} events` : `Show all ${list.length} events from ${year}`}
-                </button>
+          <section key={year} id={`year-${year}`} aria-labelledby={`y-${year}`} className="mb-6 scroll-mt-40">
+            <h2 id={`y-${year}`} className="text-[clamp(1.4rem,2.2vw,1.9rem)] font-extrabold tracking-[-0.03em]">
+              <button
+                type="button"
+                aria-expanded={yearOpen}
+                aria-controls={`list-${year}`}
+                onClick={() => setYearsOpen((x) => ({ ...x, [year]: !yearOpen }))}
+                className="flex w-full items-center justify-between gap-3 border-b py-4 text-left"
+              >
+                <span>{year}</span>
+                <span className="inline-flex items-center gap-2 text-[0.9rem] font-semibold tracking-normal text-muted-foreground">
+                  {list.length} event{list.length === 1 ? "" : "s"}
+                  <ChevronDown aria-hidden className={cn("size-5 transition-transform", yearOpen && "rotate-180")} />
+                </span>
+              </button>
+            </h2>
+            {yearOpen && (
+              <div id={`list-${year}`} className="pt-6 pb-8">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {shown.map((e, i) => (
+                    <BlurFade key={e.id} inView delay={Math.min(i, 5) * 0.04}>
+                      <EventCard event={e} priority={yi === 0 && i < 3} />
+                    </BlurFade>
+                  ))}
+                </div>
+                {list.length > PREVIEW && !q.trim() && (
+                  <div className="mt-6 text-center">
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setExpanded((x) => ({ ...x, [year]: !open }))}
+                      className="inline-flex min-h-[46px] items-center rounded-xl border bg-white px-5 font-semibold shadow-xs transition-transform hover:-translate-y-px"
+                    >
+                      {open ? `Show fewer ${year} events` : `Show all ${list.length} events from ${year}`}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </section>

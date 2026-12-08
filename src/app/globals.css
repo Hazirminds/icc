@@ -12,7 +12,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-body);
+  --font-heading: var(--font-head);
   --font-arabic: var(--font-amiri);
   --color-soft: var(--soft);
   --color-line: var(--line);
@@ -148,6 +148,7 @@
   }
   h1, h2, h3 {
     text-wrap: balance;
+    font-family: var(--font-head);
   }
   :focus-visible {
     outline: 3px solid var(--ring);
@@ -168,3 +169,33 @@
   from { transform: scale(1.08); }
   to { transform: scale(1); }
 }
+
+/* Explore button: a slowly turning gradient ring and a soft halo */
+@property --explore-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes explore-spin {
+  to { --explore-angle: 360deg; }
+}
+@keyframes explore-halo {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+.explore-ring {
+  background: conic-gradient(from var(--explore-angle), #9fe3cf, #ffffff, #d9b26a, #0b6b58, #9fe3cf);
+  animation: explore-spin 5s linear infinite;
+}
+.explore-halo { animation: explore-halo 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .explore-ring, .explore-halo { animation: none; }
+}
+
+/* Font options for review. The choice is stored per device and set on <html data-font>. */
+:root { --font-body: var(--font-jakarta); --font-head: var(--font-body); }
+html[data-font="icc"] { --font-body: var(--font-roboto-slab); --font-head: var(--font-cinzel); }
+html[data-font="icc"] :is(h1, h2, h3) { letter-spacing: 0 !important; font-weight: 700 !important; }
+html[data-font="inter"] { --font-body: var(--font-inter); }
+html[data-font="manrope"] { --font-body: var(--font-manrope); }
+html[data-font="outfit"] { --font-body: var(--font-outfit); }
