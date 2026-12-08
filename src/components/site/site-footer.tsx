@@ -17,8 +17,7 @@ const COLUMNS = [
     links: [
       { label: "About us", href: "/about" },
       { label: "Contact us", href: "/contact" },
-      { label: "Mobile app", href: "/app" },
-      { label: "Accessibility", href: "/accessibility" },
+      { label: "Mobile app", href: "/contact#app" },
     ],
   },
 ]

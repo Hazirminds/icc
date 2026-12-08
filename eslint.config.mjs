@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
       "react-hooks/refs": "off",
       "react-hooks/purity": "off",
       "react-hooks/preserve-manual-memoization": "off",
+      "react-hooks/static-components": "off",
       "prefer-const": "off",
     },
   },

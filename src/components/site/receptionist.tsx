@@ -11,7 +11,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, Mic, MicOff, Phone
 import { ROUTES, SUGGESTIONS, answer, type Action } from "@/lib/receptionist-knowledge"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Input } from "@/components/ui/input"
-import { PulsatingButton } from "@/components/ui/pulsating-button"
 import { cn } from "@/lib/utils"
 import { AskInput } from "./ask-input"
 import { useSpeech } from "./use-speech"
@@ -141,15 +140,18 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
 
 /* ------------------------------------------------------------------ */
 
-function Avatar({ size = 48 }: { size?: number }) {
+
+/** The launcher's face: a small living orb (turning colours, drifting light, twinkling sparkles). CSS only. */
+function LivingOrb() {
   return (
-    <span
-      aria-hidden
-      style={{ width: size, height: size }}
-      className="relative grid shrink-0 place-items-center rounded-full bg-primary text-white"
-    >
-      <Sparkles className="size-[50%] [&_path:nth-child(n+2)]:stroke-[#FCD34D]" />
-      <span className="absolute right-0 bottom-0.5 size-[11px] rounded-full border-2 border-white bg-[#12B76A]" />
+    <span aria-hidden className="living-orb relative grid size-[46px] shrink-0 place-items-center overflow-hidden rounded-full">
+      <span className="living-orb-swirl absolute -inset-1 rounded-full" />
+      <span className="living-orb-blob absolute size-[70%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.85),rgba(159,227,207,0)_70%)]" />
+      <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,rgba(255,255,255,.55),transparent_45%)]" />
+      <span className="absolute inset-0 rounded-full shadow-[inset_0_-6px_12px_rgba(0,0,0,.28),inset_0_0_0_1px_rgba(255,255,255,.25)]" />
+      <Sparkles className="living-orb-spark relative size-[22px] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,.35)]" strokeWidth={2} />
+      <span className="living-orb-star absolute top-[18%] right-[20%] size-1 rounded-full bg-white" />
+      <span className="living-orb-star absolute bottom-[22%] left-[22%] size-[3px] rounded-full bg-[#fde68a] [animation-delay:.9s]" />
     </span>
   )
 }
@@ -504,17 +506,19 @@ function ReceptionistLauncher() {
           </button>
         </div>
       )}
-      <PulsatingButton
+      <button
+        type="button"
         onClick={() => setOpen(true)}
-        pulseColor="#2FD3A6"
         aria-label="Ask the ICC receptionist"
-        className={cn("fixed right-[18px] bottom-[18px] z-[75] h-[60px] rounded-full bg-[#0A4F42] py-0 pr-5 pl-2 font-bold text-white shadow-[0_18px_36px_-12px_rgba(11,107,88,.6)] max-[520px]:pr-2", open && "hidden")}
+        className={cn(
+          "group fixed right-[18px] bottom-[18px] z-[75] flex h-[62px] items-center gap-3 rounded-full bg-[#06201a] py-0 pr-6 pl-2 font-bold text-white shadow-[0_18px_40px_-12px_rgba(11,107,88,.75)] ring-1 ring-white/10 transition-transform hover:-translate-y-0.5 max-[520px]:pr-2",
+          open && "hidden",
+        )}
       >
-        <span className="flex items-center gap-2.5">
-          <Avatar size={46} />
-          <span className="max-[520px]:hidden">Ask ICC</span>
-        </span>
-      </PulsatingButton>
+        <span aria-hidden className="explore-halo pointer-events-none absolute inset-0 rounded-full border-2 border-[#2fd3a6]/60" />
+        <LivingOrb />
+        <span className="max-[520px]:sr-only">Ask ICC</span>
+      </button>
       <Sheet
         open={open}
         onOpenChange={(o) => {

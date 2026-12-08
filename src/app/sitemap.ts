@@ -4,7 +4,6 @@ const BASE = "https://www.carymasjid.org"
 const ROUTES = [
   "",
   "/prayer-times",
-  "/app",
   "/events",
   "/donate",
   "/about",
@@ -16,7 +15,6 @@ const ROUTES = [
   "/iqra-academy",
   "/iqra-academy/sunday-school",
   "/iqra-academy/full-time-school",
-  "/accessibility",
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

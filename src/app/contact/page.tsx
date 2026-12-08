@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ConnectButton } from "@/components/site/connect-button"
 import { SocialLinks } from "@/components/site/social-links"
+import { AppSection } from "@/components/site/app-section"
 import { ContactForm } from "@/components/contact/contact-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { office, people, sources } from "@/lib/contact-data"
@@ -139,7 +140,9 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <p className={`${wrap} pb-8 text-[0.82rem] text-soft`}>
+        <AppSection />
+
+        <p className={`${wrap} py-8 text-[0.82rem] text-soft`}>
           Design preview: messages are not sent yet. Contacts from the masjid&rsquo;s{" "}
           <a href={sources.contact} target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">
             Contact page

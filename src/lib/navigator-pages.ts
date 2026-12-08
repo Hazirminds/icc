@@ -13,7 +13,5 @@ export const NAVIGATOR_PAGES = [
   { id: "visit-and-learn", label: "Visit and learn (tours, Revert Program, interfaith)", href: "/revert-and-interfaith" },
   { id: "volunteer", label: "Volunteer", href: "/volunteer" },
   { id: "about", label: "About", href: "/about" },
-  { id: "contact", label: "Contact", href: "/contact" },
-  { id: "app", label: "Mobile app", href: "/app" },
-  { id: "accessibility", label: "Accessibility", href: "/accessibility" },
+  { id: "contact", label: "Contact (people, map, message form and the mobile app)", href: "/contact" },
 ] as const

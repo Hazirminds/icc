@@ -52,7 +52,7 @@ export function answer(q: string, now = new Date()): Reply {
   if (/app|mobile|iphone|android|download/.test(s))
     return {
       text: "The Cary Masjid app has prayer, iqama and Jumuʼah timings, masjid updates and events, and secure donations. It is on the App Store and Google Play.",
-      actions: [{ kind: "link", label: "Get the app", href: "/app" }],
+      actions: [{ kind: "link", label: "Get the app", href: "/contact#app" }],
     }
 
   if (/volunteer|help out|serve the masjid|get involved/.test(s))

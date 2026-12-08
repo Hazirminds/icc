@@ -19,7 +19,6 @@ import { IconHeartHandshake, IconPlayerPauseFilled, IconPlayerPlayFilled, IconRe
 import { site } from "@/lib/site-data"
 import { PieMenu } from "./pie-menu"
 import { ExploreButton } from "./explore-button"
-import { TextSizeButton } from "./site-header"
 import { cn } from "@/lib/utils"
 
 const INTROS = [
@@ -141,7 +140,6 @@ function Stage({ intro }: { intro: Intro }) {
           <img src="/media/icc-logo.webp" alt={site.name} className="h-11 w-auto md:h-14" />
         </Link>
         <div className="flex items-center gap-2">
-          <TextSizeButton className="border-white/40 bg-white/90" />
           <Link href="/donate" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-[0.92rem] font-semibold text-white shadow-lg hover:bg-primary/90">
             <IconHeartHandshake aria-hidden className="size-[18px]" stroke={1.8} /> Donate
           </Link>
