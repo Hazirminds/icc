@@ -56,7 +56,7 @@ export function SiteFooter() {
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={`Footer: ${c.title}`}>
               <p className="mb-3 font-bold">{c.title}</p>
-              <ul className={c.wide ? "grid grid-cols-2 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
+              <ul className={c.wide ? "grid grid-flow-col grid-rows-4 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <Link href={l.href} className={link}>
