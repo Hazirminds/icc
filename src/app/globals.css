@@ -200,35 +200,3 @@ html[data-font="jakarta"] { --font-body: var(--font-jakarta); --font-head: var(-
 html[data-font="inter"] { --font-body: var(--font-inter); --font-head: var(--font-inter); }
 html[data-font="manrope"] { --font-body: var(--font-manrope); --font-head: var(--font-manrope); }
 html[data-font="outfit"] { --font-body: var(--font-outfit); --font-head: var(--font-outfit); }
-
-/* Ask ICC launcher: a small living orb */
-@property --orb-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes orb-turn { to { --orb-angle: 360deg; } }
-@keyframes orb-drift {
-  0%, 100% { transform: translate(-18%, -12%) scale(1); }
-  33% { transform: translate(16%, 6%) scale(1.15); }
-  66% { transform: translate(-6%, 18%) scale(.9); }
-}
-@keyframes orb-twinkle {
-  0%, 100% { opacity: .2; transform: scale(.6); }
-  50% { opacity: 1; transform: scale(1.3); }
-}
-@keyframes orb-spark {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(12deg) scale(1.1); }
-}
-.living-orb-swirl {
-  background: conic-gradient(from var(--orb-angle), #2fd3a6, #0b6b58, #9fe3cf, #d9b26a, #0e8c70, #2fd3a6);
-  filter: blur(4px);
-  animation: orb-turn 6s linear infinite;
-}
-.living-orb-blob { animation: orb-drift 7s ease-in-out infinite; mix-blend-mode: soft-light; }
-.living-orb-star { animation: orb-twinkle 2.4s ease-in-out infinite; }
-.living-orb-spark { animation: orb-spark 3.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .living-orb-swirl, .living-orb-blob, .living-orb-star, .living-orb-spark { animation: none; }
-}

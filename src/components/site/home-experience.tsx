@@ -247,7 +247,7 @@ function Stage({ intro }: { intro: Intro }) {
 
 function ReviewBar({ intro, onPick, onReplay }: { intro: Intro; onPick: (i: Intro) => void; onReplay: () => void }) {
   return (
-    <div role="group" aria-label="Review the home intro" className="fixed bottom-3 left-1/2 z-[60] flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full bg-white/95 p-1 text-[0.85rem] shadow-[0_12px_30px_-10px_rgba(0,0,0,.45)] ring-1 ring-black/5 backdrop-blur-md [scrollbar-width:none]">
+    <div role="group" aria-label="Review the home intro" className="fixed bottom-3 left-1/2 z-[60] flex max-w-[calc(100vw-24px)] max-sm:bottom-[100px] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full bg-white/95 p-1 text-[0.85rem] shadow-[0_12px_30px_-10px_rgba(0,0,0,.45)] ring-1 ring-black/5 backdrop-blur-md [scrollbar-width:none]">
       <span className="px-2.5 font-semibold whitespace-nowrap text-muted-foreground max-sm:hidden">Home intro</span>
       {INTROS.map((o) => (
         <button
