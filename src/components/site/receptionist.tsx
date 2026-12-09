@@ -6,7 +6,7 @@
 // Built from: Vercel AI Elements (Conversation, Message, Suggestion, Shimmer) and Aceternity
 // "Placeholders and Vanish Input"; the Noor orb is ported from the earlier ICC voice-guide project.
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, MessageCircle, Phone, PhoneCall, UserRound, X } from "lucide-react"
 
@@ -22,7 +22,7 @@ import { Shimmer } from "@/components/ai-elements/shimmer"
 import { NoorOrb, type OrbState } from "./noor-orb"
 import { usePathname, useRouter } from "next/navigation"
 import { act, keywordCommand, look } from "./navigator/actions"
-import { startLive, stopLive, type LiveState } from "./navigator/live"
+import { micOn, sendChat, startLive, stopLive, type LiveState } from "./navigator/live"
 
 type Msg = { id: number; from: "bot" | "me"; text: string; actions?: Action[] }
 
@@ -75,40 +75,74 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
     ;(window as unknown as { iccNavigator: unknown }).iccNavigator = { act, look } // for testing the tool calls
   }, [router, pathname])
 
+  // One set of handlers for the AI, whether the visitor is talking (orb) or typing (chat).
+  const chatTurn = useRef(false) // a typed question is waiting for the AI's answer
+  const chatTimer = useRef(0)
+  const addBot = useCallback((text: string) => setMsgs((m) => [...m, { id: id.current++, from: "bot", text }]), [])
+  const events = useMemo(
+    () => ({
+      state: (st: LiveState) => {
+        if (chatTurn.current && !micOn()) return // typing: the chat shows "Typing…", the orb stays still
+        setLive(st)
+        if (st === "off") setCaption("")
+      },
+      caption: (text: string) => {
+        if (!chatTurn.current) setCaption(text)
+      },
+      line: (who: "me" | "bot", text: string) => {
+        if (who !== "bot") return
+        if (chatTurn.current) {
+          chatTurn.current = false
+          window.clearTimeout(chatTimer.current)
+          setTyping(false)
+          addBot(text)
+          if (!micOn()) setLive("off")
+        } else setCaption(text)
+      },
+      acted: () => {
+        // voice: close the chat so the visitor sees the page the AI changed; a typed question keeps
+        // the chat open so the answer appears right in it
+        if (!chatTurn.current) setOpen(false)
+      },
+    }),
+    [addBot]
+  )
+
+  // Built-in answers, used when the AI can't be reached (no key, offline).
+  const localAnswer = useCallback(async (q: string) => {
+    const cmd = await keywordCommand(q) // "open events", "show the menu", "scroll down"...
+    setTyping(false)
+    if (cmd.handled) {
+      setMsgs((m) => [...m, { id: id.current++, from: "bot", text: cmd.text ?? "Done." }])
+      setOpen(false)
+    } else setMsgs((m) => [...m, { id: id.current++, from: "bot", ...answer(q) }])
+  }, [])
+
   const ask = useCallback(
     (q: string) => {
       setMsgs((m) => [...m, { id: id.current++, from: "me", text: q }])
       setTyping(true)
-      window.setTimeout(
-        async () => {
-          const cmd = await keywordCommand(q) // "open events", "show the menu", "scroll down"...
-          setTyping(false)
-          if (cmd.handled) {
-            setMsgs((m) => [...m, { id: id.current++, from: "bot", text: cmd.text ?? "Done." }])
-            setOpen(false)
-          } else setMsgs((m) => [...m, { id: id.current++, from: "bot", ...answer(q) }])
-        },
-        reduce ? 0 : 650
-      )
+      chatTurn.current = true
+      window.clearTimeout(chatTimer.current)
+      chatTimer.current = window.setTimeout(() => {
+        if (!chatTurn.current) return
+        chatTurn.current = false
+        setTyping(false)
+        addBot("Sorry, that took too long. Please try again, or tap “Talk to a person”.")
+      }, 25_000)
+      sendChat(q, events).catch(() => {
+        chatTurn.current = false
+        window.clearTimeout(chatTimer.current)
+        window.setTimeout(() => localAnswer(q), reduce ? 0 : 500)
+      })
     },
-    [reduce]
+    [events, localAnswer, addBot, reduce]
   )
 
-  const startNavigator = useCallback(
-    () =>
-      startLive({
-        state: (st) => {
-          setLive(st)
-          if (st === "off") setCaption("")
-        },
-        caption: setCaption,
-        line: (who, text) => {
-          if (who === "bot") setCaption(text)
-        },
-        acted: () => setOpen(false), // let the visitor see the page the navigator just changed
-      }),
-    []
-  )
+  const startNavigator = useCallback(() => {
+    chatTurn.current = false
+    return startLive(events)
+  }, [events])
   const stopNavigator = useCallback(() => stopLive(), [])
 
   // Other parts of the site (and the navigator) can ask to show "talk to a person".
@@ -272,8 +306,9 @@ function RouteView() {
   )
 }
 
-/** The chat window: a regular text chat. Typed questions get typed answers; it never speaks.
- *  (Voice lives on the orb button next to it.) Vercel AI Elements for the conversation,
+/** The chat window: typed questions go to the same AI as the voice orb and get written answers only.
+ *  It never speaks; voice is the orb's job.
+ *  Vercel AI Elements for the conversation,
  *  Aceternity "Placeholders and Vanish Input" for the message box. */
 export function ReceptionistChat({ className, onClose }: { className?: string; onClose?: () => void }) {
   const { msgs, typing, ask, route, setRoute } = useReceptionist()
@@ -283,8 +318,8 @@ export function ReceptionistChat({ className, onClose }: { className?: string; o
   return (
     <section aria-label="ICC Receptionist chat" className={cn("flex min-h-[380px] flex-col overflow-hidden bg-[#f7f8f8]", className)}>
       <header className="flex items-center gap-3 bg-[#12202e] px-4 py-3 text-white">
-        <span className="size-10 shrink-0">
-          <NoorOrb state={typing ? "thinking" : "idle"} />
+        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">
+          <MessageCircle className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="font-sans text-[1rem] leading-tight font-bold">Ask ICC</h2>
@@ -292,11 +327,6 @@ export function ReceptionistChat({ className, onClose }: { className?: string; o
             <span aria-hidden className="size-2 rounded-full bg-[#3fe0b0]" /> Typically answers in seconds
           </p>
         </div>
-        {route === null && (
-          <button type="button" onClick={() => setRoute("pick")} aria-label="Talk to a person" title="Talk to a person" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20">
-            <Headset aria-hidden className="size-[18px]" />
-          </button>
-        )}
         {onClose && (
           <button type="button" onClick={onClose} aria-label="Close chat" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20">
             <X aria-hidden className="size-[18px]" />
@@ -354,7 +384,7 @@ export function ReceptionistChat({ className, onClose }: { className?: string; o
           )}
           <div className="border-t bg-white p-3">
             <AskInput label="Type a message to the ICC receptionist" placeholders={["Type your question", ...SUGGESTIONS.slice(0, 5)]} onSubmit={send} inputId="ask-input-panel" />
-            <p className="pt-2 text-center text-[0.76rem] text-muted-foreground">Answers come from this website. To talk instead, tap the orb.</p>
+            <p className="pt-2 text-center text-[0.76rem] text-muted-foreground">Answers come from this website.</p>
           </div>
         </>
       )}

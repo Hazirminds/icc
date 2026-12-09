@@ -37,6 +37,7 @@ let greeted = false
 let queue: Promise<unknown> = Promise.resolve()
 let on: Events | null = null
 let state: LiveState = "off"
+let muted = false // typed chat: keep the words, skip the audio
 
 const setState = (s: LiveState) => {
   if (state === s) return
@@ -73,7 +74,7 @@ function hush() {
   playAt = 0
 }
 function play(data: string, mime: string) {
-  if (!outCtx) return
+  if (!outCtx || muted) return
   const bin = atob(data)
   const n = bin.length >> 1
   const rate = Number(/rate=(\d+)/.exec(mime || "")?.[1] || 24000)
@@ -200,7 +201,12 @@ function receive(m: {
   if (c.turnComplete) {
     turnOver = true
     if (youSaid.trim()) on?.line("me", youSaid.trim())
-    if (aiSaid.trim()) on?.line("bot", aiSaid.trim())
+    if (aiSaid.trim()) on?.line("bot", aiSaid
+          .replace(/\s+([.,!?;:])/g, "$1")
+          .replace(/\s+/g, " ")
+          // spoken email addresses come back without symbols ("iccyouth carymasjid org")
+          .replace(/\b([a-z0-9._-]+)\s+(?:at\s+)?carymasjid\s+(?:dot\s+)?org\b/gi, "$1@carymasjid.org")
+          .trim())
     youSaid = ""
     aiSaid = ""
     if (!playing.length) setState(micStream ? "listening" : "off")
@@ -262,6 +268,7 @@ export const liveAvailableSoon = () => Date.now() >= downUntil
 /** Start a voice conversation. Rejects if the AI is not reachable (no key, offline), so callers can fall back. */
 export async function startLive(events: Events) {
   on = events
+  muted = false
   unlockAudio()
   if (Date.now() < downUntil) throw new Error("ai-down")
   await connect()
@@ -272,6 +279,25 @@ export async function startLive(events: Events) {
   await startMic()
   setState("listening")
 }
+
+/** Typed chat: send a question to the AI (connecting first if needed) without the microphone.
+ *  The answer comes back as text through events.line("bot", ...) and is never spoken.
+ *  Rejects if the AI is not reachable, so the chat can fall back to the built-in answers. */
+export async function sendChat(text: string, events: Events) {
+  on = events
+  if (!micStream) muted = true
+  if (Date.now() < downUntil) throw new Error("ai-down")
+  await connect()
+  greeted = true // a typed question needs no spoken greeting
+  hush()
+  turnOver = true
+  youSaid = ""
+  aiSaid = ""
+  setState("thinking")
+  touch()
+  send({ realtimeInput: { text } })
+}
+export const micOn = () => !!micStream
 
 /** Send a typed message into the live conversation (if one is open). Returns false if not connected. */
 export function sendLiveText(text: string) {
