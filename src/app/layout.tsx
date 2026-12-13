@@ -39,7 +39,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${robotoSlab.variable} ${cinzel.variable} ${inter.variable} ${manrope.variable} ${outfit.variable} ${amiri.variable} ${mono.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${robotoSlab.variable} ${cinzel.variable} ${inter.variable} ${manrope.variable} ${outfit.variable} ${amiri.variable} ${mono.variable} antialiased`}>
+      <head>
+        {/* Review choices (colour, design) are applied before the page paints, so a page never shows
+            the default green first and then switches. Choices live in this browser only. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var q=new URLSearchParams(location.search),d=document.documentElement,a=q.get("accent")||localStorage.getItem("icc-accent"),l=q.get("look")||localStorage.getItem("icc-look");if(a&&a!=="green"&&/^[a-z-]{2,20}$/.test(a))d.dataset.accent=a;if(l==="plain")d.dataset.look="plain"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen overflow-x-hidden">
         <a
           href="#main"

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { SiYoutube } from "@icons-pack/react-simple-icons"
-import { IconArrowRight, IconArrowUpRight, IconFileText } from "@tabler/icons-react"
+import { IconArrowRight, IconArrowUpRight, IconBook2, IconBuildingBank, IconChalkboard, IconCircleCheck, IconFileText, IconSchool, IconUsersGroup } from "@tabler/icons-react"
 
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -10,6 +10,10 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { SectionNav } from "@/components/site/section-nav"
 import { about } from "@/lib/about-data"
 import { imam } from "@/lib/site-data"
+import { CardGlow } from "@/components/site/card-glow"
+import { ProgressiveBlur } from "@/components/ui/progressive-blur"
+import { SectionBackdrop } from "@/components/site/section-backdrop"
+import { PageGlow } from "@/components/site/page-glow"
 
 export const metadata: Metadata = {
   title: "About us",
@@ -29,12 +33,21 @@ const SECTIONS = [
   { id: "building", label: "The building" },
 ]
 
+// An icon for each step of the Imam's journey
+const JOURNEY_ICONS = { school: IconSchool, university: IconBuildingBank, teach: IconChalkboard, community: IconUsersGroup, book: IconBook2 }
+
 export default function AboutPage() {
   return (
     <>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
+      {/* The site's soft green-and-teal light, top to bottom (PageGlow). overflow-clip keeps sticky parts working. */}
+      <main id="main" className="relative isolate overflow-x-clip">
+        <PageGlow />
+        {/* A light, faded photo of the masjid at the top right, behind the title */}
+        <div aria-hidden className="fx pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(320px,40vw,520px)] [mask-image:radial-gradient(ellipse_75%_95%_at_85%_0%,black_25%,transparent_75%)]">
+          <Image src="/media/masjid-poster.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%] opacity-30 saturate-[.8]" />
+        </div>
         {/* Intro */}
         <section aria-labelledby="page-title" className={`${wrap} pt-6 md:pt-10`}>
           <nav aria-label="Breadcrumb" className="mb-4 text-[0.88rem] text-muted-foreground">
@@ -52,9 +65,19 @@ export default function AboutPage() {
             </BlurFade>
             <p className="max-w-[48ch] text-[1.1rem] leading-relaxed text-muted-foreground lg:pb-2">{about.background[0]}</p>
           </div>
-          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-[21/9]">
-            <Image src={about.photo} alt={about.photoAlt} fill priority sizes="(max-width: 1500px) 100vw, 1500px" className="object-cover object-[50%_45%]" />
-          </div>
+          {/* Cinematic: the musalla photo runs wide, and a Magic UI Progressive Blur softens its lower edge
+              under a caption, like the end of a film still. */}
+          <figure className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-[21/9]">
+            <Image src={about.photo} alt={about.photoAlt} fill priority sizes="(max-width: 1500px) 100vw, 1500px" className="scale-[1.02] object-cover object-[50%_45%]" />
+            <span aria-hidden className="fx absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgba(12,26,22,.7))]" />
+            <div className="fx">
+              <ProgressiveBlur height="38%" position="bottom" />
+            </div>
+            <figcaption className="fx absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-end justify-between gap-3 p-[clamp(18px,3vw,36px)] text-white">
+              <span className="text-[clamp(1.2rem,2.2vw,1.8rem)] leading-tight font-bold">The main musalla</span>
+              <span className="text-[0.95rem] text-white/85">1155 W Chatham St, Cary, North Carolina</span>
+            </figcaption>
+          </figure>
         </section>
 
         {/* On this page */}
@@ -68,9 +91,18 @@ export default function AboutPage() {
             Our story
           </h2>
           <div className="flex flex-col gap-5 text-[1.12rem] leading-relaxed">
-            {about.background.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            {/* The story in five points instead of two long paragraphs */}
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {about.storyPoints.map((pt, i) => (
+                <li key={pt.title} className={`flex gap-3.5 rounded-2xl border bg-white/80 p-4 backdrop-blur-sm ${i === about.storyPoints.length - 1 && about.storyPoints.length % 2 ? "sm:col-span-2" : ""}`}>
+                  <IconCircleCheck aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" stroke={1.8} />
+                  <span>
+                    <b className="block text-[1.05rem]">{pt.title}</b>
+                    <span className="text-[0.98rem] leading-snug text-muted-foreground">{pt.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
             <p className="font-semibold">{about.invite}</p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link href="/revert-and-interfaith#visit" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white hover:bg-primary/90">
@@ -84,7 +116,8 @@ export default function AboutPage() {
         </section>
 
         {/* Mission and governance */}
-        <section id="mission" aria-labelledby="mission-title" className="scroll-mt-44 bg-sand py-[clamp(48px,6vw,96px)]">
+        <section id="mission" aria-labelledby="mission-title" className="scroll-mt-44 relative isolate overflow-hidden bg-sand py-[clamp(48px,6vw,96px)]">
+          <SectionBackdrop />
           <div className={wrap}>
             <h2 id="mission-title" className={H2}>
               Our mission
@@ -122,9 +155,32 @@ export default function AboutPage() {
               Imam&rsquo;s corner
             </h2>
             <p className="mt-2 text-[1.1rem] font-semibold text-primary">{imam.name}</p>
-            <div className="mt-5 flex flex-col gap-4 text-[1.05rem] leading-relaxed">
-              {imam.bio.map((b) => (
-                <p key={b}>{b}</p>
+            {/* His journey as a short timeline: easier to read than five long paragraphs */}
+            <ol className="relative mt-6 ml-5 flex flex-col gap-6 pl-[38px]">
+              {imam.journey.map((j) => (
+                <li key={j.place} className="relative before:absolute before:top-[14px] before:-left-[38px] before:h-[calc(100%+24px)] before:w-0.5 before:bg-primary/20 last:before:hidden">
+                  {(() => {
+                    const Icon = JOURNEY_ICONS[j.icon as keyof typeof JOURNEY_ICONS]
+                    return (
+                      <span aria-hidden className="absolute -top-1.5 -left-[57px] grid size-10 place-items-center rounded-full bg-white text-primary shadow-[0_6px_16px_-8px_rgba(16,24,40,.35)] ring-2 ring-primary/25">
+                        <Icon className="size-5" stroke={1.7} />
+                      </span>
+                    )
+                  })()}
+                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <b className="text-[1.12rem]">{j.place}</b>
+                    <span className="rounded-full bg-mint px-2.5 py-0.5 text-[0.82rem] font-semibold text-primary">{j.when}</span>
+                  </p>
+                  <p className="mt-1 max-w-[62ch] leading-relaxed text-muted-foreground">{j.text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-[0.92rem] font-semibold">Speaks</span>
+              {imam.languages.map((l) => (
+                <span key={l} className="rounded-full border bg-white px-3 py-1 text-[0.9rem]">
+                  {l}
+                </span>
               ))}
             </div>
           </div>
@@ -132,7 +188,8 @@ export default function AboutPage() {
 
         {/* Leadership: details live on the Contact page */}
         <section id="leadership" aria-labelledby="lead-title" className={`${wrap} scroll-mt-44 py-[clamp(48px,6vw,96px)]`}>
-          <div className="flex flex-col gap-6 rounded-[28px] border bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="card-elevate flex flex-col gap-6 rounded-[28px] border bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
+            <CardGlow />
             <div>
               <h2 id="lead-title" className={H2}>
                 Masjid leadership
@@ -154,7 +211,7 @@ export default function AboutPage() {
               <h2 id="programs-title" className={H2}>
                 Every week at the masjid
               </h2>
-              <Link href="/events" className="inline-flex items-center gap-2 font-semibold text-[#9fe3cf] hover:underline">
+              <Link href="/events" className="inline-flex items-center gap-2 font-semibold text-[var(--on-dark)] hover:underline">
                 Upcoming events <IconArrowRight aria-hidden className="size-5" />
               </Link>
             </div>
@@ -169,7 +226,7 @@ export default function AboutPage() {
                 return (
                   <li key={pr.title} className="border-b border-white/12">
                     {pr.href ? (
-                      <Link href={pr.href} className="flex flex-col gap-0.5 py-4 hover:text-[#9fe3cf]">
+                      <Link href={pr.href} className="flex flex-col gap-0.5 py-4 hover:text-[var(--on-dark)]">
                         {inner}
                       </Link>
                     ) : (
@@ -220,7 +277,8 @@ export default function AboutPage() {
               { title: "Volunteer", text: "Lend your time and skills, from Ramadan nights to Sunday school.", href: "/volunteer", cta: "Sign up" },
               { title: "Visit", text: "Everyone is welcome. Tours run on Saturday afternoons.", href: "/revert-and-interfaith#visit", cta: "Schedule a visit" },
             ].map((c) => (
-              <Link key={c.title} href={c.href} className="group flex flex-col gap-3 bg-white p-7 hover:bg-mint/50">
+              <Link key={c.title} href={c.href} className="card-elevate group flex flex-col gap-3 bg-white p-7 hover:bg-mint/50">
+                <CardGlow />
                 <span className="text-[1.5rem] font-extrabold tracking-[-0.02em]">{c.title}</span>
                 <span className="text-muted-foreground">{c.text}</span>
                 <span className="mt-auto inline-flex items-center gap-2 pt-3 font-semibold text-primary">

@@ -38,6 +38,10 @@ export function ManorHero() {
 
   return (
     <section aria-labelledby="manor-title" className="relative isolate overflow-hidden bg-[var(--m-ivory)]">
+      {/* A light, faded view of the hall and its chandeliers behind the title, melting into the page */}
+      <div aria-hidden className="fx pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_90%_at_18%_10%,black_20%,transparent_72%)]">
+        <Image src="/media/manor/hall-3.webp" alt="" fill sizes="70vw" className="object-cover object-[50%_30%] opacity-[.22] saturate-[.85]" />
+      </div>
       <div className="mx-auto grid max-w-[1760px] items-center gap-10 px-[clamp(18px,4vw,64px)] pt-8 pb-16 lg:min-h-[min(80svh,720px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-16">
         <div>
           <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-[var(--m-muted)]">
@@ -65,7 +69,7 @@ export function ManorHero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#reserve" className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4">
-              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "#2f2420" }}>
+              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "var(--m-cta)" }}>
                 <span className="flex items-center gap-2">
                   Request a date <IconArrowDown aria-hidden className="size-5" stroke={1.8} />
                 </span>

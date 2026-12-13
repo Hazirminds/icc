@@ -22,7 +22,7 @@ export const youth = {
   aidFund: "https://www.gofundme.com/f/iac-youth-fund",
   resources: {
     href: "https://drive.google.com/drive/folders/13d0FpvNMgfoqKqaCgWUL13N4P-m0OVCp",
-    text: "We've compiled together a set of resources for college and career planning.",
+    text: "Resources to help you plan for college and a career.",
   },
   calendarHref: "/events?category=youth",
   // The two Google Photos albums embedded on the masjid's youth page. Six photos from each are shown here.

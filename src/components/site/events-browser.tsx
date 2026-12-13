@@ -63,7 +63,7 @@ export function EventsBrowser() {
       {/* Filters */}
       <div className="z-30 -mx-[clamp(16px,3.2vw,56px)] mb-8 border-b border-line/80 bg-background/90 px-[clamp(16px,3.2vw,56px)] py-3 backdrop-blur-md lg:sticky lg:top-0">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Filter by category" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+          <div role="group" aria-label="Filter by category" className="flex gap-1.5 overflow-x-auto rounded-full border bg-white/95 p-1.5 shadow-[0_8px_24px_-16px_rgba(16,24,40,.35)] backdrop-blur-md [scrollbar-width:none] sm:w-fit">
             {[{ id: "all" as const, label: "All events" }, ...EVENT_CATEGORIES.map((k) => (k.id === "masjid" ? { ...k, label: "Masjid & community" } : k))].map((c) => (
               <button
                 key={c.id}
@@ -71,12 +71,12 @@ export function EventsBrowser() {
                 aria-pressed={cat === c.id}
                 onClick={() => setCat(c.id)}
                 className={cn(
-                  "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[0.88rem] font-semibold transition-colors",
-                  cat === c.id ? "border-foreground bg-foreground text-white" : "bg-white hover:border-[#B9C6C0]"
+                  "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[0.92rem] font-semibold transition-colors",
+                  cat === c.id ? "bg-primary text-white shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--primary)_70%,transparent)]" : "text-[#3d4a47] hover:bg-muted hover:text-foreground"
                 )}
               >
                 {c.label}
-                <span className={cn("rounded-full px-1.5 text-[0.72rem]", cat === c.id ? "bg-white/20" : "bg-muted text-soft")}>
+                <span className={cn("rounded-full px-1.5 text-[0.72rem]", cat === c.id ? "bg-white text-primary" : "bg-muted text-soft")}>
                   {counts[c.id] ?? 0}
                 </span>
               </button>
@@ -93,7 +93,7 @@ export function EventsBrowser() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search events, speakers, programs"
-              className="h-11 w-full rounded-xl border border-input bg-white pr-10 pl-10 text-[0.95rem] outline-none focus:border-primary focus:shadow-[0_0_0_4px_rgba(11,107,88,.14)]"
+              className="h-11 w-full rounded-xl border border-input bg-white pr-10 pl-10 text-[0.95rem] outline-none focus:border-primary focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--primary)_14%,transparent)]"
             />
             {q && (
               <button

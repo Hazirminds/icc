@@ -29,7 +29,7 @@ export function IqraNav() {
         </span>
       </Link>
       <nav aria-label="Iqra Academy" className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none]">
-        <ul className="flex gap-1 rounded-full border border-[var(--sand-line)] bg-white p-1">
+        <ul className="flex gap-1.5 rounded-full border bg-white/95 p-1.5 shadow-[0_8px_24px_-16px_rgba(16,24,40,.35)] backdrop-blur-md">
           {LINKS.map((l) => {
             const active = !l.href.includes("#") && path === l.href
             return (
@@ -37,9 +37,9 @@ export function IqraNav() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn("relative block rounded-full px-4 py-2 text-[0.92rem] font-semibold whitespace-nowrap transition-colors", active ? "text-white" : "text-[var(--i-ink)]/75 hover:text-[var(--i-ink)]")}
+                  className={cn("relative inline-flex min-h-10 items-center rounded-full px-4 text-[0.95rem] font-semibold whitespace-nowrap transition-colors", active ? "text-white" : "text-[#3d4a47] hover:bg-muted hover:text-foreground")}
                 >
-                  {active && <motion.span layoutId="iqra-nav" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                  {active && <motion.span layoutId="iqra-nav" className="absolute inset-0 rounded-full bg-primary shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--primary)_70%,transparent)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                   <span className="relative">{l.label}</span>
                 </Link>
               </li>

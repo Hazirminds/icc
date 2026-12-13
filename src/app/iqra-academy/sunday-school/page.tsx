@@ -20,7 +20,7 @@ const H2 = "text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.05] font-extrabold trac
 export default function SundaySchool() {
   const register = (
     <a href={sunday.registerUrl} target="_blank" rel="noreferrer" className="rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-4">
-      <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "#1f4d34", borderRadius: "16px" }}>
+      <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "var(--primary)", borderRadius: "16px" }}>
         <span className="flex items-center gap-2">
           Register for {sunday.year} <IconArrowUpRight aria-hidden className="size-5" />
         </span>

@@ -36,12 +36,12 @@ function PastList({ title, list }: { title: string; list: typeof events }) {
   )
 }
 
-const tabTrigger = "h-12 flex-1 rounded-full px-5 text-[1rem] font-semibold text-[#3d4a47] hover:text-foreground data-active:bg-primary data-active:text-white data-active:shadow-[0_6px_16px_-8px_rgba(11,107,88,.7)] sm:flex-none"
+const tabTrigger = "h-11 flex-1 rounded-full px-5 text-[0.95rem] font-semibold text-[#3d4a47] hover:bg-muted hover:text-foreground data-active:bg-primary data-active:text-white data-active:shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--primary)_70%,transparent)] data-active:hover:bg-primary sm:flex-none"
 
 export function OutreachTabs() {
   return (
     <Tabs defaultValue="revert">
-      <TabsList className="h-auto w-full rounded-full bg-mint p-1 sm:w-fit">
+      <TabsList className="h-auto w-full gap-1.5 rounded-full border bg-white/95 p-1.5 shadow-[0_8px_24px_-16px_rgba(16,24,40,.35)] backdrop-blur-md sm:w-fit">
         <TabsTrigger value="revert" className={tabTrigger}>
           Revert Program
         </TabsTrigger>

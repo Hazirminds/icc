@@ -1,6 +1,6 @@
 "use client"
 
-// Flyer carousels (shadcn Carousel on Embla, with autoplay that pauses on hover or touch), matching what
+// Flyer carousel (shadcn Carousel on Embla, free-flowing with a soft glide), matching what
 // carymasjid.org features on its home page:
 // "Weekly programs" = its 12 Key Programs, in the same order; "Events" = anything running now or coming up,
 // the Iqra Academy job opening, and the latest events. Posters show at their own shape, with no dark overlay.
@@ -8,16 +8,16 @@
 import { useEffect, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import Image from "next/image"
-import Autoplay from "embla-carousel-autoplay"
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures"
 import Link from "next/link"
-import { IconArrowUpRight, IconCalendarEvent, IconRepeat } from "@tabler/icons-react"
+import { IconArrowRight, IconArrowUpRight, IconCalendarEvent, IconChevronLeft, IconChevronRight, IconRepeat } from "@tabler/icons-react"
 
 import { events } from "@/lib/events-data"
 import { about } from "@/lib/about-data"
 import { useNow } from "@/hooks/use-now"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
-import { cn } from "@/lib/utils"
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
+import { GlowingEffect } from "@/components/ui/glowing-effect"
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 
@@ -39,104 +39,165 @@ const WEEKLY = [
 
 type Flyer = { key: string; title: string; when: string; text?: string; src?: string; w?: number; h?: number; href?: string; external?: boolean; recurring?: boolean; tag?: string }
 
-function FlyerCard({ f, priority }: { f: Flyer; priority?: boolean }) {
-  const body = (
-    <>
+/** One program card. Tapping it opens the program's details (it does not leave the page). */
+function FlyerCard({ f, priority, onOpen }: { f: Flyer; priority?: boolean; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className="group relative block h-full w-full rounded-[22px] bg-white p-2 pb-3 text-left ring-1 ring-border transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_22px_44px_-22px_color-mix(in_srgb,var(--primary)_45%,transparent)] focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    >
+      <span className="fx pointer-events-none absolute inset-0 rounded-[inherit]">
+        <GlowingEffect spread={36} glow proximity={56} inactiveZone={0.05} borderWidth={2} disabled={false} />
+      </span>
       {f.src ? (
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-[18px] bg-[#eef1f1]">
-          <Image src={f.src} alt={`Flyer: ${f.title}`} fill sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 22vw" priority={priority} className="object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
+        <span className="relative block aspect-[4/5] overflow-hidden rounded-[16px] bg-[#eef1f1]">
+          <Image src={f.src} alt="" fill sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 22vw" priority={priority} className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />
+          <span aria-hidden className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-center gap-1.5 rounded-full bg-[#12202e]/85 px-3 py-2 text-[0.86rem] font-semibold text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+            Learn more <IconArrowRight className="size-4" />
+          </span>
         </span>
       ) : (
-        <span className="flex aspect-[4/5] flex-col justify-end rounded-[18px] bg-mint p-5">
+        <span className="flex aspect-[4/5] flex-col justify-end rounded-[16px] bg-mint p-5">
           <IconRepeat aria-hidden className="mb-auto size-7 text-primary" stroke={1.6} />
           <span className="text-[1rem] leading-snug text-foreground/80">{f.text ?? f.when}</span>
         </span>
       )}
       <span className="mt-3 block px-1">
         {f.tag && <span className="mb-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-[0.78rem] font-semibold text-white">{f.tag}</span>}
-        <span className="flex items-start justify-between gap-2">
-          <span className="leading-snug font-bold">{f.title}</span>
-          {f.external && <IconArrowUpRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
-        </span>
+        <span className="block leading-snug font-bold">{f.title}</span>
         <span className="mt-0.5 flex items-center gap-1.5 text-[0.9rem] text-muted-foreground">
           {f.recurring ? <IconRepeat aria-hidden className="size-4 shrink-0 text-primary" stroke={1.8} /> : <IconCalendarEvent aria-hidden className="size-4 shrink-0 text-primary" stroke={1.8} />}
           {f.when}
         </span>
       </span>
-    </>
-  )
-  const cls = "group block h-full rounded-[20px] bg-white p-2 pb-3 ring-1 ring-border transition-shadow hover:shadow-calm"
-  if (!f.href) return <div className={cls}>{body}</div>
-  if (f.external)
-    return (
-      <a href={f.href} target="_blank" rel="noreferrer" className={cls}>
-        {body}
-        <span className="sr-only"> (opens the masjid&rsquo;s event page in a new tab)</span>
-      </a>
-    )
-  return (
-    <Link href={f.href} className={cls}>
-      {body}
-    </Link>
+    </button>
   )
 }
 
+/** Details of one program, with the poster large and a way on to its page. Arrows step through the programs. */
+function FlyerDetails({ items, open, setOpen }: { items: Flyer[]; open: number | null; setOpen: (i: number | null) => void }) {
+  const f = open === null ? null : items[open]
+  const go = (d: number) => open !== null && setOpen((open + d + items.length) % items.length)
+  return (
+    <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
+      <DialogContent
+        className="max-h-[92svh] max-w-[min(94vw,980px)] gap-0 overflow-y-auto p-0 sm:max-w-[min(94vw,980px)]"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1)
+          if (e.key === "ArrowLeft") go(-1)
+        }}
+      >
+        {f && (
+          <div className="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <div className="relative aspect-[4/5] bg-[#eef1f1] md:aspect-auto md:min-h-[560px]">
+              {f.src ? (
+                <Image key={f.key} src={f.src} alt={`Flyer: ${f.title}`} fill sizes="(max-width: 768px) 94vw, 520px" className="object-contain p-3" />
+              ) : (
+                <span className="grid size-full place-items-center">
+                  <IconRepeat aria-hidden className="size-14 text-primary" stroke={1.4} />
+                </span>
+              )}
+            </div>
+            <div className="flex flex-col gap-4 p-6 sm:p-8">
+              {f.tag && <span className="w-fit rounded-full bg-primary px-3 py-1 text-[0.82rem] font-semibold text-white">{f.tag}</span>}
+              <DialogTitle className="font-sans text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-bold tracking-[-0.02em]">{f.title}</DialogTitle>
+              <p className="flex items-center gap-2 text-[1.05rem] font-semibold text-primary">
+                {f.recurring ? <IconRepeat aria-hidden className="size-5 shrink-0" stroke={1.8} /> : <IconCalendarEvent aria-hidden className="size-5 shrink-0" stroke={1.8} />}
+                {f.when}
+              </p>
+              <DialogDescription className="text-[1.02rem] leading-relaxed text-foreground/80">
+                {f.text || (f.recurring ? "A regular program at the Islamic Center of Cary. Everyone is welcome. The flyer has the full details." : "The flyer has the full details.")}
+              </DialogDescription>
+              <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                {f.href &&
+                  (f.external ? (
+                    <a href={f.href} target="_blank" rel="noreferrer" className="btn-shine inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white">
+                      See it on the masjid calendar <IconArrowUpRight aria-hidden className="size-4" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link href={f.href} onClick={() => setOpen(null)} className="btn-shine inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white">
+                      Go to the program page <IconArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  ))}
+                <button type="button" onClick={() => {
+                    setOpen(null)
+                    window.dispatchEvent(new CustomEvent("icc:connect"))
+                  }} className="inline-flex min-h-11 items-center rounded-full border bg-white px-5 font-semibold hover:border-primary">
+                  Talk to a person
+                </button>
+              </div>
+              <div className="flex items-center justify-between border-t pt-4 text-[0.92rem] text-muted-foreground">
+                <span>
+                  {open! + 1} of {items.length}
+                </span>
+                <span className="flex gap-2">
+                  <button type="button" onClick={() => go(-1)} aria-label="Previous program" className="grid size-11 place-items-center rounded-full border bg-white hover:border-primary">
+                    <IconChevronLeft className="size-5" />
+                  </button>
+                  <button type="button" onClick={() => go(1)} aria-label="Next program" className="grid size-11 place-items-center rounded-full border bg-white hover:border-primary">
+                    <IconChevronRight className="size-5" />
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** A soft, free-flowing row: drag, swipe or use a trackpad sideways; the arrows glide one card at a time.
+ *  It never moves by itself and never takes over the page's up-and-down scrolling. */
 function Row({ items, label }: { items: Flyer[]; label: string }) {
-  const [autoplay] = useState(() => Autoplay({ delay: 4500, stopOnInteraction: true, stopOnMouseEnter: true }))
-  const [wheel] = useState(() => WheelGesturesPlugin({ forceWheelAxis: "y" }))
+  const [wheel] = useState(() => WheelGesturesPlugin({ forceWheelAxis: "x" }))
   const reduce = useReducedMotion()
   const [api, setApi] = useState<CarouselApi>()
-  const [index, setIndex] = useState(0)
-  const [count, setCount] = useState(0)
+  const [progress, setProgress] = useState(0)
+  const [open, setOpen] = useState<number | null>(null)
 
   useEffect(() => {
     if (!api) return
-    const update = () => {
-      setIndex(api.selectedScrollSnap())
-      setCount(api.scrollSnapList().length)
-    }
+    const update = () => setProgress(Math.max(0, Math.min(1, api.scrollProgress())))
     const raf = requestAnimationFrame(update)
-    api.on("select", update).on("reInit", update)
+    api.on("scroll", update).on("reInit", update).on("select", update)
     return () => {
       cancelAnimationFrame(raf)
-      api.off("select", update).off("reInit", update)
+      api.off("scroll", update).off("reInit", update).off("select", update)
     }
   }, [api])
 
   return (
-    <Carousel setApi={setApi} opts={{ align: "start", loop: true }} plugins={reduce ? [wheel] : [autoplay, wheel]} aria-label={label} className="mt-6">
-      <CarouselContent className="-ml-4">
-        {items.map((f, i) => (
-          <CarouselItem key={f.key} className="basis-[78%] pl-4 sm:basis-1/2 md:basis-1/3 xl:basis-1/4 2xl:basis-1/5">
-            <FlyerCard f={f} priority={i < 3} />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <p aria-live="polite" className="text-[0.92rem] font-semibold text-muted-foreground sm:hidden">
-          {count ? `${index + 1} of ${count}` : ""}
-        </p>
-        <div className="flex flex-wrap gap-1 max-sm:hidden" role="tablist" aria-label="Choose a slide">
-          {Array.from({ length: count }).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`Slide ${i + 1} of ${count}`}
-              onClick={() => api?.scrollTo(i)}
-              className="grid size-6 place-items-center"
-            >
-              <span className={cn("block h-2 rounded-full transition-all", i === index ? "w-6 bg-primary" : "w-2 bg-foreground/25")} />
-            </button>
+    <>
+      <Carousel
+        setApi={setApi}
+        opts={{ align: "start", dragFree: true, containScroll: "trimSnaps", duration: reduce ? 20 : 42, skipSnaps: true }}
+        plugins={[wheel]}
+        aria-label={label}
+        className="mt-6 [&_[data-slot=carousel-content]]:py-3"
+      >
+        <CarouselContent className="-ml-4">
+          {items.map((f, i) => (
+            <CarouselItem key={f.key} className="basis-[78%] pl-4 sm:basis-1/2 md:basis-1/3 xl:basis-1/4 2xl:basis-1/5">
+              <FlyerCard f={f} priority={i < 3} onOpen={() => setOpen(i)} />
+            </CarouselItem>
           ))}
+        </CarouselContent>
+        <div className="mt-4 flex items-center justify-between gap-6">
+          <div aria-hidden className="h-1.5 max-w-[420px] flex-1 overflow-hidden rounded-full bg-foreground/10">
+            <div className="h-full rounded-full bg-primary transition-[width] duration-150 ease-out" style={{ width: `${Math.max(8, progress * 100)}%` }} />
+          </div>
+          <div className="relative flex gap-2">
+            <CarouselPrevious className="static size-11 translate-none" />
+            <CarouselNext className="static size-11 translate-none" />
+          </div>
         </div>
-        <div className="relative flex gap-2">
-          <CarouselPrevious className="static size-11 translate-none" />
-          <CarouselNext className="static size-11 translate-none" />
-        </div>
-      </div>
-    </Carousel>
+      </Carousel>
+      <FlyerDetails items={items} open={open} setOpen={setOpen} />
+    </>
   )
 }
 
@@ -165,7 +226,7 @@ export function Flyers() {
       <h2 id="flyers-title" className="text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.03] font-extrabold tracking-[-0.035em]">
         Current and weekly programs
       </h2>
-      <p className="mt-2 text-[1.05rem] text-muted-foreground">Scroll with your mouse or trackpad, swipe, or use the arrows.</p>
+      <p className="mt-2 text-[1.05rem] text-muted-foreground">Swipe, drag or use the arrows. Tap a program to learn more.</p>
       <Row items={items} label="Program flyers" />
     </section>
   )

@@ -11,6 +11,9 @@ import { AppSection } from "@/components/site/app-section"
 import { ContactForm } from "@/components/contact/contact-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { office, people, sources } from "@/lib/contact-data"
+import { CardGlow } from "@/components/site/card-glow"
+import { SectionBackdrop } from "@/components/site/section-backdrop"
+import { PageGlow } from "@/components/site/page-glow"
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -27,8 +30,16 @@ export default function ContactPage() {
     <>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
+      {/* The site's soft green-and-teal light, top to bottom (PageGlow). overflow-clip keeps sticky parts working. */}
+      <main id="main" className="relative isolate overflow-x-clip">
+        <PageGlow />
         {/* Intro */}
+        {/* Reaching out: Aceternity Background Beams, fine green lines with light travelling along them. */}
+        <div className="relative isolate overflow-hidden">
+          {/* "Stop by": a light, faded photo of the masjid's front entrance behind the title, melting into the page */}
+          <div aria-hidden className="fx pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_65%_95%_at_25%_0%,black_20%,transparent_72%)]">
+            <Image src="/media/photo-m-contact.webp" alt="" fill sizes="80vw" className="object-cover object-[50%_42%] opacity-[.22] saturate-[.85]" />
+          </div>
         <section aria-labelledby="page-title" className={`${wrap} grid items-center gap-10 pt-6 pb-[clamp(48px,6vw,80px)] md:pt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]`}>
           <div>
             <nav aria-label="Breadcrumb" className="mb-4 text-[0.88rem] text-muted-foreground">
@@ -82,16 +93,19 @@ export default function ContactPage() {
             <Image src={office.photo} alt={office.photoAlt} fill priority sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-[50%_60%]" />
           </div>
         </section>
+        </div>
 
         {/* People */}
-        <section aria-labelledby="people-title" className="bg-sand py-[clamp(48px,6vw,80px)]">
+        <section aria-labelledby="people-title" className="relative isolate overflow-hidden bg-sand py-[clamp(48px,6vw,80px)]">
+          <SectionBackdrop />
           <div className={wrap}>
             <h2 id="people-title" className={H2}>
               Reach the right person
             </h2>
             <ul className="mt-7 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {people.map((p) => (
-                <li key={p.id} className="flex flex-col rounded-[24px] bg-white p-5">
+                <li key={p.id} className="card-elevate flex flex-col rounded-[24px] bg-white p-5">
+                  <CardGlow />
                   <p className="text-[0.9rem] font-semibold text-primary">{p.role}</p>
                   <p className="mt-1 text-[1.3rem] font-extrabold tracking-[-0.02em]">{p.name}</p>
                   <p className="mt-1 text-[0.92rem] text-muted-foreground">{p.helps}</p>
@@ -133,7 +147,7 @@ export default function ContactPage() {
                 </a>
               </address>
             </div>
-            <div className="rounded-[28px] border bg-white p-5">
+            <div className="card-elevate rounded-[28px] border bg-white p-5">
               <p className="mb-3 font-bold">Follow the masjid</p>
               <SocialLinks labels />
             </div>

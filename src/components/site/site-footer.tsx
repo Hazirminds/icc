@@ -7,6 +7,7 @@ import { site } from "@/lib/site-data"
 import { menuLabel, topics } from "@/lib/topics"
 import { NewsletterSignup } from "@/components/contact/newsletter-signup"
 import { SocialLinks } from "@/components/site/social-links"
+import { FooterGlow } from "@/components/site/page-glow"
 
 // "Explore" lists the same topics, in the same order, as the home page pie menu.
 const COLUMNS = [
@@ -26,7 +27,8 @@ const link = "rounded-sm text-muted-foreground transition-colors hover:text-fore
 
 export function SiteFooter() {
   return (
-    <footer className="mt-8 border-t bg-white px-[clamp(16px,3.2vw,56px)] pt-[clamp(40px,5vw,64px)] text-[0.95rem]">
+    <footer className="relative isolate mt-8 overflow-hidden border-t bg-white px-[clamp(16px,3.2vw,56px)] pt-[clamp(40px,5vw,64px)] text-[0.95rem]">
+      <FooterGlow />
       <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.1fr)] lg:gap-14">
         {/* Masjid */}
         <div>
@@ -50,11 +52,11 @@ export function SiteFooter() {
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-[2fr_1fr] gap-8">
+        <div className="grid gap-8 sm:grid-cols-[2fr_1fr]">
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={`Footer: ${c.title}`}>
               <p className="mb-3 font-bold">{c.title}</p>
-              <ul className={c.wide ? "grid grid-flow-col grid-rows-4 gap-x-6 gap-y-2.5" : "space-y-2.5"}>
+              <ul className={c.wide ? "grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-flow-col sm:grid-cols-none sm:grid-rows-4" : "space-y-2.5"}>
                 {c.links.map((l) => (
                   <li key={l.label}>
                     <Link href={l.href} className={link}>

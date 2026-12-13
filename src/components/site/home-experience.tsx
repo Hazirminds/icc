@@ -55,6 +55,20 @@ function useIntro(): [Intro, (i: Intro) => void] {
 export function HomeExperience() {
   const [intro, setIntro] = useIntro()
   const [run, setRun] = useState(0)
+
+  // The home page always opens at the top, on the video: the browser must not bring back an old
+  // scroll position (after a reload or the Back button), and focus starts at the top of the page.
+  useEffect(() => {
+    const h = window.history
+    const before = h.scrollRestoration
+    h.scrollRestoration = "manual"
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    if (document.activeElement && document.activeElement !== document.body) (document.activeElement as HTMLElement).blur()
+    return () => {
+      h.scrollRestoration = before
+    }
+  }, [])
+
   return (
     <>
       <Stage key={`${intro}-${run}`} intro={intro} />
@@ -111,8 +125,17 @@ function Stage({ intro }: { intro: Intro }) {
   const hubSize = "min(88vmin, 720px)"
   const inHub = intro === "hub" && ready && !back
 
+  // A click anywhere outside the pie (and not on a link or button) closes it, like Escape does.
+  const closeOnOutside = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest("#main-menu, a, button, [role=group]")) return
+    if (intro === "explore" && open) setOpen(false)
+    if ((intro === "bottom" || intro === "side") && ready && !closed) setClosed(true)
+    if (intro === "hub" && ready && !back) setBack(true)
+  }
+
   return (
-    <section aria-label="The Islamic Center of Cary" className="relative isolate h-[100svh] min-h-[560px] overflow-hidden bg-night">
+    // A mouse convenience only: Escape and the close buttons do the same for keyboard users.
+    <section aria-label="The Islamic Center of Cary" onClick={closeOnOutside} className="relative isolate h-[100svh] min-h-[560px] overflow-hidden bg-night">
       {/* Backdrop for option C once the video moves into the hub */}
       <div aria-hidden className={cn("absolute inset-0 -z-30 bg-[url(/media/masjid-poster.jpg)] bg-cover bg-center opacity-0 blur-2xl transition-opacity duration-1000", inHub && "opacity-40")} />
 
@@ -134,7 +157,7 @@ function Stage({ intro }: { intro: Intro }) {
       <div aria-hidden className={cn("absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.45)_0%,transparent_22%,transparent_65%,rgba(0,0,0,.55)_100%)] transition-opacity duration-700", inHub && "opacity-0")} />
 
       {/* Top: logo, text size, donate */}
-      <div className="relative z-20 mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-[clamp(16px,2.6vw,48px)] pt-4">
+      <div className="relative z-20 flex w-full items-center justify-between gap-3 px-[clamp(16px,2.4vw,48px)] pt-4">
         <Link href="/" className="rounded-2xl bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/icc-logo.webp" alt={site.name} className="h-11 w-auto md:h-14" />
@@ -161,7 +184,7 @@ function Stage({ intro }: { intro: Intro }) {
         <>
           <AnimatePresence>
             {ready && !open && (
-              <div key="explore-wrap" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+              <div key="explore-wrap" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 max-sm:bottom-[164px] z-20 -translate-x-1/2">
                 <ExploreButton onClick={() => setOpen(true)} />
               </div>
             )}
@@ -185,7 +208,7 @@ function Stage({ intro }: { intro: Intro }) {
       {(intro === "bottom" || intro === "side") && (
         <AnimatePresence>
           {ready && closed && (
-            <div key="explore" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+            <div key="explore" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 max-sm:bottom-[164px] z-20 -translate-x-1/2">
               <ExploreButton onClick={() => setClosed(false)} />
             </div>
           )}
@@ -220,7 +243,7 @@ function Stage({ intro }: { intro: Intro }) {
       {intro === "hub" && (
         <AnimatePresence>
           {ready && back && (
-            <div key="explore-back" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 z-20 -translate-x-1/2">
+            <div key="explore-back" className="absolute bottom-[clamp(116px,15vh,170px)] left-1/2 max-sm:bottom-[164px] z-20 -translate-x-1/2">
               <ExploreButton onClick={() => setBack(false)} delay={0.6} />
             </div>
           )}

@@ -1,3 +1,5 @@
+"use client"
+
 import type { ComponentProps, CSSProperties } from "react"
 import { useMemo } from "react"
 

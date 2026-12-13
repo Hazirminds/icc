@@ -8,7 +8,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, MessageCircle, Phone, PhoneCall, UserRound, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Headset, MessageCircleMore, Phone, PhoneCall, UserRound, X } from "lucide-react"
 
 import { ROUTES, SUGGESTIONS, answer, type Action } from "@/lib/receptionist-knowledge"
 import { Input } from "@/components/ui/input"
@@ -21,8 +21,8 @@ import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion"
 import { Shimmer } from "@/components/ai-elements/shimmer"
 import { NoorOrb, type OrbState } from "./noor-orb"
 import { usePathname, useRouter } from "next/navigation"
-import { act, keywordCommand, look } from "./navigator/actions"
-import { micOn, sendChat, startLive, stopLive, type LiveState } from "./navigator/live"
+import { act, info, keywordCommand, look } from "./navigator/actions"
+import { micOn, startLive, stopLive, type LiveState } from "./navigator/live"
 
 type Msg = { id: number; from: "bot" | "me"; text: string; actions?: Action[] }
 
@@ -53,7 +53,7 @@ export const useReceptionist = () => {
 const GREETING: Msg = {
   id: 0,
   from: "bot",
-  text: "Assalamu alaikum! I'm the ICC receptionist. Ask me about prayer times, events, the banquet hall, giving or anything else. If you'd rather talk to someone, I'll connect you.",
+  text: "Assalamu alaikum! Ask me about prayer times, events, the banquet hall or giving. I can also connect you with a person.",
 }
 
 export function ReceptionistProvider({ children }: { children: React.ReactNode }) {
@@ -76,33 +76,38 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
   }, [router, pathname])
 
   // One set of handlers for the AI, whether the visitor is talking (orb) or typing (chat).
-  const chatTurn = useRef(false) // a typed question is waiting for the AI's answer
+  // Typed questions go one at a time: a question sent while the AI is still answering waits its
+  // turn, so every question gets its own answer. Without a voice conversation, every answer
+  // belongs in the chat.
+  const waiting = useRef(false) // a typed question is with the AI
+  const queue = useRef<string[]>([])
   const chatTimer = useRef(0)
+  const nextRef = useRef<() => void>(() => {})
   const addBot = useCallback((text: string) => setMsgs((m) => [...m, { id: id.current++, from: "bot", text }]), [])
   const events = useMemo(
     () => ({
       state: (st: LiveState) => {
-        if (chatTurn.current && !micOn()) return // typing: the chat shows "Typing…", the orb stays still
+        if (!micOn() && st !== "off" && waiting.current) return // typing: the chat shows "Typing…", the orb stays still
         setLive(st)
         if (st === "off") setCaption("")
       },
       caption: (text: string) => {
-        if (!chatTurn.current) setCaption(text)
+        if (!waiting.current) setCaption(text)
       },
       line: (who: "me" | "bot", text: string) => {
         if (who !== "bot") return
-        if (chatTurn.current) {
-          chatTurn.current = false
+        if (waiting.current || !micOn()) {
+          waiting.current = false
           window.clearTimeout(chatTimer.current)
-          setTyping(false)
           addBot(text)
           if (!micOn()) setLive("off")
+          nextRef.current()
         } else setCaption(text)
       },
       acted: () => {
         // voice: close the chat so the visitor sees the page the AI changed; a typed question keeps
         // the chat open so the answer appears right in it
-        if (!chatTurn.current) setOpen(false)
+        if (!waiting.current) setOpen(false)
       },
     }),
     [addBot]
@@ -111,36 +116,86 @@ export function ReceptionistProvider({ children }: { children: React.ReactNode }
   // Built-in answers, used when the AI can't be reached (no key, offline).
   const localAnswer = useCallback(async (q: string) => {
     const cmd = await keywordCommand(q) // "open events", "show the menu", "scroll down"...
-    setTyping(false)
     if (cmd.handled) {
       setMsgs((m) => [...m, { id: id.current++, from: "bot", text: cmd.text ?? "Done." }])
       setOpen(false)
     } else setMsgs((m) => [...m, { id: id.current++, from: "bot", ...answer(q) }])
   }, [])
 
+  // Typed questions go to the fast text AI (/api/chat, about a second), not the voice session.
+  // The conversation so far goes with each question so follow-ups make sense.
+  const history = useRef<{ role: "user" | "model"; text: string }[]>([])
+  const chatAI = useCallback(async (q: string) => {
+    history.current.push({ role: "user", text: q })
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.current, facts: info(), path: window.location.pathname }),
+    })
+    if (!r.ok) {
+      history.current.pop()
+      throw new Error("chat " + r.status)
+    }
+    const d = (await r.json()) as { text?: string; calls?: { name: string; args: Record<string, string> }[] }
+    for (const c of d.calls ?? []) await act(c.name, c.args) // open the page or spotlight, then answer
+    const text = d.text?.trim() || (d.calls?.length ? "Done. It’s open for you now." : "")
+    if (!text) {
+      history.current.pop()
+      throw new Error("empty")
+    }
+    history.current.push({ role: "model", text })
+    return text
+  }, [])
+
+  const send = useCallback(
+    (q: string) => {
+      waiting.current = true
+      setTyping(true)
+      window.clearTimeout(chatTimer.current)
+      chatTimer.current = window.setTimeout(() => {
+        if (!waiting.current) return
+        waiting.current = false
+        addBot("Sorry, that took too long. Please ask again, or choose “Talk to a person”.")
+        nextRef.current()
+      }, 15_000)
+      chatAI(q).then(
+        (text) => {
+          if (!waiting.current) return // already timed out
+          waiting.current = false
+          window.clearTimeout(chatTimer.current)
+          addBot(text)
+          nextRef.current()
+        },
+        () => {
+          waiting.current = false
+          window.clearTimeout(chatTimer.current)
+          window.setTimeout(() => localAnswer(q).then(() => nextRef.current()), reduce ? 0 : 300)
+        },
+      )
+    },
+    [chatAI, localAnswer, addBot, reduce]
+  )
+  useEffect(() => {
+    nextRef.current = () => {
+      const q = queue.current.shift()
+      if (q) send(q)
+      else setTyping(false)
+    }
+  }, [send])
+
   const ask = useCallback(
     (q: string) => {
       setMsgs((m) => [...m, { id: id.current++, from: "me", text: q }])
       setTyping(true)
-      chatTurn.current = true
-      window.clearTimeout(chatTimer.current)
-      chatTimer.current = window.setTimeout(() => {
-        if (!chatTurn.current) return
-        chatTurn.current = false
-        setTyping(false)
-        addBot("Sorry, that took too long. Please try again, or tap “Talk to a person”.")
-      }, 25_000)
-      sendChat(q, events).catch(() => {
-        chatTurn.current = false
-        window.clearTimeout(chatTimer.current)
-        window.setTimeout(() => localAnswer(q), reduce ? 0 : 500)
-      })
+      if (waiting.current) queue.current.push(q)
+      else send(q)
     },
-    [events, localAnswer, addBot, reduce]
+    [send]
   )
 
   const startNavigator = useCallback(() => {
-    chatTurn.current = false
+    waiting.current = false
+    queue.current = []
     return startLive(events)
   }, [events])
   const stopNavigator = useCallback(() => stopLive(), [])
@@ -317,18 +372,19 @@ export function ReceptionistChat({ className, onClose }: { className?: string; o
 
   return (
     <section aria-label="ICC Receptionist chat" className={cn("flex min-h-[380px] flex-col overflow-hidden bg-[#f7f8f8]", className)}>
-      <header className="flex items-center gap-3 bg-[#12202e] px-4 py-3 text-white">
-        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">
-          <MessageCircle className="size-5" />
+      <header className="relative flex items-center gap-3 overflow-hidden bg-[linear-gradient(120deg,var(--primary)_0%,var(--primary-mid)_55%,var(--primary-2)_100%)] px-4 py-3.5 text-white">
+        <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-40 rounded-full bg-white/10 blur-2xl" />
+        <span aria-hidden className="relative grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+          <MessageCircleMore className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="font-sans text-[1rem] leading-tight font-bold">Ask ICC</h2>
-          <p className="flex items-center gap-1.5 text-[0.8rem] text-white/70">
-            <span aria-hidden className="size-2 rounded-full bg-[#3fe0b0]" /> Typically answers in seconds
+          <p className="flex items-center gap-1.5 text-[0.8rem] text-white/85">
+            <span aria-hidden className="size-2 rounded-full bg-[#9ff5d9] shadow-[0_0_0_3px_rgba(159,245,217,.25)]" /> Online, answers in seconds
           </p>
         </div>
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close chat" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+          <button type="button" onClick={onClose} aria-label="Close chat" className="relative grid size-10 shrink-0 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25">
             <X aria-hidden className="size-[18px]" />
           </button>
         )}
@@ -378,7 +434,7 @@ export function ReceptionistChat({ className, onClose }: { className?: string; o
           {started && (
             <Suggestions className="px-4 pb-2" aria-label="Suggested questions">
               {SUGGESTIONS.map((q) => (
-                <Suggestion key={q} suggestion={q} onClick={send} className="h-9 rounded-full border-[#CFE6DE] bg-mint px-3 text-[0.84rem] font-semibold text-foreground hover:bg-[#D7EDE6]" />
+                <Suggestion key={q} suggestion={q} onClick={send} className="h-9 rounded-full border-[color-mix(in_srgb,var(--primary)_18%,white)] bg-mint px-3 text-[0.84rem] font-semibold text-foreground hover:bg-[color-mix(in_srgb,var(--primary)_14%,white)]" />
               ))}
             </Suggestions>
           )}
@@ -513,7 +569,7 @@ function ReceptionistLauncher() {
       )}
 
       {line && (
-        <p data-navigator-ui role="status" aria-live="polite" className="fixed right-[18px] bottom-[100px] z-[74] max-w-[min(420px,calc(100vw-36px))] rounded-2xl border-[1.5px] border-[#ffe27a] bg-[#12202e] px-4 py-2.5 text-[0.92rem] font-semibold text-white shadow-[0_14px_40px_rgba(0,0,0,.35)]" hidden={open && live === "off"}>
+        <p data-navigator-ui role="status" aria-live="polite" className="fixed right-[18px] bottom-[100px] z-[74] max-w-[min(420px,calc(100vw-36px))] rounded-2xl border border-white/15 bg-[color-mix(in_srgb,var(--primary)_35%,#0b1210)]/95 px-4 py-2.5 backdrop-blur text-[0.92rem] font-semibold text-white shadow-[0_14px_40px_rgba(0,0,0,.35)]" hidden={open && live === "off"}>
           {line}
         </p>
       )}
@@ -524,9 +580,12 @@ function ReceptionistLauncher() {
           onClick={() => (open ? closeChat() : setOpen(true))}
           aria-expanded={open}
           aria-label={open ? "Close chat" : "Chat: type a question"}
-          className="grid size-11 place-items-center rounded-full border-2 border-[#ffe27a] bg-[#12202e] text-white shadow-[0_6px_18px_rgba(0,0,0,.35)] transition-transform hover:scale-105"
+          className="group/chat relative flex h-12 items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(120deg,var(--primary),var(--primary-mid)_60%,var(--primary-2))] px-4 font-semibold text-white shadow-[0_12px_28px_-10px_color-mix(in_srgb,var(--primary)_75%,transparent)] ring-1 ring-white/30 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-10px_color-mix(in_srgb,var(--primary)_85%,transparent)] motion-reduce:transition-none max-sm:px-3.5"
         >
-          {open ? <X aria-hidden className="size-5" /> : <MessageCircle aria-hidden className="size-5" />}
+          {/* a soft sheen crosses the button on hover */}
+          <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,.35)_50%,transparent_70%)] transition-transform duration-700 group-hover/chat:translate-x-full motion-reduce:hidden" />
+          {open ? <X aria-hidden className="relative size-5" /> : <MessageCircleMore aria-hidden className="relative size-5" />}
+          <span className="relative text-[0.95rem] max-sm:sr-only">{open ? "Close" : "Chat"}</span>
         </button>
         <button
           type="button"

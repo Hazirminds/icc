@@ -10,6 +10,7 @@ import { ManorHighlights } from "@/components/manor/manor-highlights"
 import { ManorGallery } from "@/components/manor/manor-gallery"
 import { ManorReserve } from "@/components/manor/manor-reserve"
 import { manor } from "@/lib/manor-data"
+import { PageGlow } from "@/components/site/page-glow"
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-manor-display" })
 
@@ -24,7 +25,9 @@ export default function ManorPage() {
     <div className={`manor ${display.variable}`}>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
+      {/* The site's soft green-and-teal light, top to bottom (PageGlow). overflow-clip keeps sticky parts working. */}
+      <main id="main" className="relative isolate overflow-x-clip">
+        <PageGlow />
         <ManorHero />
         <ManorHighlights />
         <ManorGallery />

@@ -3,7 +3,7 @@
 // Home page pie menu with a photo in every slice. Each slice is a real link (keyboard and screen-reader
 // friendly). The hub shows the focused or hovered topic; pages can put their own content in it (the video).
 
-import { useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import Link from "next/link"
 import {
   IconBuildingCommunity,
@@ -46,8 +46,15 @@ export function PieMenu({ className, hub, onPick, autoFocus }: { className?: str
   const n = topics.length
   const step = 360 / n
 
+  // When the pie opens, move focus to its first topic for keyboard and screen reader users,
+  // without scrolling the page (the home page stays on the video, at the top).
+  const navRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (autoFocus) navRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true })
+  }, [autoFocus])
+
   return (
-    <nav id="main-menu" aria-label="Explore the masjid" className={cn("relative aspect-square w-full", className)}>
+    <nav ref={navRef} id="main-menu" aria-label="Explore the masjid" className={cn("relative aspect-square w-full", className)}>
       <svg viewBox={`0 0 ${VB} ${VB}`} className="block size-full overflow-visible drop-shadow-[0_24px_40px_rgba(0,0,0,.35)]" role="presentation">
         <defs>
           {topics.map((t, i) => (
@@ -72,7 +79,6 @@ export function PieMenu({ className, hub, onPick, autoFocus }: { className?: str
               href={t.href}
               className="group cursor-pointer outline-none"
               aria-label={`${t.label.replace("\n", " ")}: ${t.description}`}
-              autoFocus={autoFocus && i === 0}
               onClick={onPick}
               onMouseEnter={() => setActive(t)}
               onMouseLeave={() => setActive(null)}
@@ -82,11 +88,11 @@ export function PieMenu({ className, hub, onPick, autoFocus }: { className?: str
               <g className="transition-transform duration-300 ease-out group-hover:[transform:translate(var(--dx),var(--dy))] group-focus-visible:[transform:translate(var(--dx),var(--dy))] motion-reduce:transition-none" style={{ "--dx": `${dx}px`, "--dy": `${dy}px` } as React.CSSProperties}>
                 <g clipPath={`url(#${uid}-c${i})`}>
                   <image href={t.photo} x={ix - IMG / 2} y={iy - IMG / 2} width={IMG} height={IMG} preserveAspectRatio="xMidYMid slice" className="transition-transform duration-500 group-hover:scale-[1.06]" style={{ transformOrigin: `${ix}px ${iy}px` }} />
-                  <path d={d} className="fill-[#06201a]/55 transition-colors duration-300 group-hover:fill-[#0b6b58]/70 group-focus-visible:fill-[#0b6b58]/70" />
+                  <path d={d} className="fill-black/20 transition-colors duration-300 group-hover:fill-[var(--primary)]/55 group-focus-visible:fill-[var(--primary)]/55" />
                 </g>
                 <path d={d} className="fill-none stroke-white/70 stroke-[3] group-focus-visible:stroke-white group-focus-visible:stroke-[8]" />
-                <Glyph x={cx - ICON / 2} y={cy - ICON / 2 - (lines.length === 2 ? 36 : 24)} width={ICON} height={ICON} stroke={1.7} className="text-white" aria-hidden />
-                <text x={cx} y={cy + (lines.length === 2 ? 30 : 42)} textAnchor="middle" className="fill-white font-bold" style={{ fontSize: FONT, paintOrder: "stroke", stroke: "rgba(0,0,0,.35)", strokeWidth: 4 }}>
+                <Glyph x={cx - ICON / 2} y={cy - ICON / 2 - (lines.length === 2 ? 36 : 24)} width={ICON} height={ICON} stroke={1.7} className="text-white drop-shadow-[0_1px_3px_rgba(0,0,0,.7)]" aria-hidden />
+                <text x={cx} y={cy + (lines.length === 2 ? 30 : 42)} textAnchor="middle" className="fill-white font-bold" style={{ fontSize: FONT, paintOrder: "stroke", stroke: "rgba(0,0,0,.6)", strokeWidth: 5 }}>
                   {lines.map((l, k) => (
                     <tspan key={k} x={cx} dy={k === 0 ? 0 : FONT * 1.1}>
                       {l}

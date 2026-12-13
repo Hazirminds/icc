@@ -145,17 +145,17 @@ const GlowingEffect = memo(
                   var(--black),
                   var(--black) calc(25% / var(--repeating-conic-gradient-times))
                 )`
-                  : `radial-gradient(circle, #0B6B58 10%, #0B6B5800 20%),
-                radial-gradient(circle at 40% 40%, #C9A227 5%, #C9A22700 15%),
-                radial-gradient(circle at 60% 60%, #2FD3A6 10%, #2FD3A600 20%), 
-                radial-gradient(circle at 40% 60%, #14967B 10%, #14967B00 20%),
+                  : `radial-gradient(circle, var(--primary) 10%, transparent 20%),
+                radial-gradient(circle at 40% 40%, var(--primary-mid) 5%, transparent 15%),
+                radial-gradient(circle at 60% 60%, var(--primary-2) 10%, transparent 20%), 
+                radial-gradient(circle at 40% 60%, var(--primary-mid) 10%, transparent 20%),
                 repeating-conic-gradient(
                   from 236.84deg at 50% 50%,
-                  #0B6B58 0%,
-                  #C9A227 calc(25% / var(--repeating-conic-gradient-times)),
-                  #2FD3A6 calc(50% / var(--repeating-conic-gradient-times)), 
-                  #14967B calc(75% / var(--repeating-conic-gradient-times)),
-                  #0B6B58 calc(100% / var(--repeating-conic-gradient-times))
+                  var(--primary) 0%,
+                  var(--primary-mid) calc(25% / var(--repeating-conic-gradient-times)),
+                  var(--primary-2) calc(50% / var(--repeating-conic-gradient-times)), 
+                  var(--primary-mid) calc(75% / var(--repeating-conic-gradient-times)),
+                  var(--primary) calc(100% / var(--repeating-conic-gradient-times))
                 )`,
             } as React.CSSProperties
           }

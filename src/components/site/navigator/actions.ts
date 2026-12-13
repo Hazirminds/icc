@@ -50,7 +50,7 @@ function spotlight(n: HTMLElement) {
       zIndex: "80",
       pointerEvents: "none",
       borderRadius: "22px",
-      boxShadow: "0 0 0 4px #0b6b58, 0 0 0 9999px rgba(6,32,26,.28)",
+      boxShadow: "0 0 0 4px var(--primary), 0 0 0 9999px rgba(6,32,26,.28)",
       transition: "opacity .3s",
     })
     document.body.appendChild(ring)

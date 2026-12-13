@@ -14,6 +14,14 @@ export const about = {
     "It is a place of worship open to all Muslims who practice the religion taught by Prophet Muhammad ﷺ and as practiced by the four Khulafah Rashideen. The base practices of the masjid follow Imam Abu Hanifah (RA). The masjid also focuses on the spiritual part of Islam for excellence in worship, known as Ihsaan.",
   ],
   invite: "We invite you to visit us and meet new friends at our masjid.",
+  /** The story above, broken into points for easy reading */
+  storyPoints: [
+    { title: "Founded in 2004", text: "By a few people who wanted a place of worship in Cary." },
+    { title: "A permanent home", text: "Land was bought the same year to build the masjid." },
+    { title: "Open to all Muslims", text: "Following the religion taught by Prophet Muhammad ﷺ, as practiced by the four Khulafah Rashideen." },
+    { title: "Hanafi practice", text: "The masjid's base practices follow Imam Abu Hanifah (RA)." },
+    { title: "A focus on Ihsaan", text: "The spiritual side of Islam: excellence in worship." },
+  ],
   governance: {
     text: "The ICC governance process is based on the foundations and guidance in the Quran and the practices observed by Prophet Muhammad ﷺ and the Khulafah Rashideen.",
     docs: [
@@ -67,6 +75,8 @@ export const donate = {
       "When a person dies, his deeds come to an end except for three: Sadaqah Jariyah (a continuous charity), or knowledge from which benefit is gained, or a righteous child who prays for him.",
     ref: "Muslim",
   },
+  jariyahLead: "Sadaqah jariyah is giving that keeps on giving. When you help build a masjid, your reward continues for as long as others benefit:",
+  jariyahPoints: ["Every prayer prayed in it", "Every word of Quran and Hadith learned there", "Every act of benefit to the people"],
   jariyah:
     "Sadaqah jariyah is an act of giving that keeps on giving. Among these is taking part in building a masjid: your reward continues for as long as others benefit, for every prayer, every word of Quran and Hadith learned, and every act of benefit to the people.",
   invite: "Please join us in building the House of Allah (SWT) and help with your donations, your time and your skills.",

@@ -33,7 +33,7 @@ export function DinnerTickets() {
         </div>
       </fieldset>
       <button type="submit" className="mt-4 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 font-semibold text-white hover:bg-primary/90">
-        <SiPaypal aria-hidden size={18} /> Add to cart on PayPal
+        <SiPaypal aria-hidden size={18} /> Buy tickets on PayPal
       </button>
       <p className="mt-2 text-[0.88rem] text-muted-foreground">Opens PayPal in a new tab. To buy adult and kids tickets, add one, then come back and add the other before you check out.</p>
     </form>

@@ -120,6 +120,13 @@ export const fullTime = {
   grades: "K–8th grade",
   intro:
     "A complete education at the Cary Masjid, including the public-school curriculum, Islamic education, Hifz program and conversational Arabic.",
+  goalLead: "When children graduate from Iqra Academy, our goal is that they have:",
+  goalPoints: [
+    "Outstanding standing in math, science, language and the other courses the Wake County Education Board requires",
+    "A high level of Islamic knowledge",
+    "Memorized the Quran as a Hafiz",
+    "Conversational Arabic",
+  ],
   goal:
     "Our academic goal is that when the children graduate from Iqra Academy, they have outstanding scholastic standing in math, science, language and other required courses by the Wake County Education Board, as well as a high level of Islamic knowledge, be a Hafiz, and have conversational-level Arabic speaking ability.",
   subjects: [

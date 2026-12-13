@@ -175,7 +175,7 @@ export function VisitForm() {
                 <RadioGroup value={f.arrival} onValueChange={(v) => set("arrival", v as string)} className="flex flex-wrap gap-2">
                   {visit.arrival.map((a) => (
                     <label key={a} className={cn("flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 text-[0.95rem] font-medium", f.arrival === a && "border-primary bg-accent")}>
-                      <RadioGroupItem value={a} /> {a}
+                      <RadioGroupItem value={a} aria-label={a} /> {a}
                     </label>
                   ))}
                 </RadioGroup>
@@ -197,7 +197,7 @@ export function VisitForm() {
                 <RadioGroup value={f.heard} onValueChange={(v) => set("heard", v as string)} className="flex flex-wrap gap-2">
                   {visit.heardFrom.map((h) => (
                     <label key={h} className={cn("flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 text-[0.95rem] font-medium", f.heard === h && "border-primary bg-accent")}>
-                      <RadioGroupItem value={h} /> {h}
+                      <RadioGroupItem value={h} aria-label={h} /> {h}
                     </label>
                   ))}
                 </RadioGroup>
@@ -217,7 +217,7 @@ export function VisitForm() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
                 <p className="text-[0.85rem] text-muted-foreground">Takes about two minutes.</p>
-                <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
+                <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "var(--primary)", borderRadius: "14px" }}>
                   <span className="flex items-center gap-2">
                     Request a visit <IconSend aria-hidden className="size-5" stroke={1.8} />
                   </span>

@@ -8,6 +8,8 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { VolunteerForm } from "@/components/contact/volunteer-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { people, sources, volunteerAreas } from "@/lib/contact-data"
+import { SectionBackdrop } from "@/components/site/section-backdrop"
+import { PageGlow } from "@/components/site/page-glow"
 
 export const metadata: Metadata = {
   title: "Volunteer",
@@ -23,8 +25,10 @@ export default function VolunteerPage() {
     <>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
-        <section aria-labelledby="page-title" className={`${wrap} grid items-end gap-8 pt-6 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]`}>
+      {/* The site's soft green-and-teal light, top to bottom (PageGlow). overflow-clip keeps sticky parts working. */}
+      <main id="main" className="relative isolate overflow-x-clip">
+        <PageGlow />
+        <section aria-labelledby="page-title" className={`${wrap} grid items-center gap-8 pt-6 pb-10 md:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]`}>
           <div>
             <nav aria-label="Breadcrumb" className="mb-4 text-[0.88rem] text-muted-foreground">
               <Link href="/" className="hover:text-foreground hover:underline">
@@ -42,8 +46,23 @@ export default function VolunteerPage() {
               </p>
             </BlurFade>
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] shadow-calm">
-            <Image src="/media/photo-m-programs.webp" alt="A full hall at the masjid listening to a lecture" fill priority sizes="(max-width: 1024px) 100vw, 38vw" className="object-cover" />
+          {/* Many hands: three photos of the community at work, laid like prints on a table. Each
+              straightens and comes forward on hover. */}
+          <div className="fx-plain-only relative aspect-[16/10] overflow-hidden rounded-[28px] shadow-calm">
+            <Image src="/media/photo-m-programs.webp" alt="A full hall at the masjid listening to a lecture" fill sizes="(max-width: 1024px) 100vw, 38vw" className="object-cover" />
+          </div>
+          <div className="fx relative mx-auto aspect-[5/4] w-full max-w-[500px]">
+            {[
+              { src: "/media/youth/cookout-2.webp", alt: "", pos: "left-0 top-[6%] w-[58%] -rotate-6" },
+              { src: "/media/youth/taco-3.webp", alt: "", pos: "right-0 top-0 w-[52%] rotate-[5deg]" },
+              { src: "/media/photo-m-programs.webp", alt: "A full hall at the masjid listening to a lecture", pos: "left-[18%] bottom-0 w-[62%] -rotate-1" },
+            ].map((ph, i) => (
+              <div key={ph.src} className={`group absolute aspect-[4/3] ${ph.pos} rounded-[22px] bg-white p-2 shadow-[0_24px_50px_-26px_rgba(16,24,40,.45)] transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.04] hover:rotate-0 motion-reduce:transition-none`}>
+                <span className="relative block size-full overflow-hidden rounded-[16px]">
+                  <Image src={ph.src} alt={ph.alt} fill priority={i === 2} sizes="(max-width: 1024px) 60vw, 22vw" className="object-cover" />
+                </span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -51,7 +70,8 @@ export default function VolunteerPage() {
           <VolunteerForm />
         </section>
 
-        <section aria-labelledby="q-title" className="bg-sand py-[clamp(40px,5vw,64px)]">
+        <section aria-labelledby="q-title" className="relative isolate overflow-hidden bg-sand py-[clamp(40px,5vw,64px)]">
+          <SectionBackdrop />
           <div className={`${wrap} flex flex-col gap-5 md:flex-row md:items-center md:justify-between`}>
             <div>
               <h2 id="q-title" className="text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-extrabold tracking-[-0.03em]">

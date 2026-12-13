@@ -11,6 +11,8 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { events } from "@/lib/events-data"
 import { youth } from "@/lib/youth-data"
+import { CardGlow } from "@/components/site/card-glow"
+import { Particles } from "@/components/ui/particles"
 
 export const metadata: Metadata = {
   title: "ICC Youth",
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 const wrap = "mx-auto max-w-[1500px] px-[clamp(16px,3.2vw,56px)]"
 const H2 = "text-[clamp(2rem,3.8vw,3.2rem)] leading-[1] font-extrabold tracking-[-0.04em]"
 // The youth brand colour, from the ICC Youth logo.
-const TEAL = "#0098b3"
+const TEAL = "var(--youth-accent, #0098b3)"
 
 const youthEvents = events.filter((e) => e.categories.includes("youth"))
 const recent = youthEvents.slice(0, 4)
@@ -36,7 +38,9 @@ export default function YouthPage() {
       <SiteHeader />
       <main id="main" className="bg-black text-white">
         {/* Intro: headline, then the group photo uncropped */}
-        <section aria-labelledby="page-title" className={`${wrap} pt-8 pb-4 md:pt-12`}>
+        <section aria-labelledby="page-title" className={`${wrap} relative isolate pt-8 pb-4 md:pt-12`}>
+          {/* Energy: Magic UI Particles, small teal and white points drifting and leaning away from the pointer */}
+          <Particles className="fx absolute inset-0 -z-10 motion-reduce:hidden" quantity={90} ease={70} size={0.6} color="#34c7d4" refresh={false} />
           <nav aria-label="Breadcrumb" className="mb-6 text-[0.88rem] text-white/60">
             <Link href="/" className="hover:text-white hover:underline">
               Home
@@ -80,7 +84,7 @@ export default function YouthPage() {
             { label: "Our vision", text: youth.vision },
           ].map((m) => (
             <div key={m.label} className="border-t-2 pt-6" style={{ borderColor: TEAL }}>
-              <h2 className="text-[1rem] font-bold" style={{ color: TEAL }}>
+              <h2 className="font-sans text-[1.1rem] font-bold" style={{ color: TEAL }}>
                 {m.label}
               </h2>
               <p className="mt-4 text-[clamp(1.5rem,2.5vw,2.1rem)] leading-[1.25] font-semibold tracking-[-0.025em]">{m.text}</p>
@@ -101,7 +105,8 @@ export default function YouthPage() {
             </div>
             <div className="mt-10 grid gap-4 lg:grid-cols-3">
               {youth.programs.map((g) => (
-                <article key={g.group} className="group overflow-hidden rounded-[28px] bg-[#16191b]">
+                <article key={g.group} className="card-elevate group overflow-hidden rounded-[28px] bg-[#16191b]">
+                  <CardGlow />
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image src={g.image} alt={g.imageAlt} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
@@ -220,7 +225,8 @@ export default function YouthPage() {
 
         {/* Resources and support */}
         <section aria-label="Resources and support" className={`${wrap} grid gap-4 py-[clamp(40px,5vw,72px)] md:grid-cols-2`}>
-          <a href={youth.resources.href} {...ext} className="group flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 transition-colors hover:bg-[#1d2124] md:p-9">
+          <a href={youth.resources.href} {...ext} className="card-elevate group flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 transition-colors hover:bg-[#1d2124] md:p-9">
+            <CardGlow />
             <span>
               <span className="block text-[1.7rem] font-extrabold tracking-[-0.03em]">College and career planning</span>
               <span className="mt-2 block text-white/65">{youth.resources.text}</span>
@@ -229,7 +235,8 @@ export default function YouthPage() {
               Open the resource folder <IconArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </a>
-          <div className="flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 md:p-9">
+          <div className="card-elevate flex flex-col justify-between gap-8 rounded-[28px] bg-[#16191b] p-7 md:p-9">
+            <CardGlow />
             <span>
               <span className="block text-[1.7rem] font-extrabold tracking-[-0.03em]">Support ICC Youth</span>
               <span className="mt-2 block text-white/65">{youth.donate.text}</span>

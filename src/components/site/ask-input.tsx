@@ -65,12 +65,15 @@ export function AskInput({
     particles.current = out
   }
 
+  // The sent words dissolve on a canvas over the box, but the box itself is cleared at once,
+  // so the visitor can type the next question straight away.
   const vanish = () => {
-    if (reduce) {
+    if (reduce || animating) {
       setValue("")
       return
     }
     draw()
+    setValue("")
     setAnimating(true)
     const maxX = particles.current.reduce((m, p) => Math.max(m, p.x), 0)
     const frame = (pos: number) => {
@@ -99,10 +102,7 @@ export function AskInput({
           }
         }
         if (next.length > 0) frame(pos - 8)
-        else {
-          setValue("")
-          setAnimating(false)
-        }
+        else setAnimating(false)
       })
     }
     frame(maxX)
@@ -111,7 +111,7 @@ export function AskInput({
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     const typed = value.trim()
-    if (!typed || animating) return
+    if (!typed) return
     onSubmit(typed)
     vanish()
   }
@@ -120,7 +120,7 @@ export function AskInput({
     <form
       role="search"
       onSubmit={submit}
-      className="relative flex h-[52px] w-full items-center overflow-hidden rounded-2xl border border-input bg-white pl-3 transition-shadow focus-within:border-primary focus-within:shadow-[0_0_0_4px_rgba(11,107,88,.14)]"
+      className="relative flex h-[52px] w-full items-center overflow-hidden rounded-2xl border border-input bg-white pl-3 transition-shadow focus-within:border-primary focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--primary)_14%,transparent)]"
     >
       <Search aria-hidden className="size-5 shrink-0 text-soft" />
       <label htmlFor={inputId} className="sr-only">
@@ -139,17 +139,14 @@ export function AskInput({
         ref={inputRef}
         value={value}
         autoComplete="off"
-        onChange={(e) => !animating && setValue(e.target.value)}
+        onChange={(e) => setValue(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className={cn(
-          "relative z-10 h-full min-w-0 flex-1 bg-transparent pr-2 pl-2.5 text-base outline-none",
-          animating && "text-transparent"
-        )}
+        className="relative z-10 h-full min-w-0 flex-1 bg-transparent pr-2 pl-2.5 text-base outline-none"
       />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-10 flex items-center pr-16">
         <AnimatePresence mode="wait">
-          {!value && (
+          {!value && !animating && (
             <motion.p
               key={current}
               initial={{ y: 6, opacity: 0 }}
@@ -165,11 +162,11 @@ export function AskInput({
       </div>
       <button
         type="submit"
-        disabled={!value || animating}
+        disabled={!value.trim()}
         aria-label="Send question"
-        className="relative z-10 mr-1 grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white transition-opacity disabled:opacity-40"
+        className="relative z-10 mr-1.5 grid size-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,var(--primary),var(--primary-2))] text-white shadow-[0_8px_18px_-8px_color-mix(in_srgb,var(--primary)_80%,transparent)] transition-all duration-200 hover:scale-105 active:scale-95 disabled:scale-90 disabled:bg-none disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none motion-reduce:transition-none"
       >
-        <ArrowUp aria-hidden className="size-5" />
+        <ArrowUp aria-hidden className="size-[18px]" strokeWidth={2.4} />
       </button>
     </form>
   )

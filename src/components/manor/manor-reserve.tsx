@@ -109,7 +109,7 @@ export function ManorReserve() {
                         <p id="date-label" className="mb-2 font-semibold">
                           1. Pick a date
                         </p>
-                        <div aria-labelledby="date-label" aria-describedby={errors.date ? "date-err" : undefined} className={cn("w-fit rounded-3xl border bg-white p-2", errors.date ? "border-[#b42318]" : "border-[var(--m-line)]")}>
+                        <div role="group" aria-labelledby="date-label" aria-describedby={errors.date ? "date-err" : undefined} className={cn("w-fit rounded-3xl border bg-white p-2", errors.date ? "border-[#b42318]" : "border-[var(--m-line)]")}>
                           {today ? (
                             <Calendar
                               mode="single"
@@ -195,7 +195,7 @@ export function ManorReserve() {
                         </ul>
                         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
                           <p className="text-[0.85rem] text-[var(--m-muted)]">Takes under a minute.</p>
-                          <Button type="submit" className="h-13 px-7 text-[1.02rem] font-bold text-white hover:opacity-90" style={{ background: "#2f2420", borderRadius: "999px" }}>
+                          <Button type="submit" className="h-13 px-7 text-[1.02rem] font-bold text-white hover:opacity-90" style={{ background: "var(--m-cta)", borderRadius: "999px" }}>
                             <span className="flex items-center gap-2">
                               Request this date <IconCalendarCheck aria-hidden className="size-5" stroke={1.8} />
                             </span>

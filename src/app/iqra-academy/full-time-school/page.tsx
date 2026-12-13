@@ -37,10 +37,18 @@ export default function FullTimeSchool() {
             Strong in school. Strong in Deen.
           </h1>
           <p className="mt-5 max-w-[56ch] text-[1.08rem] leading-relaxed text-muted-foreground">{fullTime.intro}</p>
-          <p className="mt-3 max-w-[56ch] text-[1rem] leading-relaxed text-muted-foreground">{fullTime.goal}</p>
+          <p className="mt-4 text-[1rem] font-semibold">{fullTime.goalLead}</p>
+          <ul className="mt-2 grid max-w-[60ch] gap-2 sm:grid-cols-2">
+            {fullTime.goalPoints.map((pt) => (
+              <li key={pt} className="flex gap-2.5 text-[0.98rem] leading-snug">
+                <IconStar aria-hidden className="mt-0.5 size-5 shrink-0 text-[var(--i-gold)]" stroke={1.8} />
+                {pt}
+              </li>
+            ))}
+          </ul>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href={fullTime.registerUrl} target="_blank" rel="noreferrer" className="rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-4">
-              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "#1f4d34", borderRadius: "16px" }}>
+              <Button tabIndex={-1} className="h-14 px-7 text-[1.02rem] font-semibold text-white hover:opacity-90" style={{ background: "var(--primary)", borderRadius: "16px" }}>
                 <span className="flex items-center gap-2">
                   Register a student <IconArrowUpRight aria-hidden className="size-5" />
                 </span>

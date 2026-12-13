@@ -51,6 +51,15 @@ export const app = {
 export const imam = {
   name: "Imam Sami Kocak",
   photo: "/media/imam.webp",
+  /** The same biography as `bio`, broken into steps for easy reading on the About page. */
+  journey: [
+    { icon: "school", place: "Turkey", when: "Born 1971", text: "Islamic middle and high school, training as an Imam and Khateeb while already serving in masjids." },
+    { icon: "university", place: "Al-Azhar University, Cairo", when: "Egypt", text: "Degree in Shariah and Islamic Law, teaching Arabic and Islamic subjects to students from many countries." },
+    { icon: "teach", place: "Bosnia and Herzegovina and Albania", when: "12 years", text: "Instructor of Islamic Studies, and later a manager." },
+    { icon: "community", place: "United States", when: "Since 2009", text: "Helped establish youth and cultural centers for new generations, and served as Imam and Khateeb in several masjids." },
+    { icon: "book", place: "Today", when: "Cary Masjid", text: "Studying for a Master's in Islamic Chaplaincy at Hartford International University. One published book and several translated articles." },
+  ],
+  languages: ["English", "Turkish", "Arabic", "Albanian", "Bosnian"],
   bio: [
     "Imam Sami Kocak was born in Turkey in 1971. He attended Islamic middle and high school in Turkey to complete his Imam and Khateeb education while he was performing as an Imam and Khateeb in different masjids and organizations in Turkey.",
     "He then went to Egypt to complete his undergraduate degree in Shariah and Islamic Law from Al-Azhar University in Cairo, where he also taught Arabic and other Islamic subjects to new students from different countries.",

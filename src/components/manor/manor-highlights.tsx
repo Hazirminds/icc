@@ -1,27 +1,44 @@
 "use client"
-// Dec 2026: decorative effects (glow borders, shimmer, particles, beams, tickers) removed for a plainer look.
+// Dec 2026: plainer look, then (12 Dec) the three facts became photo cards with a thin moving thread.
 
 // The hall at a glance: Magic UI Hero Video Dialog for the tour beside three cards with the
 // Aceternity Glowing Effect border and Magic UI Number Ticker. Tabler icons.
 
+import Image from "next/image"
 import { IconSofa, IconToolsKitchen3, IconUsersGroup } from "@tabler/icons-react"
 
 import { manor } from "@/lib/manor-data"
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { BorderBeam } from "@/components/ui/border-beam"
 
 const FACTS = [
-  { Icon: IconUsersGroup, title: <>{manor.capacity} guests</>, text: "Seated, with round tables or long head tables." },
-  { Icon: IconToolsKitchen3, title: "Commercial kitchen", text: "On site, for your caterer to prepare and serve." },
-  { Icon: IconSofa, title: "A stage for the head table", text: "Ready for floral arches, drapes and the couple’s seating." },
+  {
+    Icon: IconUsersGroup,
+    title: <>{manor.capacity} guests</>,
+    text: "Seated, with round tables or long head tables.",
+    photo: "/media/manor/hall-3.webp",
+  },
+  {
+    Icon: IconToolsKitchen3,
+    title: "Commercial kitchen",
+    text: "On site, for your caterer to prepare and serve.",
+    photo: "/media/manor/hall-1.webp",
+  },
+  {
+    Icon: IconSofa,
+    title: "A stage for the head table",
+    text: "Ready for floral arches, drapes and the couple’s seating.",
+    photo: "/media/manor/hall-4.webp",
+  },
 ]
 
 export function ManorHighlights() {
   return (
     <section aria-labelledby="hl-title" className="mx-auto max-w-[1760px] px-[clamp(18px,4vw,64px)] py-[clamp(56px,7vw,96px)]">
       <h2 id="hl-title" className="font-display text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.02] font-semibold">
-          Everything your celebration needs
-        </h2>
+        Everything your celebration needs
+      </h2>
 
       {/* The three cards stretch to exactly the height of the video beside them */}
       <div className="mt-8 grid items-stretch gap-2.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -36,19 +53,31 @@ export function ManorHighlights() {
         </BlurFade>
 
         <ul className="grid gap-2.5 lg:grid-rows-3">
-          {FACTS.map(({ Icon, title, text }, i) => (
+          {FACTS.map(({ Icon, title, text, photo }, i) => (
             <li key={i} className="min-h-0">
               <BlurFade inView delay={0.1 + i * 0.06} className="h-full">
-                <div className="relative h-full rounded-[24px] border border-[var(--m-line)] p-1">
-                  <div className="relative flex h-full items-center gap-4 rounded-[20px] bg-[var(--m-pearl)] px-5 py-5 lg:py-3 xl:py-5">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--m-blush)] text-[var(--m-rose-deep)] lg:size-10 xl:size-12">
+                {/* A photo of the hall behind each fact, warmed by a deep rose-brown wash, with a thin
+                    champagne thread (Magic UI Border Beam) slowly tracing the edge. */}
+                <div className="fx-manor group relative isolate flex h-full min-h-[150px] items-end overflow-hidden rounded-[24px] bg-[#2f2420] p-5 text-white shadow-[0_24px_50px_-30px_rgba(47,36,32,.7)] lg:min-h-0 xl:p-6">
+                  <Image
+                    src={photo}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 36vw"
+                    className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
+                  />
+                  <span aria-hidden className="fx absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(47,36,32,.92)_0%,rgba(47,36,32,.72)_45%,rgba(111,74,59,.25)_100%)]" />
+                  <span aria-hidden className="fx pointer-events-none absolute inset-[6px] rounded-[19px] border border-white/15" />
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/15 text-[#f3d9c9] ring-1 ring-white/25 backdrop-blur-sm lg:size-10 xl:size-12">
                       <Icon aria-hidden className="size-6" stroke={1.6} />
                     </span>
                     <span>
-                      <b className="block text-[1.15rem] font-semibold lg:text-[1.02rem] xl:text-[1.15rem]">{title}</b>
-                      <span className="text-[0.94rem] text-[var(--m-muted)] lg:text-[0.86rem] xl:text-[0.94rem]">{text}</span>
+                      <b className="font-display block text-[1.45rem] leading-tight font-semibold lg:text-[1.25rem] xl:text-[1.5rem]">{title}</b>
+                      <span className="mt-0.5 block text-[0.94rem] text-white/85 lg:text-[0.86rem] xl:text-[0.94rem]">{text}</span>
                     </span>
                   </div>
+                  <BorderBeam size={120} duration={9} delay={i * 3} borderWidth={1.5} colorFrom="#f3d9c9" colorTo="#c9a227" className="fx motion-reduce:hidden" />
                 </div>
               </BlurFade>
             </li>

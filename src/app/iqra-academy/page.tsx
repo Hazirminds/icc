@@ -5,6 +5,8 @@ import { IconArrowRight, IconBook2, IconBriefcase2, IconCalendarWeek, IconMail, 
 
 import { fullTime, hiring, iqra, sunday } from "@/lib/iqra-data"
 import { BlurFade } from "@/components/ui/blur-fade"
+import { CardGlow } from "@/components/site/card-glow"
+import { GridPattern } from "@/components/ui/grid-pattern"
 
 export const metadata: Metadata = {
   title: "Iqra Academy",
@@ -40,7 +42,12 @@ const PROGRAMS = [
 export default function IqraHome() {
   return (
     <>
-      <section aria-labelledby="iqra-title" className={`${wrap} pt-10 pb-12 md:pt-14`}>
+      {/* School notebook: faint grid lines (Magic UI Grid Pattern) behind the title, fading out
+          towards the bottom and the left so the words stay clean */}
+      <div aria-hidden className="fx pointer-events-none absolute inset-x-0 top-0 -z-10 h-[680px] [mask-image:radial-gradient(ellipse_70%_80%_at_70%_20%,black_20%,transparent_75%)]">
+        <GridPattern width={34} height={34} className="fill-primary/5 stroke-primary/15" squares={[[22, 2], [25, 4], [19, 6], [28, 7], [23, 9], [31, 3]]} />
+      </div>
+      <section aria-labelledby="iqra-title" className={`${wrap} fx-grid grid items-center gap-10 pt-10 pb-12 md:pt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]`}>
         <BlurFade>
           <h1 id="iqra-title" className="max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[var(--i-ink)]">
             Islamic education that grows with your child
@@ -49,12 +56,24 @@ export default function IqraHome() {
             Iqra Academy offers two ways to learn at the Islamic Center of Cary: a Sunday school for children 5 and up, and a full-time K–8 school that brings core subjects, Islamic studies, Hifz and Arabic together.
           </p>
         </BlurFade>
+        {/* Two class photos, laid together: a large one and a smaller one overlapping its lower
+            corner, both with rounded corners and a white frame like the cards on this page. */}
+        <div aria-hidden className="fx relative mx-auto hidden w-full max-w-[480px] pb-10 sm:block lg:pb-14">
+          <span className="relative ml-auto block aspect-[4/3] w-[88%] overflow-hidden rounded-[28px] shadow-[0_30px_60px_-30px_rgba(16,24,40,.45)] ring-[6px] ring-white">
+            <Image src="/media/iqra/hifz-photo.webp" alt="" fill sizes="(max-width: 1024px) 80vw, 420px" className="object-cover" />
+          </span>
+          <span className="absolute bottom-0 left-0 block aspect-[4/3] w-[52%] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-24px_rgba(16,24,40,.5)] ring-[6px] ring-white">
+            {/* students at their laptops, taken from the photo on the school's own flyer */}
+            <span className="absolute inset-0 bg-no-repeat" style={{ backgroundImage: "url(/media/iqra/fulltime.webp)", backgroundSize: "212% auto", backgroundPosition: "7% 52%" }} />
+          </span>
+        </div>
       </section>
 
       <section aria-label="Programs" className={`${wrap} grid gap-4 pb-[clamp(48px,6vw,80px)] md:grid-cols-2`}>
         {PROGRAMS.map(({ href, Icon, title, image, alt, lead, facts, cta }) => (
           <div key={href} className="relative rounded-[30px] border border-[var(--sand-line)] p-1.5">
-            <Link href={href} className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-white focus-visible:outline-3 focus-visible:outline-offset-2">
+            <Link href={href} className="card-elevate group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-white focus-visible:outline-3 focus-visible:outline-offset-2">
+              <CardGlow />
               <div className="relative aspect-[16/9] overflow-hidden bg-[var(--mint)]">
                 <Image src={image} alt={alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
               </div>
@@ -92,7 +111,8 @@ export default function IqraHome() {
               <IconMail aria-hidden className="size-5" stroke={1.7} /> {iqra.email}
             </a>
           </div>
-          <div className="rounded-3xl bg-white p-6">
+          <div className="card-elevate rounded-3xl bg-white p-6">
+            <CardGlow />
             <p className="flex items-center gap-2 font-bold">
               <IconCalendarWeek aria-hidden className="size-5 text-primary" stroke={1.7} /> Sunday school
             </p>
@@ -104,7 +124,7 @@ export default function IqraHome() {
                       <b className="block">{c.name}</b>
                       <span className="text-[0.88rem] text-muted-foreground">{c.role}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-primary">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.92rem] font-semibold whitespace-nowrap text-primary">
                       <IconPhone aria-hidden className="size-4" /> {c.phone}
                     </span>
                   </a>
@@ -112,7 +132,8 @@ export default function IqraHome() {
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-white p-6">
+          <div className="card-elevate rounded-3xl bg-white p-6">
+            <CardGlow />
             <p className="flex items-center gap-2 font-bold">
               <IconBook2 aria-hidden className="size-5 text-primary" stroke={1.7} /> Full-time school
             </p>
@@ -123,7 +144,7 @@ export default function IqraHome() {
                     <b className="block">{fullTime.admin.name}</b>
                     <span className="text-[0.88rem] text-muted-foreground">School administration</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-primary">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.92rem] font-semibold whitespace-nowrap text-primary">
                     <IconPhone aria-hidden className="size-4" /> {fullTime.admin.phone}
                   </span>
                 </a>
@@ -134,7 +155,7 @@ export default function IqraHome() {
                     <b className="block">{fullTime.team[0].name}</b>
                     <span className="text-[0.88rem] text-muted-foreground">Principal</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-primary">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.92rem] font-semibold whitespace-nowrap text-primary">
                     <IconPhone aria-hidden className="size-4" /> {fullTime.team[0].phone}
                   </span>
                 </a>

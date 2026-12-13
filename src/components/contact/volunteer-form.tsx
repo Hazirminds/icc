@@ -174,7 +174,7 @@ export function VolunteerForm() {
                 "No areas chosen yet"
               )}
             </p>
-            <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
+            <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "var(--primary)", borderRadius: "14px" }}>
               <span className="flex items-center gap-2">
                 Sign up to volunteer <IconSend aria-hidden className="size-5" stroke={1.8} />
               </span>

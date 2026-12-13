@@ -123,9 +123,9 @@ export function ContactForm() {
               {err("message")}
             </div>
             <div className="flex justify-end sm:col-span-2">
-              <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "#0b6b58", borderRadius: "14px" }}>
+              <Button type="submit" className="h-12 px-6 text-base font-semibold text-white hover:opacity-90" style={{ background: "var(--primary)", borderRadius: "14px" }}>
                 <span className="flex items-center gap-2">
-                  Send message <IconSend aria-hidden className="size-5" stroke={1.8} />
+                  Send your message <IconSend aria-hidden className="size-5" stroke={1.8} />
                 </span>
               </Button>
             </div>

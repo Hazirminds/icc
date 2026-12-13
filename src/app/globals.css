@@ -97,7 +97,13 @@
   from {
     transform: translateY(0);}
   to {
-    transform: translateY(calc(-100% - var(--gap)));}}}
+    transform: translateY(calc(-100% - var(--gap)));}}
+  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;
+  @keyframes ripple {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);}
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);}}}
 
 :root {
   color-scheme: light;
@@ -109,6 +115,9 @@
   --popover: #ffffff;
   --popover-foreground: #101828;
   --primary: #0b6b58;
+  --primary-2: #2fa3a0; /* lighter partner for gradients and the background light */
+  --primary-mid: #14967b;
+  --on-dark: #9fe3cf; /* light accent text on dark panels */
   --primary-foreground: #ffffff;
   --secondary: #f2f4f7;
   --secondary-foreground: #101828;
@@ -117,7 +126,7 @@
   --soft: #667085;
   --line: #e4e7ec;
   --accent: #e3f1ec;
-  --accent-foreground: #0b6b58;
+  --accent-foreground: var(--primary);
   --mint: #e7f3ef;
   --sand: #eef1f1;
   --sand-line: #dde2e2;
@@ -125,7 +134,7 @@
   --destructive: #b42318;
   --border: #e4e7ec;
   --input: #d0d5dd;
-  --ring: #0b6b58;
+  --ring: var(--primary);
   --radius: 0.75rem;
 }
 
@@ -184,12 +193,19 @@
   100% { transform: scale(1.45); opacity: 0; }
 }
 .explore-ring {
-  background: conic-gradient(from var(--explore-angle), #9fe3cf, #ffffff, #d9b26a, #0b6b58, #9fe3cf);
+  background: conic-gradient(from var(--explore-angle), var(--on-dark), #ffffff, var(--primary-2), var(--primary), var(--on-dark));
   animation: explore-spin 5s linear infinite;
 }
 .explore-halo { animation: explore-halo 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
+/* the shine that glides across the Explore button: every few seconds, and at once on hover */
+@keyframes explore-sheen {
+  0%, 62% { transform: translateX(0); }
+  100% { transform: translateX(420%); }
+}
+.explore-sheen { animation: explore-sheen 4.2s cubic-bezier(.4,0,.2,1) infinite; }
+.group:hover .explore-sheen { animation-duration: 1.4s; }
 @media (prefers-reduced-motion: reduce) {
-  .explore-ring, .explore-halo { animation: none; }
+  .explore-ring, .explore-halo, .explore-sheen { animation: none; }
 }
 
 /* Fonts. The default matches carymasjid.org today: Roboto Slab for text, Cinzel Decorative for headings
@@ -200,3 +216,234 @@ html[data-font="jakarta"] { --font-body: var(--font-jakarta); --font-head: var(-
 html[data-font="inter"] { --font-body: var(--font-inter); --font-head: var(--font-inter); }
 html[data-font="manrope"] { --font-body: var(--font-manrope); --font-head: var(--font-manrope); }
 html[data-font="outfit"] { --font-body: var(--font-outfit); --font-head: var(--font-outfit); }
+
+/* ── Hover polish (12 Dec 2026) ─────────────────────────────────────────────
+   Cards: a soft lift and a green-tinted shadow; the pointer glow comes from <CardGlow />.
+   Primary buttons and filled green links: a light sheen sweeps across, the button rises a
+   little and a trailing arrow nudges forward. Pressing settles it back. All of it is
+   switched off for reduced motion. */
+@layer components {
+  .card-elevate {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background-color 0.25s ease;
+  }
+  .card-elevate:hover,
+  .card-elevate:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px -28px color-mix(in srgb, var(--primary) 45%, transparent), 0 2px 6px -2px rgba(16, 24, 40, 0.06);
+  }
+
+  :is(a, button).btn-shine,
+  :is(a, button)[class~="bg-primary"]:not([aria-current]):not([aria-pressed]):not([aria-selected]):not([role="tab"]):not([data-slot="carousel-previous"]):not([data-slot="carousel-next"]),
+  [data-slot="button"][data-variant="default"] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, filter 0.25s ease;
+  }
+  :is(a, button).btn-shine::after,
+  :is(a, button)[class~="bg-primary"]:not([aria-current]):not([aria-pressed]):not([aria-selected]):not([role="tab"]):not([data-slot="carousel-previous"]):not([data-slot="carousel-next"])::after,
+  [data-slot="button"][data-variant="default"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 226, 122, 0.22) 54%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  :is(a, button).btn-shine:hover,
+  :is(a, button)[class~="bg-primary"]:not([aria-current]):not([aria-pressed]):not([aria-selected]):not([role="tab"]):not([data-slot="carousel-previous"]):not([data-slot="carousel-next"]):hover,
+  [data-slot="button"][data-variant="default"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--primary) 70%, transparent);
+    filter: brightness(1.06);
+  }
+  :is(a, button).btn-shine:hover::after,
+  :is(a, button)[class~="bg-primary"]:not([aria-current]):not([aria-pressed]):not([aria-selected]):not([role="tab"]):not([data-slot="carousel-previous"]):not([data-slot="carousel-next"]):hover::after,
+  [data-slot="button"][data-variant="default"]:hover::after {
+    transform: translateX(120%);
+  }
+  :is(a, button).btn-shine:active,
+  :is(a, button)[class~="bg-primary"]:not([aria-current]):not([aria-pressed]):not([aria-selected]):not([role="tab"]):active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  :is(a, button):is(.btn-shine, [class~="bg-primary"]) > svg:last-child {
+    transition: transform 0.25s ease;
+  }
+  :is(a, button):is(.btn-shine, [class~="bg-primary"]):hover > svg:last-child {
+    transform: translateX(3px);
+  }
+
+  /* Outline pill buttons: the border turns green and the button rises slightly. */
+  :is(a, button).rounded-full.border.bg-white {
+    transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+  }
+  :is(a, button).rounded-full.border.bg-white:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-elevate,
+    .card-elevate:hover,
+    .card-elevate:focus-within,
+    :is(a, button):hover {
+      transform: none !important;
+    }
+    :is(a, button)::after {
+      transition: none !important;
+    }
+  }
+}
+
+/* ── Review: plain (before) vs new design (13 Dec 2026) ──────────────────────
+   The Review tab can set html[data-look="plain"] to show the site as it was before the design
+   pass, for the board to compare. Everything added by the new design is tagged `fx` (hidden in
+   plain), `fx-plain-only` (shown only in plain), `fx-grid`, `fx-glare` or `fx-manor`. */
+.fx-plain-only {
+  display: none;
+}
+html[data-look="plain"] {
+  .fx {
+    display: none !important;
+  }
+  .fx-plain-only {
+    display: block;
+  }
+  .fx-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .fx-glare::before {
+    display: none;
+  }
+  .fx-glare {
+    box-shadow: none !important;
+  }
+  .card-elevate:hover,
+  .card-elevate:focus-within,
+  :is(a, button):hover {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  :is(a, button)::after {
+    display: none !important;
+  }
+  :is(a, button):hover > svg:last-child {
+    transform: none !important;
+  }
+  /* the hall's photo cards fall back to the earlier light cards */
+  .fx-manor {
+    background: var(--m-pearl) !important;
+    color: var(--foreground);
+    border: 1px solid var(--m-line);
+    box-shadow: none !important;
+    align-items: center;
+  }
+  .fx-manor img {
+    display: none;
+  }
+  .fx-manor [class*="text-white"] {
+    color: var(--m-muted) !important;
+  }
+  .fx-manor [class*="bg-white/15"] {
+    background: var(--m-blush) !important;
+    color: var(--m-rose-deep) !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+  }
+}
+/* ── Review: colour options for the board (13 Dec 2026) ─────────────────────
+   Chosen in the Review tab. Each sets the main colour (buttons, selected tabs, links, chat),
+   its lighter partner and the pale tint. All keep white text at 5:1 contrast or better.
+   - green: the current masjid green
+   - prayer-blue: the blue of the prayer times panel on carymasjid.org, deepened for contrast
+   - rug-teal: the turquoise of the main musalla carpet
+   - mihrab-blue: the deep blue of the mihrab tiles
+   - brick: the red brick of the masjid's front */
+html[data-accent="prayer-blue"] {
+  --primary: #3a6e9f;
+  --primary-2: #6595bf;
+  --primary-mid: #4f82b0;
+  --accent: #e6eef7;
+  --mint: #e8f0f8;
+}
+html[data-accent="rug-teal"] {
+  --primary: #0e7183;
+  --primary-2: #36a9b8;
+  --primary-mid: #1d8b9c;
+  --accent: #e0f1f3;
+  --mint: #e3f3f5;
+}
+html[data-accent="mihrab-blue"] {
+  --primary: #27507a;
+  --primary-2: #4f86b8;
+  --primary-mid: #376b99;
+  --accent: #e4ebf4;
+  --mint: #e7edf5;
+}
+html[data-accent="brick"] {
+  --primary: #9a3f31;
+  --primary-2: #c9715c;
+  --primary-mid: #b05845;
+  --accent: #f6e9e5;
+  --mint: #f7ebe7;
+}
+
+/* Every colour option also reaches the lighter text on dark panels and the Youth page accent. */
+html[data-accent] {
+  --on-dark: color-mix(in srgb, var(--primary-2) 45%, white);
+  --youth-accent: var(--primary-2);
+}
+
+/* The banquet hall's own page content keeps its look whatever colour option is chosen; the header,
+   footer, chat and every other page keep the chosen colour (owner, 13 Dec 2026). Scoped to the hall's
+   <main> on purpose: a page-wide rule leaked onto other pages, because the router keeps the hall
+   page in the document after you leave it. */
+html[data-accent] .manor main {
+  --primary: #0b6b58;
+  --primary-2: #2fa3a0;
+  --primary-mid: #14967b;
+  --accent: #e3f1ec;
+  --mint: #e7f3ef;
+  --on-dark: #9fe3cf;
+}
+
+/* More shades of the musalla carpet's teal, for the board to compare */
+html[data-accent="rug-teal-light"] {
+  --primary: #127c8f;
+  --primary-2: #4fb8c6;
+  --primary-mid: #2a95a6;
+  --accent: #e0f3f6;
+  --mint: #e2f4f6;
+}
+html[data-accent="rug-teal-deep"] {
+  --primary: #0a5c6b;
+  --primary-2: #2f97a6;
+  --primary-mid: #1b7888;
+  --accent: #dfedf0;
+  --mint: #e1eff1;
+}
+html[data-accent="rug-teal-dark"] {
+  --primary: #084f5c;
+  --primary-2: #2a8796;
+  --primary-mid: #176a78;
+  --accent: #dce9ec;
+  --mint: #dfecee;
+}
+html[data-accent="rug-sea"] {
+  --primary: #0b6f7a;
+  --primary-2: #3fb0b0;
+  --primary-mid: #1f8f94;
+  --accent: #def2f1;
+  --mint: #e0f2f1;
+}
+
+/* dark panels (pie centre, ayah card, patron card) take a dark shade of the chosen colour */
+html[data-accent] {
+  --night: color-mix(in srgb, var(--primary) 30%, #0a0f10);
+}
