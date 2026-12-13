@@ -11,6 +11,7 @@ import { ArrowUpRight, CalendarDays, Clock, X } from "lucide-react"
 
 import { EVENT_CATEGORIES, type MasjidEvent } from "@/lib/events-data"
 import { cn } from "@/lib/utils"
+import { SaveHeart } from "./save-heart"
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -137,6 +138,7 @@ export function EventCard({ event, status, priority, featured, variant = "grid" 
             <span className="text-[1.35rem] font-extrabold tracking-[-0.03em]">{String(s.d).padStart(2, "0")}</span>
             <span className="mt-0.5 text-[0.7rem] font-bold tracking-[0.08em] text-primary uppercase">{MON[s.m - 1]}</span>
           </span>
+          <SaveHeart id={`event:${event.id}`} title={event.title} className="absolute right-3 bottom-3" />
           {status && (
             <span className="absolute top-3 right-3 rounded-full bg-primary px-2.5 py-1 text-[0.75rem] font-bold text-white shadow-md">
               {status === "now" ? "Happening now" : "Coming up"}

@@ -18,6 +18,7 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { Button } from "@/components/ui/button"
 import { useReceptionist } from "@/components/site/receptionist"
 import { cn } from "@/lib/utils"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 const OCCASIONS = ["weddings", "walimas", "nikahs", "aqiqahs", "community dinners"]
 const SLIDES = [0, 2, 1, 3, 5, 4].map((i) => manorPhotos[i])
@@ -56,7 +57,7 @@ export function ManorHero() {
           </p>
           <BlurFade delay={0.1} duration={0.7}>
             <h1 id="manor-title" className="font-display mt-5 text-[clamp(3rem,6.2vw,5.6rem)] leading-[0.95] font-semibold text-balance text-[var(--m-plum)]">
-              Le Crystal Manor
+              <AnimatedTitle>{"Le Crystal Manor"}</AnimatedTitle>
             </h1>
           </BlurFade>
           <p className="mt-6 text-[clamp(1.1rem,1.9vw,2rem)] leading-tight font-light whitespace-nowrap text-[var(--m-ink)]">

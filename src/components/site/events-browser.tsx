@@ -8,6 +8,7 @@ import { EVENT_CATEGORIES, events, type EventCategory, type MasjidEvent } from "
 import { BlurFade } from "@/components/ui/blur-fade"
 import { cn } from "@/lib/utils"
 import { EventCard } from "./event-card"
+import { useSaved } from "./save-heart"
 
 const PREVIEW = 6
 
@@ -21,7 +22,8 @@ function matches(e: MasjidEvent, cat: EventCategory | "all") {
 export function EventsBrowser() {
   const param = useSearchParams().get("category")
   const initialCategory: EventCategory | "all" = EVENT_CATEGORIES.some((c) => c.id === param) ? (param as EventCategory) : "all"
-  const [cat, setCat] = useState<EventCategory | "all">(initialCategory)
+  const [cat, setCat] = useState<EventCategory | "all" | "saved">(initialCategory)
+  const saved = useSaved()
   const [q, setQ] = useState("")
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   // Only the latest year is open at first, so older flyers load only when a visitor opens that year.
@@ -31,10 +33,10 @@ export function EventsBrowser() {
     const s = q.trim().toLowerCase()
     return events.filter(
       (e) =>
-        matches(e, cat) &&
+        (cat === "saved" ? saved.includes(`event:${e.id}`) : matches(e, cat)) &&
         (!s || e.title.toLowerCase().includes(s) || e.excerpt.toLowerCase().includes(s))
     )
-  }, [cat, q])
+  }, [cat, q, saved])
 
   const { current, upcoming, byYear } = useMemo(() => {
     const current: MasjidEvent[] = []
@@ -53,10 +55,10 @@ export function EventsBrowser() {
   }, [filtered])
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: events.length }
+    const c: Record<string, number> = { all: events.length, saved: events.filter((e) => saved.includes(`event:${e.id}`)).length }
     for (const k of EVENT_CATEGORIES) c[k.id] = events.filter((e) => matches(e, k.id)).length
     return c
-  }, [])
+  }, [saved])
 
   return (
     <div>
@@ -64,7 +66,7 @@ export function EventsBrowser() {
       <div className="z-30 -mx-[clamp(16px,3.2vw,56px)] mb-8 border-b border-line/80 bg-background/90 px-[clamp(16px,3.2vw,56px)] py-3 backdrop-blur-md lg:sticky lg:top-0">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Filter by category" className="flex gap-1.5 overflow-x-auto rounded-full border bg-white/95 p-1.5 shadow-[0_8px_24px_-16px_rgba(16,24,40,.35)] backdrop-blur-md [scrollbar-width:none] sm:w-fit">
-            {[{ id: "all" as const, label: "All events" }, ...EVENT_CATEGORIES.map((k) => (k.id === "masjid" ? { ...k, label: "Masjid & community" } : k))].map((c) => (
+            {[{ id: "all" as const, label: "All events" }, { id: "saved" as const, label: "Saved" }, ...EVENT_CATEGORIES.map((k) => (k.id === "masjid" ? { ...k, label: "Masjid & community" } : k))].map((c) => (
               <button
                 key={c.id}
                 type="button"
@@ -125,7 +127,8 @@ export function EventsBrowser() {
 
       {filtered.length === 0 && (
         <div className="rounded-3xl border bg-card p-10 text-center">
-          <p className="text-lg font-bold">No events match your search.</p>
+          <p className="text-lg font-bold">{cat === "saved" && !q.trim() ? "No saved events yet." : "No events match your search."}</p>
+          {cat === "saved" && !q.trim() && <p className="mt-1 text-muted-foreground">Tap the heart on any event to keep it here, on this device.</p>}
           <button type="button" onClick={() => { setQ(""); setCat("all") }} className="mt-3 font-semibold text-primary underline-offset-4 hover:underline">
             Show all events
           </button>

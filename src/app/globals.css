@@ -103,7 +103,13 @@
   0%, 100% {
     transform: translate(-50%, -50%) scale(1);}
   50% {
-    transform: translate(-50%, -50%) scale(0.9);}}}
+    transform: translate(-50%, -50%) scale(0.9);}}
+  --animate-blink-cursor: blink-cursor 1.2s step-end infinite;
+  @keyframes blink-cursor {
+  0%, 49% {
+    opacity: 1;}
+  50%, 100% {
+    opacity: 0;}}}
 
 :root {
   color-scheme: light;
@@ -446,4 +452,21 @@ html[data-accent="rug-sea"] {
 /* dark panels (pie centre, ayah card, patron card) take a dark shade of the chosen colour */
 html[data-accent] {
   --night: color-mix(in srgb, var(--primary) 30%, #0a0f10);
+}
+
+/* scroll-linked movement stays still in Plain mode */
+html[data-look="plain"] .fx-still {
+  transform: none !important;
+}
+/* Motion demo: "calm mode" shows the page as a reduced-motion visitor would see it */
+html[data-demo-calm] *,
+html[data-demo-calm] *::before,
+html[data-demo-calm] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+::view-transition-old(demo-page),
+::view-transition-new(demo-page) {
+  animation-duration: 0.45s;
 }

@@ -7,6 +7,7 @@ import { FeeCalculator } from "@/components/iqra/fee-calculator"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { Button } from "@/components/ui/button"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Iqra Sunday School 2026–27",
@@ -35,7 +36,7 @@ export default function SundaySchool() {
         <BlurFade>
           <p className="text-[1rem] font-semibold text-[var(--i-gold)]">Sunday school {sunday.year}</p>
           <h1 id="ss-title" className="mt-2 text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
-            Sunday mornings of Quran, Deen and friendship
+            <AnimatedTitle>{"Sunday mornings of Quran, Deen and friendship"}</AnimatedTitle>
           </h1>
           <p className="mt-5 max-w-[56ch] text-[1.08rem] leading-relaxed text-muted-foreground">{sunday.welcome}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">

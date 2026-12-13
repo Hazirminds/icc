@@ -127,7 +127,7 @@ export function FeedbackButton() {
                 <RadioGroup value={kind} onValueChange={(v) => setKind(v as string)} className="flex flex-col gap-2">
                   {KINDS.map(({ id, label, hint, Icon }) => (
                     <label key={id} className={cn("flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border bg-white px-3.5 py-2.5", kind === id && "border-primary bg-accent")}>
-                      <RadioGroupItem value={id} />
+                      <RadioGroupItem value={id} aria-label={label} />
                       <Icon aria-hidden className="size-5 shrink-0 text-primary" stroke={1.7} />
                       <span>
                         <span className="block font-semibold">{label}</span>

@@ -9,6 +9,7 @@ import { VisitForm } from "@/components/outreach/visit-form"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { interfaith, revert } from "@/lib/outreach-data"
 import { PageGlow } from "@/components/site/page-glow"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Revert Program and Interfaith",
@@ -44,7 +45,7 @@ export default function OutreachPage() {
           </nav>
           <BlurFade>
             <h1 id="page-title" className="max-w-[20ch] text-[clamp(2.3rem,5vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
-              Come as you are. Learn, ask and get to know us.
+              <AnimatedTitle>{"Come as you are. Learn, ask and get to know us."}</AnimatedTitle>
             </h1>
             <p className="mt-4 max-w-[60ch] text-[1.1rem] text-muted-foreground">
               A monthly gathering for new Muslims, and an interfaith team that welcomes our neighbors in Cary and the Triangle. Visitors are welcome on Saturday afternoons.

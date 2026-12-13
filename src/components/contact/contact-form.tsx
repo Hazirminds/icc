@@ -88,7 +88,7 @@ export function ContactForm() {
               <RadioGroup value={f.topic} onValueChange={(v) => set("topic", v as string)} className="flex flex-wrap gap-2">
                 {topics.map((t) => (
                   <label key={t.id} className={cn("flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 text-[0.95rem] font-medium", f.topic === t.id && "border-primary bg-accent")}>
-                    <RadioGroupItem value={t.id} /> {t.label}
+                    <RadioGroupItem value={t.id} aria-label={t.label} /> {t.label}
                   </label>
                 ))}
               </RadioGroup>

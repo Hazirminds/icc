@@ -7,6 +7,7 @@ import { fullTime, hiring, iqra, sunday } from "@/lib/iqra-data"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { CardGlow } from "@/components/site/card-glow"
 import { GridPattern } from "@/components/ui/grid-pattern"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Iqra Academy",
@@ -50,7 +51,7 @@ export default function IqraHome() {
       <section aria-labelledby="iqra-title" className={`${wrap} fx-grid grid items-center gap-10 pt-10 pb-12 md:pt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]`}>
         <BlurFade>
           <h1 id="iqra-title" className="max-w-[18ch] text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[var(--i-ink)]">
-            Islamic education that grows with your child
+            <AnimatedTitle>{"Islamic education that grows with your child"}</AnimatedTitle>
           </h1>
           <p className="mt-5 max-w-[58ch] text-[1.12rem] text-muted-foreground">
             Iqra Academy offers two ways to learn at the Islamic Center of Cary: a Sunday school for children 5 and up, and a full-time K–8 school that brings core subjects, Islamic studies, Hifz and Arabic together.

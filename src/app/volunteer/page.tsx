@@ -10,6 +10,7 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { people, sources, volunteerAreas } from "@/lib/contact-data"
 import { SectionBackdrop } from "@/components/site/section-backdrop"
 import { PageGlow } from "@/components/site/page-glow"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Volunteer",
@@ -39,7 +40,7 @@ export default function VolunteerPage() {
             </nav>
             <BlurFade>
               <h1 id="page-title" className="max-w-[15ch] text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
-                Lend a hand at your masjid
+                <AnimatedTitle>{"Lend a hand at your masjid"}</AnimatedTitle>
               </h1>
               <p className="mt-5 max-w-[56ch] text-[1.1rem] text-muted-foreground">
                 From Ramadan nights to Sunday school, the Islamic Center of Cary runs on its volunteers. Choose where you&rsquo;d like to help, leave your details and the team will be in touch.

@@ -14,6 +14,7 @@ import { office, people, sources } from "@/lib/contact-data"
 import { CardGlow } from "@/components/site/card-glow"
 import { SectionBackdrop } from "@/components/site/section-backdrop"
 import { PageGlow } from "@/components/site/page-glow"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -51,7 +52,7 @@ export default function ContactPage() {
             </nav>
             <BlurFade>
               <h1 id="page-title" className="max-w-[16ch] text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
-                Call, write or stop by. We&rsquo;re glad to help.
+                <AnimatedTitle>{"Call, write or stop by. We’re glad to help."}</AnimatedTitle>
               </h1>
               <p className="mt-5 max-w-[54ch] text-[1.1rem] text-muted-foreground">
                 Call the office, reach the right person below or send us a message. Whatever you need, we will point you the right way.

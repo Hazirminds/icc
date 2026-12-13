@@ -30,6 +30,8 @@ export const ParallaxScroll = ({
 
   return (
     <div
+      tabIndex={0}
+      aria-label="Photo gallery: scroll inside to see more"
       className={cn("h-[40rem] items-start overflow-y-auto w-full", className)}
       ref={gridRef}
     >

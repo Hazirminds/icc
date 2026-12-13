@@ -13,6 +13,8 @@ import { Marquee } from "@/components/ui/marquee"
 import { PageGlow } from "@/components/site/page-glow"
 import { about } from "@/lib/about-data"
 import { events } from "@/lib/events-data"
+import { AnimatedTitle } from "@/components/site/animated-title"
+import { NumberTicker } from "@/components/ui/number-ticker"
 
 export const metadata: Metadata = {
   title: "Events",
@@ -56,10 +58,10 @@ export default function EventsPage() {
             <span aria-current="page">Events</span>
           </nav>
           <h1 className="my-[0.3em] text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.05] font-extrabold tracking-[-0.035em]">
-            Gather, learn and serve together.
+            <AnimatedTitle>{"Gather, learn and serve together."}</AnimatedTitle>
           </h1>
           <p className="max-w-[62ch] text-[1.05rem] text-muted-foreground">
-            Lectures, Iqra School, youth, sisters and brothers programs at the Islamic Center of Cary. {events.length} events from{" "}
+            Lectures, Iqra School, youth, sisters and brothers programs at the Islamic Center of Cary. <NumberTicker value={events.length} className="tracking-normal text-inherit" /> events from{" "}
             {Math.min(...[...years].map(Number))} to {Math.max(...[...years].map(Number))}, newest first.
           </p>
           <p className="mt-3 text-[0.85rem] text-soft">

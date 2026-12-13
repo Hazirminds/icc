@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { DailyPrayers, FridayKhutbah } from "@/components/site/prayer-panel"
 import { BorderBeam } from "@/components/ui/border-beam"
 import { PageGlow } from "@/components/site/page-glow"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Prayer times and Jumuʼah",
@@ -41,7 +42,7 @@ export default function PrayerTimesPage() {
               <span aria-current="page">Prayer times</span>
             </nav>
             <h1 id="page-title" className="text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.04em]">
-              Prayer times
+              <AnimatedTitle>{"Prayer times"}</AnimatedTitle>
             </h1>
             <p className="mt-3 max-w-[560px] text-[1.1rem] text-muted-foreground">Adhan and iqamah at the Islamic Center of Cary, with this Friday’s three Jumuʼah shifts.</p>
             <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-2">

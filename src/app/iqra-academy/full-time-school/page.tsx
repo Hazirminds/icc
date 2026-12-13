@@ -7,6 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { Button } from "@/components/ui/button"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Iqra Academy Full-time School (K–8)",
@@ -34,7 +35,7 @@ export default function FullTimeSchool() {
         <BlurFade>
           <p className="text-[1rem] font-semibold text-[var(--i-gold)]">Full-time Islamic school, {fullTime.grades}</p>
           <h1 id="ft-title" className="mt-2 text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.035em]">
-            Strong in school. Strong in Deen.
+            <AnimatedTitle>{"Strong in school. Strong in Deen."}</AnimatedTitle>
           </h1>
           <p className="mt-5 max-w-[56ch] text-[1.08rem] leading-relaxed text-muted-foreground">{fullTime.intro}</p>
           <p className="mt-4 text-[1rem] font-semibold">{fullTime.goalLead}</p>

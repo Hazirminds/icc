@@ -14,6 +14,9 @@ import { CardGlow } from "@/components/site/card-glow"
 import { ProgressiveBlur } from "@/components/ui/progressive-blur"
 import { SectionBackdrop } from "@/components/site/section-backdrop"
 import { PageGlow } from "@/components/site/page-glow"
+import { ReadingProgress } from "@/components/site/reading-progress"
+import { TextReveal } from "@/components/ui/text-reveal"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "About us",
@@ -44,6 +47,7 @@ export default function AboutPage() {
       {/* The site's soft green-and-teal light, top to bottom (PageGlow). overflow-clip keeps sticky parts working. */}
       <main id="main" className="relative isolate overflow-x-clip">
         <PageGlow />
+        <ReadingProgress />
         {/* A light, faded photo of the masjid at the top right, behind the title */}
         <div aria-hidden className="fx pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(320px,40vw,520px)] [mask-image:radial-gradient(ellipse_75%_95%_at_85%_0%,black_25%,transparent_75%)]">
           <Image src="/media/masjid-poster.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%] opacity-30 saturate-[.8]" />
@@ -60,7 +64,7 @@ export default function AboutPage() {
           <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
             <BlurFade>
               <h1 id="page-title" className="max-w-[14ch] text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-                A place of worship for Cary since 2004
+                <AnimatedTitle>{"A place of worship for Cary since 2004"}</AnimatedTitle>
               </h1>
             </BlurFade>
             <p className="max-w-[48ch] text-[1.1rem] leading-relaxed text-muted-foreground lg:pb-2">{about.background[0]}</p>
@@ -83,6 +87,11 @@ export default function AboutPage() {
         {/* On this page */}
         <div className={`${wrap} sticky top-[90px] z-20 mt-6`}>
           <SectionNav sections={SECTIONS} />
+        </div>
+
+        {/* The masjid's spirit in one line, lighting up word by word as you scroll (Magic UI Text Reveal) */}
+        <div className="fx">
+          <TextReveal className="h-[130vh]">Open to all Muslims, with a focus on Ihsaan: excellence in worship. We invite you to visit us and meet new friends at our masjid.</TextReveal>
         </div>
 
         {/* Story */}

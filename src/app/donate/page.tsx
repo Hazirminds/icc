@@ -13,6 +13,7 @@ import { CardGlow } from "@/components/site/card-glow"
 import { GlareHover } from "@/components/ui/glare-hover"
 import { SectionBackdrop } from "@/components/site/section-backdrop"
 import { PageGlow } from "@/components/site/page-glow"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -46,7 +47,7 @@ export default function DonatePage() {
             </nav>
             <BlurFade>
               <h1 id="page-title" className="max-w-[12ch] text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.98] font-extrabold tracking-[-0.045em]">
-                Help build the House of Allah
+                <AnimatedTitle>{"Help build the House of Allah"}</AnimatedTitle>
               </h1>
               <p className="mt-5 max-w-[50ch] text-[1.1rem] leading-relaxed text-muted-foreground">{donate.invite}</p>
             </BlurFade>

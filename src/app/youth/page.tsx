@@ -13,6 +13,9 @@ import { events } from "@/lib/events-data"
 import { youth } from "@/lib/youth-data"
 import { CardGlow } from "@/components/site/card-glow"
 import { Particles } from "@/components/ui/particles"
+import { ReadingProgress } from "@/components/site/reading-progress"
+import { ScrollTilt } from "@/components/site/scroll-tilt"
+import { AnimatedTitle } from "@/components/site/animated-title"
 
 export const metadata: Metadata = {
   title: "ICC Youth",
@@ -37,6 +40,7 @@ export default function YouthPage() {
       <div id="top" />
       <SiteHeader />
       <main id="main" className="bg-black text-white">
+        <ReadingProgress />
         {/* Intro: headline, then the group photo uncropped */}
         <section aria-labelledby="page-title" className={`${wrap} relative isolate pt-8 pb-4 md:pt-12`}>
           {/* Energy: Magic UI Particles, small teal and white points drifting and leaning away from the pointer */}
@@ -51,7 +55,7 @@ export default function YouthPage() {
           <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
             <BlurFade>
               <h1 id="page-title" className="max-w-[13ch] text-[clamp(3rem,7vw,6.6rem)] leading-[0.92] font-extrabold tracking-[-0.05em]">
-                A home for the youth of our community.
+                <AnimatedTitle>{"A home for the youth of our community."}</AnimatedTitle>
               </h1>
             </BlurFade>
             <div className="lg:pb-3">
@@ -69,9 +73,12 @@ export default function YouthPage() {
             </div>
           </div>
           <figure className="relative mt-10 md:mt-14">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-[1600/820]">
-              <Image src={youth.photo} alt={youth.photoAlt} fill priority sizes="(max-width: 1500px) 100vw, 1500px" className="object-cover object-[50%_40%] motion-safe:animate-[youth-zoom_18s_ease-out_both]" />
-            </div>
+            {/* The group photo tilts up to face you as it scrolls into view */}
+            <ScrollTilt>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-[1600/820]">
+                <Image src={youth.photo} alt={youth.photoAlt} fill priority sizes="(max-width: 1500px) 100vw, 1500px" className="object-cover object-[50%_40%]" />
+              </div>
+            </ScrollTilt>
             <Image src={youth.logo} alt="ICC Youth logo" width={520} height={571} className="absolute -bottom-8 right-5 w-[96px] rounded-[22px] border-4 border-black sm:w-[140px] md:right-10 md:w-[170px]" />
             <figcaption className="mt-4 pr-[120px] text-[0.9rem] text-white/55 sm:pr-[170px] md:pr-[230px]">ICC Youth brothers and sisters at a bowling night.</figcaption>
           </figure>

@@ -7,6 +7,7 @@ import { ReceptionistProvider } from "@/components/site/receptionist"
 import { FeedbackButton } from "@/components/site/feedback"
 import { Toaster } from "@/components/ui/sonner"
 import { FontPicker } from "@/components/site/font-picker"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 
 // Font options for review (see font-picker.tsx). Plus Jakarta Sans is the default.
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] })
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
+        <SmoothScroll />
         <TooltipProvider>
           <ReceptionistProvider>
             {children}

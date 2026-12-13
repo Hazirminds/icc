@@ -11,11 +11,12 @@ import { manor } from "@/lib/manor-data"
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { BorderBeam } from "@/components/ui/border-beam"
+import { NumberTicker } from "@/components/ui/number-ticker"
 
 const FACTS = [
   {
     Icon: IconUsersGroup,
-    title: <>{manor.capacity} guests</>,
+    title: <><NumberTicker value={manor.capacity} className="tracking-normal text-inherit" /> guests</>,
     text: "Seated, with round tables or long head tables.",
     photo: "/media/manor/hall-3.webp",
   },

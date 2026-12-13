@@ -139,6 +139,12 @@ export function FontPicker() {
             </button>
           ))}
         </div>
+        <a href="/scroll-demo" className="mb-2 flex items-center justify-between rounded-xl px-3 py-2 text-[0.92rem] font-semibold text-primary hover:bg-muted">
+          Scrolling styles demo <span aria-hidden>→</span>
+        </a>
+        <a href="/motion-demo" className="mb-2 flex items-center justify-between rounded-xl px-3 py-2 text-[0.92rem] font-semibold text-primary hover:bg-muted">
+          Animation and motion demo <span aria-hidden>→</span>
+        </a>
         <p className="border-t px-2 pt-3 pb-2 text-[0.85rem] font-semibold text-muted-foreground">Colour</p>
         <ul className="mb-2 flex flex-col gap-1">
           {ACCENTS.map((a) => (
